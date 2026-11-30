@@ -1,0 +1,9 @@
+helpr @ git+https://github.com/sandialabs/helpr.git@ae12d20
+numpy
+scipy
+pandas
+xarray
+netcdf4
+matplotlib
+mp-api==0.47.2
+openpyxl

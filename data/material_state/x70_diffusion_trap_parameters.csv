@@ -1,0 +1,9 @@
+parameter,value,provenance
+jump_frequency,0.1 mm^2/s,"literature refs 29,30"
+migration_energy,10 kJ/mol,"literature refs 29,76"
+trap_binding_energy,32.8 kJ/mol,assumption in paper
+trap_density,2.53e-8 mol/mm^3,assumption in paper
+lattice_site_density,2e-4 mol/mm^3,ref 39
+partial_molar_volume,1200 mm^3/mol,ref 93
+vdw_constant,15870 mm^3/mol,ref 79
+solubility_prefactor,17 wppm/bar^0.5,assumption in paper

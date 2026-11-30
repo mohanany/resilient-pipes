@@ -1,0 +1,709 @@
+{
+  "scan_generated_utc": "2026-11-30T19:44:46.453537+00:00",
+  "database_version": "2026.09.28",
+  "query": {
+    "chemsys": "Fe-H",
+    "extra_material_ids": [
+      "mp-13"
+    ],
+    "fields": [
+      "material_id",
+      "formula_pretty",
+      "chemsys",
+      "elements",
+      "nsites",
+      "nelements",
+      "symmetry",
+      "energy_above_hull",
+      "formation_energy_per_atom",
+      "is_stable",
+      "deprecated",
+      "theoretical",
+      "density",
+      "volume",
+      "band_gap",
+      "is_metal",
+      "is_gap_direct",
+      "total_magnetization",
+      "ordering",
+      "efermi",
+      "bulk_modulus",
+      "shear_modulus",
+      "universal_anisotropy",
+      "homogeneous_poisson",
+      "energy_per_atom",
+      "equilibrium_reaction_energy_per_atom",
+      "decomposes_to",
+      "density_atomic",
+      "total_magnetization_normalized_formula_units",
+      "has_props",
+      "structure"
+    ]
+  },
+  "record_count": 7,
+  "errors": [],
+  "records": [
+    {
+      "material_id": "mp-aaacdzuc",
+      "formula_pretty": "Fe3H",
+      "chemsys": "Fe-H",
+      "elements": [
+        "Fe",
+        "H"
+      ],
+      "nsites": 8,
+      "nelements": 2,
+      "symmetry": {
+        "crystal_system": "Hexagonal",
+        "symbol": "P6_3/mmc",
+        "hall": "-P 6c 2c",
+        "number": 194,
+        "point_group": "6/mmm",
+        "symprec": 0.1,
+        "angle_tolerance": 5.0,
+        "version": "2.7.0"
+      },
+      "energy_above_hull": 0.6003783362499995,
+      "formation_energy_per_atom": 0.6003783362499995,
+      "is_stable": false,
+      "deprecated": false,
+      "theoretical": true,
+      "density": 6.7376190121989055,
+      "volume": 83.07745990205511,
+      "band_gap": 0.0,
+      "is_metal": true,
+      "is_gap_direct": false,
+      "total_magnetization": 14.7045276,
+      "ordering": "FM",
+      "efermi": 4.59940288,
+      "bulk_modulus": null,
+      "shear_modulus": null,
+      "universal_anisotropy": null,
+      "homogeneous_poisson": null,
+      "energy_per_atom": -11.0734412440625,
+      "equilibrium_reaction_energy_per_atom": null,
+      "decomposes_to": [
+        {
+          "material_id": "mp-aaabpoav",
+          "formula": "H8",
+          "amount": 0.25
+        },
+        {
+          "material_id": "mp-aaaaaaan",
+          "formula": "Fe2",
+          "amount": 0.75
+        }
+      ],
+      "density_atomic": 10.384682487756889,
+      "total_magnetization_normalized_formula_units": 7.3522638,
+      "has_props": {
+        "materials": true,
+        "thermo": true,
+        "xas": true,
+        "grain_boundaries": false,
+        "electronic_structure": true,
+        "bandstructure": true,
+        "dos": true,
+        "magnetism": true,
+        "elasticity": false,
+        "dielectric": false,
+        "piezoelectric": false,
+        "surface_properties": false,
+        "oxi_states": true,
+        "provenance": true,
+        "charge_density": true,
+        "eos": false,
+        "phonon": false,
+        "absorption": false,
+        "insertion_electrodes": false,
+        "substrates": true,
+        "chemenv": true
+      },
+      "structure_features": {
+        "lattice_abc": [
+          5.1527,
+          5.1527,
+          3.6131
+        ],
+        "lattice_angles": [
+          90.0,
+          90.0,
+          120.0
+        ],
+        "density": 6.7376,
+        "min_fe_h_distance": 2.3061
+      },
+      "cif_file": "artifacts/data/materials_project/structures/mp-aaacdzuc.cif",
+      "has_structure_data": true
+    },
+    {
+      "material_id": "mp-aaacpjxn",
+      "formula_pretty": "Fe3H",
+      "chemsys": "Fe-H",
+      "elements": [
+        "Fe",
+        "H"
+      ],
+      "nsites": 4,
+      "nelements": 2,
+      "symmetry": {
+        "crystal_system": "Tetragonal",
+        "symbol": "I4/mmm",
+        "hall": "-I 4 2",
+        "number": 139,
+        "point_group": "4/mmm",
+        "symprec": 0.1,
+        "angle_tolerance": 5.0,
+        "version": "2.7.0"
+      },
+      "energy_above_hull": 0.6027850975,
+      "formation_energy_per_atom": 0.6027850975,
+      "is_stable": false,
+      "deprecated": false,
+      "theoretical": true,
+      "density": 7.2664443105042,
+      "volume": 38.515692779212905,
+      "band_gap": 0.0,
+      "is_metal": true,
+      "is_gap_direct": false,
+      "total_magnetization": 4.6820112,
+      "ordering": "FM",
+      "efermi": 5.15082564,
+      "bulk_modulus": null,
+      "shear_modulus": null,
+      "universal_anisotropy": null,
+      "homogeneous_poisson": null,
+      "energy_per_atom": -11.0710344828125,
+      "equilibrium_reaction_energy_per_atom": null,
+      "decomposes_to": [
+        {
+          "material_id": "mp-aaabpoav",
+          "formula": "H8",
+          "amount": 0.25
+        },
+        {
+          "material_id": "mp-aaaaaaan",
+          "formula": "Fe2",
+          "amount": 0.75
+        }
+      ],
+      "density_atomic": 9.628923194803226,
+      "total_magnetization_normalized_formula_units": 4.6820112,
+      "has_props": {
+        "materials": true,
+        "thermo": true,
+        "xas": false,
+        "grain_boundaries": false,
+        "electronic_structure": true,
+        "bandstructure": true,
+        "dos": true,
+        "magnetism": true,
+        "elasticity": false,
+        "dielectric": false,
+        "piezoelectric": false,
+        "surface_properties": false,
+        "oxi_states": true,
+        "provenance": true,
+        "charge_density": true,
+        "eos": false,
+        "phonon": false,
+        "absorption": false,
+        "insertion_electrodes": false,
+        "substrates": false,
+        "chemenv": true
+      },
+      "structure_features": {
+        "lattice_abc": [
+          4.0206,
+          4.0206,
+          4.0206
+        ],
+        "lattice_angles": [
+          128.704,
+          128.704,
+          75.487
+        ],
+        "density": 7.2664,
+        "min_fe_h_distance": 2.357
+      },
+      "cif_file": "artifacts/data/materials_project/structures/mp-aaacpjxn.cif",
+      "has_structure_data": true
+    },
+    {
+      "material_id": "mp-aaacfksr",
+      "formula_pretty": "FeH",
+      "chemsys": "Fe-H",
+      "elements": [
+        "Fe",
+        "H"
+      ],
+      "nsites": 2,
+      "nelements": 2,
+      "symmetry": {
+        "crystal_system": "Cubic",
+        "symbol": "Fm-3m",
+        "hall": "-F 4 2 3",
+        "number": 225,
+        "point_group": "m-3m",
+        "symprec": 0.1,
+        "angle_tolerance": 5.0,
+        "version": "2.7.0"
+      },
+      "energy_above_hull": 0.058379385624999,
+      "formation_energy_per_atom": 0.058379385624999,
+      "is_stable": false,
+      "deprecated": false,
+      "theoretical": true,
+      "density": 6.919330276547173,
+      "volume": 13.643882323835907,
+      "band_gap": 0.0,
+      "is_metal": true,
+      "is_gap_direct": false,
+      "total_magnetization": 2.5659417,
+      "ordering": "Unknown",
+      "efermi": 5.84192687,
+      "bulk_modulus": {
+        "voigt": 173.813,
+        "reuss": 173.813,
+        "vrh": 173.813
+      },
+      "shear_modulus": {
+        "voigt": 87.296,
+        "reuss": 86.832,
+        "vrh": 87.064
+      },
+      "universal_anisotropy": 0.027,
+      "homogeneous_poisson": 0.28500000000000003,
+      "energy_per_atom": -8.875871135,
+      "equilibrium_reaction_energy_per_atom": null,
+      "decomposes_to": [
+        {
+          "material_id": "mp-aaabpoav",
+          "formula": "H8",
+          "amount": 0.5
+        },
+        {
+          "material_id": "mp-aaaaaaan",
+          "formula": "Fe2",
+          "amount": 0.5
+        }
+      ],
+      "density_atomic": 6.8219411619179535,
+      "total_magnetization_normalized_formula_units": 2.5659417,
+      "has_props": {
+        "materials": true,
+        "thermo": true,
+        "xas": true,
+        "grain_boundaries": false,
+        "electronic_structure": true,
+        "bandstructure": true,
+        "dos": true,
+        "magnetism": true,
+        "elasticity": true,
+        "dielectric": false,
+        "piezoelectric": false,
+        "surface_properties": false,
+        "oxi_states": true,
+        "provenance": true,
+        "charge_density": true,
+        "eos": false,
+        "phonon": false,
+        "absorption": false,
+        "insertion_electrodes": false,
+        "substrates": true,
+        "chemenv": true
+      },
+      "structure_features": {
+        "lattice_abc": [
+          2.6822,
+          2.6822,
+          2.6822
+        ],
+        "lattice_angles": [
+          60.0,
+          60.0,
+          60.0
+        ],
+        "density": 6.9193,
+        "min_fe_h_distance": 1.8966
+      },
+      "cif_file": "artifacts/data/materials_project/structures/mp-aaacfksr.cif",
+      "has_structure_data": true
+    },
+    {
+      "material_id": "mp-aaacfyaf",
+      "formula_pretty": "FeH3",
+      "chemsys": "Fe-H",
+      "elements": [
+        "Fe",
+        "H"
+      ],
+      "nsites": 4,
+      "nelements": 2,
+      "symmetry": {
+        "crystal_system": "Cubic",
+        "symbol": "Pm-3m",
+        "hall": "-P 4 2 3",
+        "number": 221,
+        "point_group": "m-3m",
+        "symprec": 0.1,
+        "angle_tolerance": 5.0,
+        "version": "2.7.0"
+      },
+      "energy_above_hull": 0.18140287250000053,
+      "formation_energy_per_atom": 0.18140287250000053,
+      "is_stable": false,
+      "deprecated": false,
+      "theoretical": true,
+      "density": 5.488269159514151,
+      "volume": 17.811439765441953,
+      "band_gap": 0.0,
+      "is_metal": true,
+      "is_gap_direct": false,
+      "total_magnetization": 0.6534773,
+      "ordering": "FM",
+      "efermi": 5.53852886,
+      "bulk_modulus": {
+        "voigt": 207.518,
+        "reuss": 207.518,
+        "vrh": 207.518
+      },
+      "shear_modulus": {
+        "voigt": 141.025,
+        "reuss": 135.261,
+        "vrh": 138.143
+      },
+      "universal_anisotropy": 0.213,
+      "homogeneous_poisson": 0.228,
+      "energy_per_atom": -6.0132785884375,
+      "equilibrium_reaction_energy_per_atom": null,
+      "decomposes_to": [
+        {
+          "material_id": "mp-aaabpoav",
+          "formula": "H8",
+          "amount": 0.75
+        },
+        {
+          "material_id": "mp-aaaaaaan",
+          "formula": "Fe2",
+          "amount": 0.25
+        }
+      ],
+      "density_atomic": 4.452859941360488,
+      "total_magnetization_normalized_formula_units": 0.6534773,
+      "has_props": {
+        "materials": true,
+        "thermo": true,
+        "xas": true,
+        "grain_boundaries": false,
+        "electronic_structure": true,
+        "bandstructure": true,
+        "dos": true,
+        "magnetism": true,
+        "elasticity": true,
+        "dielectric": false,
+        "piezoelectric": false,
+        "surface_properties": false,
+        "oxi_states": true,
+        "provenance": true,
+        "charge_density": true,
+        "eos": false,
+        "phonon": false,
+        "absorption": false,
+        "insertion_electrodes": false,
+        "substrates": true,
+        "chemenv": true
+      },
+      "structure_features": {
+        "lattice_abc": [
+          2.6116,
+          2.6116,
+          2.6116
+        ],
+        "lattice_angles": [
+          90.0,
+          90.0,
+          90.0
+        ],
+        "density": 5.4883,
+        "min_fe_h_distance": 1.8467
+      },
+      "cif_file": "artifacts/data/materials_project/structures/mp-aaacfyaf.cif",
+      "has_structure_data": true
+    },
+    {
+      "material_id": "mp-aaacjmiu",
+      "formula_pretty": "FeH3",
+      "chemsys": "Fe-H",
+      "elements": [
+        "Fe",
+        "H"
+      ],
+      "nsites": 8,
+      "nelements": 2,
+      "symmetry": {
+        "crystal_system": "Cubic",
+        "symbol": "Pm-3n",
+        "hall": "-P 4n 2 3",
+        "number": 223,
+        "point_group": "m-3m",
+        "symprec": 0.1,
+        "angle_tolerance": 5.0,
+        "version": "2.7.0"
+      },
+      "energy_above_hull": 0.32575133500000053,
+      "formation_energy_per_atom": 0.32575133500000053,
+      "is_stable": false,
+      "deprecated": false,
+      "theoretical": true,
+      "density": 5.516542647773663,
+      "volume": 35.44030447790341,
+      "band_gap": 0.0,
+      "is_metal": true,
+      "is_gap_direct": false,
+      "total_magnetization": 0.9429422,
+      "ordering": "FM",
+      "efermi": 5.43785242,
+      "bulk_modulus": null,
+      "shear_modulus": null,
+      "universal_anisotropy": null,
+      "homogeneous_poisson": null,
+      "energy_per_atom": -5.8689301259375,
+      "equilibrium_reaction_energy_per_atom": null,
+      "decomposes_to": [
+        {
+          "material_id": "mp-aaabpoav",
+          "formula": "H8",
+          "amount": 0.75
+        },
+        {
+          "material_id": "mp-aaaaaaan",
+          "formula": "Fe2",
+          "amount": 0.25
+        }
+      ],
+      "density_atomic": 4.430038059737926,
+      "total_magnetization_normalized_formula_units": 0.4714711,
+      "has_props": {
+        "materials": true,
+        "thermo": true,
+        "xas": false,
+        "grain_boundaries": false,
+        "electronic_structure": true,
+        "bandstructure": true,
+        "dos": true,
+        "magnetism": true,
+        "elasticity": false,
+        "dielectric": false,
+        "piezoelectric": false,
+        "surface_properties": false,
+        "oxi_states": true,
+        "provenance": true,
+        "charge_density": true,
+        "eos": false,
+        "phonon": false,
+        "absorption": false,
+        "insertion_electrodes": false,
+        "substrates": false,
+        "chemenv": true
+      },
+      "structure_features": {
+        "lattice_abc": [
+          3.2847,
+          3.2847,
+          3.2847
+        ],
+        "lattice_angles": [
+          90.0,
+          90.0,
+          90.0
+        ],
+        "density": 5.5165,
+        "min_fe_h_distance": 1.8362
+      },
+      "cif_file": "artifacts/data/materials_project/structures/mp-aaacjmiu.cif",
+      "has_structure_data": true
+    },
+    {
+      "material_id": "mp-aaacjlod",
+      "formula_pretty": "FeH4",
+      "chemsys": "Fe-H",
+      "elements": [
+        "Fe",
+        "H"
+      ],
+      "nsites": 10,
+      "nelements": 2,
+      "symmetry": {
+        "crystal_system": "Monoclinic",
+        "symbol": "P2_1/m",
+        "hall": "-P 2yb",
+        "number": 11,
+        "point_group": "2/m",
+        "symprec": 0.1,
+        "angle_tolerance": 5.0,
+        "version": "2.7.0"
+      },
+      "energy_above_hull": 0.2419509659999992,
+      "formation_energy_per_atom": 0.24195096600000027,
+      "is_stable": false,
+      "deprecated": false,
+      "theoretical": true,
+      "density": 4.558931527891572,
+      "volume": 43.618860556271564,
+      "band_gap": 0.0,
+      "is_metal": true,
+      "is_gap_direct": false,
+      "total_magnetization": 1.74e-05,
+      "ordering": "NM",
+      "efermi": 4.40855866,
+      "bulk_modulus": null,
+      "shear_modulus": null,
+      "universal_anisotropy": null,
+      "homogeneous_poisson": null,
+      "energy_per_atom": -5.404816683,
+      "equilibrium_reaction_energy_per_atom": null,
+      "decomposes_to": [
+        {
+          "material_id": "mp-aaabpoav",
+          "formula": "H8",
+          "amount": 0.8
+        },
+        {
+          "material_id": "mp-aaaaaaan",
+          "formula": "Fe2",
+          "amount": 0.19999999999999996
+        }
+      ],
+      "density_atomic": 4.361886055627156,
+      "total_magnetization_normalized_formula_units": 8.7e-06,
+      "has_props": {
+        "materials": true,
+        "thermo": true,
+        "xas": true,
+        "grain_boundaries": false,
+        "electronic_structure": true,
+        "bandstructure": true,
+        "dos": true,
+        "magnetism": true,
+        "elasticity": false,
+        "dielectric": false,
+        "piezoelectric": false,
+        "surface_properties": false,
+        "oxi_states": true,
+        "provenance": true,
+        "charge_density": true,
+        "eos": false,
+        "phonon": false,
+        "absorption": false,
+        "insertion_electrodes": false,
+        "substrates": false,
+        "chemenv": true
+      },
+      "structure_features": {
+        "lattice_abc": [
+          3.6877,
+          2.8968,
+          4.1789
+        ],
+        "lattice_angles": [
+          77.709,
+          90.0,
+          90.0
+        ],
+        "density": 4.5589,
+        "min_fe_h_distance": 1.5878
+      },
+      "cif_file": "artifacts/data/materials_project/structures/mp-aaacjlod.cif",
+      "has_structure_data": true
+    },
+    {
+      "material_id": "mp-aaaaaaan",
+      "formula_pretty": "Fe",
+      "chemsys": "Fe",
+      "elements": [
+        "Fe"
+      ],
+      "nsites": 2,
+      "nelements": 1,
+      "symmetry": {
+        "crystal_system": "Cubic",
+        "symbol": "Im-3m",
+        "hall": "-I 4 2 3",
+        "number": 229,
+        "point_group": "mmm",
+        "symprec": 0.1,
+        "angle_tolerance": 5.0,
+        "version": "2.7.0"
+      },
+      "energy_above_hull": 0.0,
+      "formation_energy_per_atom": 0.0,
+      "is_stable": true,
+      "deprecated": false,
+      "theoretical": false,
+      "density": 7.902858241785766,
+      "volume": 23.468168469356993,
+      "band_gap": 0.0,
+      "is_metal": true,
+      "is_gap_direct": false,
+      "total_magnetization": 5.289892,
+      "ordering": "FM",
+      "efermi": 5.15523358,
+      "bulk_modulus": {
+        "voigt": 207.747,
+        "reuss": 206.439,
+        "vrh": 207.093
+      },
+      "shear_modulus": {
+        "voigt": 72.977,
+        "reuss": 62.148,
+        "vrh": 67.563
+      },
+      "universal_anisotropy": 0.878,
+      "homogeneous_poisson": 0.353,
+      "energy_per_atom": -14.41338864,
+      "equilibrium_reaction_energy_per_atom": 0.0,
+      "decomposes_to": null,
+      "density_atomic": 11.734084234678496,
+      "total_magnetization_normalized_formula_units": 2.644946,
+      "has_props": {
+        "materials": true,
+        "thermo": true,
+        "xas": true,
+        "grain_boundaries": true,
+        "electronic_structure": true,
+        "bandstructure": true,
+        "dos": true,
+        "magnetism": true,
+        "elasticity": true,
+        "dielectric": false,
+        "piezoelectric": false,
+        "surface_properties": true,
+        "oxi_states": true,
+        "provenance": true,
+        "charge_density": true,
+        "eos": true,
+        "phonon": false,
+        "absorption": false,
+        "insertion_electrodes": false,
+        "substrates": true,
+        "chemenv": true
+      },
+      "structure_features": {
+        "lattice_abc": [
+          2.4778,
+          2.4778,
+          4.0543
+        ],
+        "lattice_angles": [
+          90.0,
+          90.0,
+          109.47
+        ],
+        "density": 7.9029
+      },
+      "cif_file": "artifacts/data/materials_project/structures/mp-aaaaaaan.cif",
+      "has_structure_data": true
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+# Large raw third-party data: re-acquire from official sources (see README)
+artifacts/data/raw/
+artifacts/data/extracted/
+# Uncompressed derived CSV (compressed version is committed)
+artifacts/analysis/phmsa_gtggungs_2010_present.csv
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+# OS
+.DS_Store
+# Never commit secrets
+*.key
+secrets*

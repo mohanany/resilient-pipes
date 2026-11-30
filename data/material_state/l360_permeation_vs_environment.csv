@@ -1,0 +1,7 @@
+environment,breakthrough_time_s,steady_state_current_uA_cm2
+6 MPa H2,571 ± 4,1.2637 ± 0.0103
+2.5% CO2 + 6 MPa H2,421 ± 5,1.1731 ± 0.0311
+350 ppm O2 + 6 MPa H2,963 ± 7,0.0411 ± 0.0004
+35 ppm O2 + 6 MPa H2,834 ± 9,0.5674 ± 0.0225
+2.5% CO2 + 350 ppm O2 + 6 MPa H2,819 ± 7,0.5217 ± 0.0009
+2.5% CO2 + 35 ppm O2 + 6 MPa H2,950 ± 5,0.0289 ± 0.0006

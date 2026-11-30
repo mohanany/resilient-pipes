@@ -1,0 +1,524 @@
+{
+  "corrosion_detail": {
+    "corrosion_coupons": {
+      "<blank>": 146,
+      "NO": 70,
+      "NOT APPLICABLE - NOT MAINLINE PIPE": 47,
+      "YES": 147
+    },
+    "corrosion_inhibitors": {
+      "<blank>": 141,
+      "NO": 107,
+      "YES": 162
+    },
+    "corrosion_lining": {
+      "<blank>": 145,
+      "NO": 250,
+      "YES": 15
+    },
+    "externally_coated": {
+      "<blank>": 379,
+      "NO": 2,
+      "YES": 29
+    },
+    "internal_external": {
+      "EXTERNAL CORROSION": 141,
+      "INTERNAL CORROSION": 269
+    },
+    "pipe_coating_type_top12": {
+      "<blank>": 30,
+      "ASPHALT": 28,
+      "COAL TAR": 132,
+      "COLD APPLIED TAPE": 7,
+      "COMPOSITE": 4,
+      "EPOXY": 48,
+      "EXTRUDED POLYEHYLENE": 5,
+      "FIELD APPLIED EPOXY": 3,
+      "NONE": 15,
+      "OTHER": 135,
+      "PAINT": 3
+    },
+    "pipe_seam_type_top12": {
+      "<blank>": 30,
+      "DSAW": 65,
+      "FLASH WELDED": 9,
+      "LAP WELDED": 9,
+      "LONGITUDINAL ERW - HIGH FREQUENCY": 53,
+      "LONGITUDINAL ERW - LOW FREQUENCY": 19,
+      "LONGITUDINAL ERW - UNKNOWN FREQUENCY": 73,
+      "OTHER": 42,
+      "SEAMLESS": 106,
+      "SINGLE SAW": 4
+    },
+    "rows": 410,
+    "shielding_evident": {
+      "<blank>": 307,
+      "NO": 43,
+      "YES": 60
+    },
+    "under_cathodic_protection": {
+      "<blank>": 299,
+      "NO": 8,
+      "YES": 103
+    }
+  },
+  "field_availability": {
+    "ACCIDENT_PSIG": {
+      "nonblank_count": 2070,
+      "nonblank_fraction": 1.0
+    },
+    "CAUSE": {
+      "nonblank_count": 2070,
+      "nonblank_fraction": 1.0
+    },
+    "CAUSE_DETAILS": {
+      "nonblank_count": 2070,
+      "nonblank_fraction": 1.0
+    },
+    "CORROSION_COUPONS": {
+      "nonblank_count": 264,
+      "nonblank_fraction": 0.1275
+    },
+    "CORROSION_INHIBITORS": {
+      "nonblank_count": 269,
+      "nonblank_fraction": 0.13
+    },
+    "INSTALLATION_YEAR": {
+      "nonblank_count": 2017,
+      "nonblank_fraction": 0.9744
+    },
+    "INTERNAL_EXTERNAL": {
+      "nonblank_count": 410,
+      "nonblank_fraction": 0.1981
+    },
+    "IYEAR": {
+      "nonblank_count": 2070,
+      "nonblank_fraction": 1.0
+    },
+    "MANUFACTURED_YEAR": {
+      "nonblank_count": 1467,
+      "nonblank_fraction": 0.7087
+    },
+    "MAP_EIGHT_CAUSE": {
+      "nonblank_count": 2070,
+      "nonblank_fraction": 1.0
+    },
+    "MAP_EIGHT_SUBCAUSE": {
+      "nonblank_count": 2070,
+      "nonblank_fraction": 1.0
+    },
+    "MATERIAL_INVOLVED": {
+      "nonblank_count": 2070,
+      "nonblank_fraction": 1.0
+    },
+    "MOP_PSIG": {
+      "nonblank_count": 2070,
+      "nonblank_fraction": 1.0
+    },
+    "PIPE_COATING_TYPE": {
+      "nonblank_count": 961,
+      "nonblank_fraction": 0.4643
+    },
+    "PIPE_DIAMETER": {
+      "nonblank_count": 962,
+      "nonblank_fraction": 0.4647
+    },
+    "PIPE_SEAM_TYPE": {
+      "nonblank_count": 959,
+      "nonblank_fraction": 0.4633
+    },
+    "PIPE_WALL_THICKNESS": {
+      "nonblank_count": 957,
+      "nonblank_fraction": 0.4623
+    },
+    "PWF_ENV_HYDROGEN_STRESS_IND": {
+      "nonblank_count": 2,
+      "nonblank_fraction": 0.001
+    },
+    "SERIOUS": {
+      "nonblank_count": 2070,
+      "nonblank_fraction": 1.0
+    },
+    "SIGNIFICANT": {
+      "nonblank_count": 2070,
+      "nonblank_fraction": 1.0
+    },
+    "STRESS_SUBTYPE": {
+      "nonblank_count": 49,
+      "nonblank_fraction": 0.0237
+    },
+    "SYSTEM_TYPE": {
+      "nonblank_count": 2070,
+      "nonblank_fraction": 1.0
+    },
+    "UNDER_CATHODIC_PROTECTION_IND": {
+      "nonblank_count": 111,
+      "nonblank_fraction": 0.0536
+    }
+  },
+  "fractions": {
+    "corrosion_failure_of_all": 0.1981,
+    "corrosion_significant": 0.861,
+    "material_failure_pipe_or_weld_of_all": 0.1092,
+    "material_significant": 0.8451,
+    "serious_of_all": 0.0266,
+    "significant_of_all": 0.6454
+  },
+  "hydrogen_relevant_records": {
+    "count_unique_rows": 5,
+    "details": [
+      {
+        "cause_details": "ENVIRONMENTAL CRACKING-RELATED",
+        "installation_year": "1960",
+        "iyear": "2014",
+        "manufactured_year": "1959",
+        "material_involved": "CARBON STEEL",
+        "pwf_env_hydrogen_stress_ind": "",
+        "report_number": "20140069",
+        "serious": "NO",
+        "significant": "YES",
+        "stress_subtype": "HYDROGEN STRESS CRACKING",
+        "system_type": "GT (Gas Transmission)"
+      },
+      {
+        "cause_details": "ORIGINAL MANUFACTURING-RELATED (NOT GIRTH WELD OR OTHER WELDS FORMED IN THE FIELD)",
+        "installation_year": "1959",
+        "iyear": "2022",
+        "manufactured_year": "1957",
+        "material_involved": "CARBON STEEL",
+        "pwf_env_hydrogen_stress_ind": "YES",
+        "report_number": "20220054",
+        "serious": "NO",
+        "significant": "YES",
+        "stress_subtype": "",
+        "system_type": "GT (Gas Transmission)"
+      },
+      {
+        "cause_details": "ENVIRONMENTAL CRACKING-RELATED",
+        "installation_year": "1978",
+        "iyear": "2024",
+        "manufactured_year": "UNKNOWN",
+        "material_involved": "CARBON STEEL",
+        "pwf_env_hydrogen_stress_ind": "YES",
+        "report_number": "20240031",
+        "serious": "NO",
+        "significant": "YES",
+        "stress_subtype": "HYDROGEN STRESS CRACKING",
+        "system_type": "GT (Gas Transmission)"
+      },
+      {
+        "cause_details": "ENVIRONMENTAL CRACKING-RELATED",
+        "installation_year": "1950",
+        "iyear": "2026",
+        "manufactured_year": "1949",
+        "material_involved": "CARBON STEEL",
+        "pwf_env_hydrogen_stress_ind": "",
+        "report_number": "20260024",
+        "serious": "NO",
+        "significant": "YES",
+        "stress_subtype": "HYDROGEN STRESS CRACKING",
+        "system_type": "GT (Gas Transmission)"
+      },
+      {
+        "cause_details": "ENVIRONMENTAL CRACKING-RELATED",
+        "installation_year": "1951",
+        "iyear": "2026",
+        "manufactured_year": "1950",
+        "material_involved": "CARBON STEEL",
+        "pwf_env_hydrogen_stress_ind": "",
+        "report_number": "20260050",
+        "serious": "NO",
+        "significant": "YES",
+        "stress_subtype": "HYDROGEN STRESS CRACKING",
+        "system_type": "GT (Gas Transmission)"
+      }
+    ],
+    "report_numbers": [
+      "20140069",
+      "20220054",
+      "20240031",
+      "20260024",
+      "20260050"
+    ]
+  },
+  "material_detail": {
+    "cause_details": {
+      "DESIGN-, CONSTRUCTION-, INSTALLATION-, OR FABRICATION-RELATED": 126,
+      "ENVIRONMENTAL CRACKING-RELATED": 49,
+      "ORIGINAL MANUFACTURING-RELATED (NOT GIRTH WELD OR OTHER WELDS FORMED IN THE FIELD)": 51
+    },
+    "mechanical_stress": {
+      "<blank>": 185,
+      "YES": 41
+    },
+    "pipe_seam_type_top12": {
+      "<blank>": 24,
+      "DSAW": 40,
+      "FLASH WELDED": 31,
+      "FURNACE BUTT WELDED": 2,
+      "LAP WELDED": 8,
+      "LONGITUDINAL ERW - HIGH FREQUENCY": 17,
+      "LONGITUDINAL ERW - LOW FREQUENCY": 32,
+      "LONGITUDINAL ERW - UNKNOWN FREQUENCY": 24,
+      "OTHER": 10,
+      "SEAMLESS": 30,
+      "SINGLE SAW": 4,
+      "SPIRAL WELDED": 4
+    },
+    "pwf_env_hydrogen_stress": {
+      "<blank>": 224,
+      "YES": 2
+    },
+    "rows": 226,
+    "stress_subtype": {
+      "<blank>": 177,
+      "HARD SPOT": 1,
+      "HYDROGEN STRESS CRACKING": 4,
+      "OTHER": 9,
+      "STRESS CORROSION CRACKING": 35
+    }
+  },
+  "metadata": {
+    "datafile_as_of_excel_serial": "46325.457013888888",
+    "datafile_as_of_iso": "2026-10-30T10:58:06+00:00",
+    "generated_at_utc": "2026-11-30T19:09:09.914999+00:00",
+    "source_note": "PHMSA Pipeline Safety Flagged Incidents ZIP, gas transmission/gas gathering/UNGS 2010-present workbook.",
+    "workbook": "/home/mdeb/Downloads/toolbox/quantum-researcher/missions/resilient-pipes-qbraid/artifacts/data/extracted/gtggungs2010toPresent.xlsx"
+  },
+  "numeric_profiles": {
+    "accident_psig_all": {
+      "count": 2070,
+      "max": 3342.0,
+      "mean": 696.8464,
+      "median": 716.0,
+      "min": 0.0
+    },
+    "installation_age_all": {
+      "count": 1797,
+      "max": 112,
+      "mean": 38.65,
+      "median": 42,
+      "min": 0
+    },
+    "installation_age_corrosion": {
+      "count": 388,
+      "max": 96,
+      "mean": 46.36,
+      "median": 46.0,
+      "min": 4
+    },
+    "manufactured_age_all": {
+      "count": 898,
+      "max": 104,
+      "mean": 43.28,
+      "median": 46.0,
+      "min": 0
+    },
+    "manufactured_age_corrosion": {
+      "count": 284,
+      "max": 96,
+      "mean": 45.71,
+      "median": 45.0,
+      "min": 4
+    },
+    "mop_psig_all": {
+      "count": 2070,
+      "max": 5000.0,
+      "mean": 953.7289,
+      "median": 936.0,
+      "min": 0.0
+    },
+    "pipe_diameter_all": {
+      "count": 962,
+      "max": 42.0,
+      "mean": 15.6875,
+      "median": 13.375,
+      "min": 0.5
+    },
+    "pipe_diameter_corrosion": {
+      "count": 380,
+      "max": 36.0,
+      "mean": 15.6053,
+      "median": 16.0,
+      "min": 2.0
+    },
+    "total_cost_current_all": {
+      "count": 2070,
+      "max": 752244120.4327,
+      "mean": 1197384.8169,
+      "median": 155064.2729,
+      "min": 0.0
+    }
+  },
+  "shape": {
+    "columns": 637,
+    "field_dictionary_rows": 637,
+    "incident_rows": 2070
+  },
+  "top_level_counts": {
+    "cause": {
+      "CORROSION FAILURE": 410,
+      "EQUIPMENT FAILURE": 707,
+      "EXCAVATION DAMAGE": 225,
+      "INCORRECT OPERATION": 139,
+      "MATERIAL FAILURE OF PIPE OR WELD": 226,
+      "NATURAL FORCE DAMAGE": 155,
+      "OTHER INCIDENT CAUSE": 91,
+      "OTHER OUTSIDE FORCE DAMAGE": 117
+    },
+    "cause_details_top20": {
+      "COMPRESSOR OR COMPRESSOR-RELATED EQUIPMENT": 52,
+      "DAMAGE BY CAR, TRUCK, OR OTHER MOTORIZED VEHICLE/EQUIPMENT NOT ENGAGED IN EXCAVATION": 56,
+      "DESIGN-, CONSTRUCTION-, INSTALLATION-, OR FABRICATION-RELATED": 126,
+      "ENVIRONMENTAL CRACKING-RELATED": 49,
+      "EXCAVATION DAMAGE BY OPERATOR'S CONTRACTOR (SECOND PARTY)": 26,
+      "EXCAVATION DAMAGE BY THIRD PARTY": 172,
+      "EXTERNAL CORROSION": 141,
+      "INTERNAL CORROSION": 269,
+      "LIGHTNING": 28,
+      "MALFUNCTION OF CONTROL/RELIEF EQUIPMENT": 428,
+      "MISCELLANEOUS": 42,
+      "NON-THREADED CONNECTION FAILURE": 56,
+      "ORIGINAL MANUFACTURING-RELATED (NOT GIRTH WELD OR OTHER WELDS FORMED IN THE FIELD)": 51,
+      "OTHER EQUIPMENT FAILURE": 63,
+      "OTHER INCORRECT OPERATION": 65,
+      "OTHER OUTSIDE FORCE DAMAGE": 25,
+      "TEMPERATURE": 47,
+      "THREADED CONNECTION/COUPLING FAILURE": 73,
+      "UNKNOWN": 49,
+      "VALVE LEFT OR PLACED IN WRONG POSITION, BUT NOT RESULTING IN AN OVERPRESSURE": 32
+    },
+    "map_eight_cause": {
+      "ALL OTHER CAUSES": 91,
+      "CORROSION": 410,
+      "EQUIPMENT FAILURE": 707,
+      "EXCAVATION DAMAGE": 225,
+      "INCORRECT OPERATION": 139,
+      "MATERIAL FAILURE OF PIPE OR WELD": 226,
+      "NATURAL FORCE DAMAGE": 155,
+      "OTHER OUTSIDE FORCE DAMAGE": 117
+    },
+    "map_eight_subcause_top20": {
+      "CONSTRUCTION, INSTALLATION OR FABRICATION-RELATED": 126,
+      "ENVIRONMENTAL CRACKING-RELATED": 49,
+      "EXTERNAL": 141,
+      "INCORRECT VALVE POSITION": 32,
+      "INTERNAL": 269,
+      "LIGHTNING": 28,
+      "MALFUNCTION OF CONTROL/RELIEF EQUIPMENT": 428,
+      "MANUFACTURING-RELATED": 51,
+      "MISCELLANEOUS": 42,
+      "NON-THREADED CONNECTION FAILURE": 56,
+      "OPERATOR/CONTRACTOR EXCAVATION DAMAGE": 32,
+      "OTHER EQUIPMENT FAILURE": 63,
+      "OTHER INCORRECT OPERATION": 65,
+      "OTHER OUTSIDE FORCE DAMAGE": 25,
+      "PUMP/COMPRESSOR OR PUMP/COMPRESSOR-RELATED EQUIPMENT": 52,
+      "TEMPERATURE": 47,
+      "THIRD PARTY EXCAVATION DAMAGE": 172,
+      "THREADED CONNECTION/COUPLING FAILURE": 73,
+      "UNKNOWN": 49,
+      "VEHICLE NOT ENGAGED IN EXCAVATION": 56
+    },
+    "serious": {
+      "NO": 2015,
+      "YES": 55
+    },
+    "significant": {
+      "NO": 734,
+      "YES": 1336
+    },
+    "system_type": {
+      "GG (Gas Gathering)": 223,
+      "GT (Gas Transmission)": 1816,
+      "UNGS (Underground Natural Gas Storage)": 31
+    }
+  },
+  "yearly_cause_counts": {
+    "2010": {
+      "corrosion_failure": 34,
+      "material_failure_pipe_or_weld": 17,
+      "total": 116
+    },
+    "2011": {
+      "corrosion_failure": 25,
+      "material_failure_pipe_or_weld": 14,
+      "total": 128
+    },
+    "2012": {
+      "corrosion_failure": 32,
+      "material_failure_pipe_or_weld": 12,
+      "total": 116
+    },
+    "2013": {
+      "corrosion_failure": 22,
+      "material_failure_pipe_or_weld": 14,
+      "total": 112
+    },
+    "2014": {
+      "corrosion_failure": 25,
+      "material_failure_pipe_or_weld": 21,
+      "total": 142
+    },
+    "2015": {
+      "corrosion_failure": 29,
+      "material_failure_pipe_or_weld": 18,
+      "total": 149
+    },
+    "2016": {
+      "corrosion_failure": 17,
+      "material_failure_pipe_or_weld": 8,
+      "total": 96
+    },
+    "2017": {
+      "corrosion_failure": 30,
+      "material_failure_pipe_or_weld": 10,
+      "total": 126
+    },
+    "2018": {
+      "corrosion_failure": 10,
+      "material_failure_pipe_or_weld": 11,
+      "total": 117
+    },
+    "2019": {
+      "corrosion_failure": 18,
+      "material_failure_pipe_or_weld": 20,
+      "total": 129
+    },
+    "2020": {
+      "corrosion_failure": 28,
+      "material_failure_pipe_or_weld": 13,
+      "total": 131
+    },
+    "2021": {
+      "corrosion_failure": 18,
+      "material_failure_pipe_or_weld": 8,
+      "total": 111
+    },
+    "2022": {
+      "corrosion_failure": 25,
+      "material_failure_pipe_or_weld": 9,
+      "total": 136
+    },
+    "2023": {
+      "corrosion_failure": 31,
+      "material_failure_pipe_or_weld": 16,
+      "total": 112
+    },
+    "2024": {
+      "corrosion_failure": 25,
+      "material_failure_pipe_or_weld": 13,
+      "total": 128
+    },
+    "2025": {
+      "corrosion_failure": 30,
+      "material_failure_pipe_or_weld": 12,
+      "total": 134
+    },
+    "2026": {
+      "corrosion_failure": 11,
+      "material_failure_pipe_or_weld": 10,
+      "total": 87
+    }
+  }
+}

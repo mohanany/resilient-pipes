@@ -1,0 +1,48 @@
+# Material-state calibration data package
+# Assembled 2026-11-30. Every file lists its source, access route, and caveats.
+# License note: MDPI/PMC papers are open access (CC-BY); data transcribed for research use with attribution.
+
+sources:
+  fracture_toughness_X52_vintage_AO-C1.csv:
+    paper: "Fracture Toughness Assessment of Pipeline Steels Under Hydrogen Exposure for Blended Gas Applications"
+    venue: "Metals 15(1):29 (2025)"
+    doi: "10.3390/met15010029"
+    url: "https://www.mdpi.com/2075-4701/15/1/29"
+    material: "Vintage ex-service X52-equivalent (CSA 359), 26in x 7.14mm, YS 347 MPa, banded ferrite-pearlite expected"
+    method: "Electrochemical hydrogen charging + fracture toughness K_IHE measurement"
+    key_caveat: "Electrochemical charging is NOT gaseous hydrogen service; paper itself discusses equivalence limits. Charging time 110 min, concentrations up to 0.6 wppm only."
+    rows: 10
+
+  fracture_toughness_X65_modern_N-C1.csv:
+    paper: same_as_above
+    material: "Modern X65-equivalent (CSA 448), 24in x 12.7mm, YS 555 MPa"
+    method: "Electrochemical charging, 185 min, up to 1.8 wppm"
+    key_caveat: same_as_above
+    rows: 10
+
+  l360_permeation_vs_environment.csv:
+    paper: "The Impact of Impurity Gases on the Hydrogen Embrittlement Behavior of Pipeline Steel in High-Pressure H2 Environments"
+    venue: "Materials 17(9):2157 (2024)"
+    doi: "10.3390/ma17092157"
+    material: "L360 (X52-class) pipeline steel"
+    method: "Electrochemical permeation after gaseous pre-charging at 6 MPa with controlled impurities"
+    key_caveat: "Permeation measured electrochemically; steady-state current is a proxy for hydrogen entry flux, not direct lattice concentration. FCG data in this paper are figures, not tables — digitization still needed."
+    rows: 6
+
+  x70_diffusion_trap_parameters.csv:
+    paper: "Modeling bulk diffusion of hydrogen in X70 pipeline steel"
+    venue: "PMC11845510 (2025)"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11845510/"
+    material: "X70, YS 559 MPa"
+    method: "Trapping model inversely parameterized on electrochemical charging, validated against high-pressure gaseous charging"
+    key_caveat: "Binding energy (32.8 kJ/mol) and trap density are ASSUMPTIONS in the paper, not fitted values. Use as priors with wide uncertainty."
+    rows: 8
+
+  l360_composition_wt_pct.csv:
+    paper: same_as_l360_permeation
+    rows: 1
+
+still_needed:
+  - "da/dN vs delta-K curves in H2 at varying O2/frequency/pressure (Somerday X52 Acta Mater 2013; X65 PVP2025; vintage-steel 2026 preprint) — mostly figures, require digitization"
+  - "gaseous-hydrogen fracture toughness K_JQ,H values (NIST 21 MPa study on 4 modern steels; X70 JNGSE 2022) — check NIST data repository"
+  - "surface coverage / adsorption isotherm data for H2 and O2 on iron — needed for the uptake layer boundary condition"
