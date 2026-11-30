@@ -1,122 +1,137 @@
-# Execution Plan — qBraid "Resilient Pipes" Challenge
+# Execution plan v2 (DRAFT, pending operator approval)
 
-- Date: 2026-11-30
-- Status: proposed, awaiting user approval
-- Judging criteria addressed: plausible quantum advantage / real impact / realistic roadmap
-- Deliverable constraints: 5-8 slides + private GitHub repo shared with judges; benchmarks welcome but not required
+Date: 2026-12-01. Supersedes v1, which was written for a judging-oriented framing and
+targeted a quantity (bulk Fe-H trapping energy) that later evidence showed is not the
+limiting unknown. Nothing new is built until this plan is approved.
 
-## Strategy in one sentence
+## 1. Goal
 
-Build a hybrid integrity-management prototype in which a rigorous classical risk baseline is augmented by a validated quantum-chemistry micro-experiment computing hydrogen trapping energetics in iron — the exact microscopic quantity that engineering models currently borrow from empirical correlations — plus a quantum-sensing validation roadmap.
+Find where the prediction of hydrogen-service degradation of pipeline steel is actually
+limited, and determine with evidence whether a quantum computation or a quantum sensor
+can reduce that limit. A negative answer is an acceptable outcome.
 
-## Why this framing wins the judging criteria
+## 2. What is established (each item has a committed source)
 
-1. Plausible quantum advantage: we do not claim current advantage; we demonstrate a validated pipeline for the quantity where advantage is physically motivated (strongly correlated Fe-H electronic structure), with exact classical reference, cost accounting, and honest scaling analysis.
-2. Real impact: hydrogen trapping energy directly controls permeation/embrittlement models used in integrity management; PHMSA data show corrosion/cracking is a top failure cause in aging infrastructure.
-3. Realistic roadmap: every stage has acceptance gates, classical baselines, and fallback positions.
+| Fact | Source |
+|---|---|
+| Field incident data cannot calibrate hydrogen service (5 hydrogen-related records, no exposure denominator) | artifacts/analysis/phmsa_scan_summary.md |
+| Pressure-cycling regime matters more than blend ratio or base material | Sandia H2IQ slides; HyBlend report p.11-12 (DATA_STUDY Addendum 2) |
+| Fatigue crack growth in H2 is nominally independent of microstructure, X42-X120 | HyBlend report p.11 |
+| Design curves depend only on H2 fugacity and load ratio; no impurity term | HELPR source, crack_growth.py |
+| ppm-level O2 delays or suppresses hydrogen-accelerated growth | Sandia slides S1-S3 (DATA_STUDY Addendum 4); Zhou 2024 Table 3 |
+| Published O2 model is transport-limited; electronic structure enters only through the passivation coverage and the H2 dissociation barrier | S1 p.9-10, S2 p.3, S3 p.18, p.37 |
+| That model does not fully account for pressure at low pressure | S2 p.11 |
+| HELPR reproduces the published initial Kmax of the Sandia example | artifacts/analysis/acceptance/ |
+| X65 toughness loss is constrained by the data; X52 is not | validate_degradation_posterior.py |
 
-## Literature-grounded target quantities (validation anchors)
+## 3. What is not established
 
-From DFT/experimental literature (verified 2026-11-30):
+1. Whether the uncertainty in the passivation coverage changes an engineering output.
+2. Whether DFT is insufficiently accurate for that coverage or for the dissociation barrier.
+3. Whether HELPR crack-growth life (not only Kmax) matches an independent published result.
+4. Whether flaw-size uncertainty outweighs material-state uncertainty for realistic pipes.
+5. Corrosion (the second half of the challenge statement) has not been studied at all.
 
-- H solution energy, tetrahedral interstitial in bcc Fe: ~0.22-0.29 eV (most stable bulk site)
-- Octahedral site: ~0.37 eV; substitutional: ~2.54 eV
-- Vacancy trapping binding energy: ~0.57-0.63 eV for first H (strongest point-defect trap); monovacancy holds up to ~6 H with decreasing binding (0.60 -> 0.08 eV)
-- H binding to interstitial C: ~0.09 eV; most substitutional solutes: 0-0.25 eV
-- ZPE of H2 reference: 0.14 eV/H — must be handled consistently
+## 4. Working rules (apply to every stage)
 
-These give exact quantitative acceptance targets for the quantum micro-experiment: the trapping energy (vacancy binding minus tetrahedral solution) is order 0.3-0.4 eV = 11-15 mHa, which is within reach of error-mitigated small active-space calculations if error cancellation is exploited.
+- R1. Every number is MEASURED, DERIVED, STANDARD or declared ASSUMED (NUMERIC-PROVENANCE.md).
+- R2. Acceptance criteria are written before a stage is run. Tolerances are derived from
+  the measured scatter or digitization error of the reference, not chosen freely.
+- R3. No model output is reported until the model reproduces a published reference.
+- R4. A claim is reported only if a committed artifact reproduces it.
+- R5. Failures and retractions go to negative-results.md.
+- R6. Free and local compute only. Any paid resource needs explicit approval.
 
-## Phase 0 — Scaffolding and decisions (gate: targets frozen)
+## 5. Stages
 
-- Freeze prediction targets:
-  - T1: significant corrosion incident per mile-year (exposure-normalized)
-  - T2: environmental-cracking/cracking-material-failure risk
-  - T3: hydrogen-adjusted degradation multiplier (physics-informed scenario quantity, not a supervised target)
-- Repo skeleton: data/ models/ quantum/ workflow/ slides/ tests/ environment lock
-- Cross-validate the custom XLSX scanner against openpyxl/pandas (install into venv)
+Each stage lists its output, its gate, and what happens if the gate fails.
 
-Acceptance: parser cross-check passes on 100% of rows for key fields; target definitions written down.
+### Stage A: primary-source reading (no code)
+- Read: Somerday et al. 2013 (Acta Mater.), Staykov et al. 2014 (Int. J. Quantum Chem.),
+  San Marchi et al. PVP2019-93803 (design curves), and the three quantum-for-corrosion
+  works (npj Quantum Inf. 2023 surface embedding; arXiv 2406.18759; arXiv 2412.07933),
+  plus Bauer et al. 2020.
+- Output: an equation sheet. Every symbol of the passivation model with value, unit,
+  source page, and provenance class; every DFT value with functional and slab model.
+- Gate: no symbol without a sourced value or an explicit "unknown" flag.
+- If a paper is not accessible: record it as an access gap and use the authors' slides,
+  marked as secondary. Access status of the two journal papers is currently unknown.
 
-## Phase 1 — Classical exposure-normalized baseline (gate: beats naive baselines)
+### Stage B: verify the classical engine beyond Kmax
+- Reproduce an independently published crack-evolution curve with HELPR (candidate:
+  the a/t versus cycles curves in the Sandia structural-integrity slides).
+- Gate: agreement within the digitization error of the published curve.
+- If it fails: locate the difference (stress-intensity method, aspect-ratio rule, curve
+  version) before any life number is used.
 
-Data work:
+### Stage C: reference data for the oxygen effect
+- Digitize the X52 da/dN versus delta-K curves in H2 with controlled O2 from the
+  published figures; quantify digitization error by repeating the digitization and by
+  recovering the axis calibration points.
+- Output: CSV files with per-point uncertainty and figure provenance.
+- Gate: calibration points recovered within the stated error.
 
-- Acquire PHMSA annual gas transmission/gathering reports (mileage/segment exposure denominators) via browser download behavior or manual user download — NOT one-shot base64
-- Build incident + exposure panel; document join keys and reporting-criteria changes over time
-- Feature set: installation/manufacture year, diameter, wall thickness, seam, coating, CP, inhibitors, pressure/MAOP, inspection history fields (Part J), system type
+### Stage D: implement the published passivation model
+- Implement the model exactly as written in Stage A, with the authors' parameter values.
+- Test 1: predict the onset of accelerated growth for the digitized conditions.
+- Test 2: the documented low-pressure case, where the authors report the model fails.
+  The implementation is expected to fail there too; if it does not, that is an error.
+- Gate: Test 1 within data scatter; Test 2 reproduces the published discrepancy.
 
-Modeling:
+### Stage E: decision gate (the central question)
+- Propagate the range of the passivation coverage found in Stage A through the model
+  into the onset condition, then through HELPR into life, for operating cases taken
+  from published pipeline analyses and PHMSA geometry distributions.
+- In the same framework, vary initial flaw size over the detection limits reported for
+  current inspection tools.
+- Output: a ranked table of which uncertainty moves the engineering result, with intervals.
+- Branches:
+  - E1. Passivation coverage or dissociation barrier dominates: Stage F is justified.
+  - E2. Flaw size dominates: Stage G is the relevant quantum contribution.
+  - E3. Neither: report that the limit is elsewhere (for example missing test data) and
+    state what measurement would remove it.
 
-- Baselines: age-only heuristic, logistic regression, gradient-boosted trees
-- Validation: temporal split (train <= year Y, test after), no leakage from post-incident fields, calibration (Brier/ECE), AUROC/AUPRC
-- Deliverable: reproducible notebook/script + metrics table + failure analysis (missingness ~54% on pipe descriptors is a first-class finding, not an inconvenience)
+### Stage F: quantum computation (only if E1)
+- F1. Classical reference first: spread of the target quantity across DFT functionals
+  and, where feasible, an embedded correlated method. This spread is the classical
+  uncertainty that a quantum calculation would have to beat.
+- F2. Smallest model of the quantity (cluster or embedded active space on Fe(100) with
+  O and H), with exact diagonalization of the same Hamiltonian as reference.
+- F3. Circuits on free simulators; report energy error, shots, depth.
+- F4. Resource estimate for a model large enough to be physically meaningful, compared
+  with published estimates for corrosion chemistry.
+- Gate: F1 shows a classical spread that matters according to Stage E. If the classical
+  spread is already small, the quantum calculation is not needed and that is reported.
+- Requires installing PySCF locally (free, CPU).
 
-Acceptance: model beats age-only heuristic with calibrated probabilities, or we document why data do not support it — either outcome is reported honestly.
+### Stage G: quantum sensing (only if E2, or as documented future work)
+- Convert the Stage E flaw-size sensitivity into a required detection limit.
+- Simulate the sensor response (NV magnetometry; fiber with loss) to check whether the
+  requirement is physically reachable, using published sensor parameters only.
+- Gate: stated as a requirement-versus-capability comparison, not a performance claim.
 
-## Phase 2 — Physics feature layer (gate: cited, parameterized, uncertainty-tagged)
+### Stage H: integration into integrity management
+- Express the result as quantities an operator uses: re-inspection interval, allowable
+  pressure-cycling envelope, gas-purity specification, each with its interval.
+- State explicitly which classical step is improved and which is unchanged.
 
-- Hydrogen degradation parameters from literature: grade-dependent fracture toughness/fatigue response (NIST X70 study, SRNL review, 2026 vintage-steel FCG preprint as lead-only)
-- MP anchors already pulled: FeH/FeH3 formation energies, alpha-Fe structure/magnetism
-- Scenario multipliers for hydrogen blend percentages (0/15/50/100%) explicitly tagged as assumption-laden
-- Output: `physics_features.yaml` with every parameter carrying source + uncertainty + applicability range
+## 6. Order and dependencies
 
-Acceptance: no uncited number in the layer; every extrapolation labeled.
+A -> (B, C in parallel) -> D -> E -> F or G -> H. Stage E is the only point where the
+direction of the quantum work is decided.
 
-## Phase 3 — Quantum micro-experiment (the core quantum artifact)
+## 7. Open decisions for the operator
 
-System design:
+1. Scope: hydrogen fatigue/fracture only, or also corrosion? Corrosion is half of the
+   challenge statement and is currently untouched.
+2. Journal access: can the two paywalled papers be supplied if no open copy exists?
+3. PySCF installation for Stage F (free, local).
+4. PHMSA annual-report denominators: needed only for incident-rate modelling, which this
+   plan does not include. Confirm that this stays out of scope.
 
-- Model: small Fe cluster or embedded Fe fragment with one H at (a) tetrahedral-like interstitial position and (b) vacancy-adjacent trapped position
-- Active space: Fe 3d + H 1s dominated orbitals around the H site, following the Christopoulou et al. localization pattern; document decoupling justification
-- Classical exact reference: CASCI/exact diagonalization of the same active-space Hamiltonian (PySCF or equivalent — install locally)
+## 8. Not in this plan
 
-Quantum execution:
-
-- Algorithms: VQE (LUCJ/ADAPT-style ansatz) and SQD-style sampling + classical subspace diagonalization, mirroring the 2026 FeO preprint pattern
-- Backends: free qBraid simulators only — qir-sv (30q, fixed-free), mimiq-sv/mps, ionq simulator; NO GPU/QPU without fresh approval
-- Metrics: absolute energy error vs exact (mHa), trapping-energy error, shots-to-convergence, circuit depth/gate counts, classical post-processing cost
-- Validation logic: energy DIFFERENCES benefit from error cancellation — test this explicitly rather than assuming it
-
-Acceptance: reproduce the sign and approximate magnitude of the trapping-energy ordering within a pre-registered error budget on the exact same Hamiltonian; document all failures. A negative result here is still a valid hackathon artifact if honestly analyzed — that is what "realistic roadmap" means.
-
-Scaling analysis (the "plausible advantage" evidence):
-
-- Resource estimate for realistic trap models (defect supercell, multiple H) using Bauer et al. framework: qubit count, T-count/runtime class, what classical methods cost at the same accuracy
-- Written as a roadmap table: what is feasible now / at 100 good qubits / at fault tolerance
-
-## Phase 4 — Integrity workflow integration (gate: end-to-end demo)
-
-- Risk engine: classical score x hydrogen scenario multiplier, with uncertainty propagation
-- Decision outputs mapped to real integrity practice: ECDA/ICDA/SCCDA prioritization, ILI tool selection note, reassessment interval scenario
-- Demo artifact: CLI or notebook walking one hypothetical pipeline segment through scenario analysis 0% -> 100% hydrogen
-- Quantum-sensing slide: NV/OPM magnetometry as validation lane, benchmarked honestly against conventional MFL/Hall sensors per the 2026 review's criteria (geometry control, lift-off, inversion, calibration)
-
-## Phase 5 — Deliverables
-
-Slides (5-8) mapped one-to-one to judging criteria:
-
-1. Problem + impact numbers (PHMSA audited stats)
-2. Classical baseline and its failure under novel hydrogen service
-3. The missing microscopic quantity: hydrogen trapping energetics
-4. Quantum experiment: design, validation vs exact reference, cost accounting
-5. Advantage plausibility analysis (honest scaling table)
-6. Integrity-workflow integration + sensing validation roadmap
-7. Roadmap + risks + what we would measure next
-
-Repo: reproducible env, README with exact commands, artifacts index, negative results included.
-
-## Risk register and fallbacks
-
-- Annual-report exposure join proves messy -> fallback: use system-type/year stratified incidence rates, clearly labeled as partial denominators
-- Cluster model too correlated for exact reference -> shrink active space; validation must stay exact-same-Hamiltonian, never against a different calculation
-- VQE noise floor too high -> SQD-first design is already the fallback; document VQE as negative control
-- No quantum experiment converges in time -> deliver scaling analysis + validated Hamiltonian construction as the quantum artifact; honesty beats vaporware
-- MP data misused -> never present bulk hydride energies as trapping energies; they are reference anchors only
-
-## Explicit non-goals
-
-- No claim of demonstrated quantum advantage
-- No QML-on-tabular as the core pitch
-- No paid QPU/GPU use without fresh explicit approval
-- No end-to-end production integrity software — this is a validated prototype + roadmap
+- Quantum machine learning on PHMSA tables.
+- Any claim of quantum advantage; Stage F can at most show a validated small calculation
+  and a resource estimate.
+- Field-performance claims for any sensor.
