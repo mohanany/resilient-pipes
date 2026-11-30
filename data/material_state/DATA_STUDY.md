@@ -106,3 +106,43 @@ not to gaseous pipeline service. Applying it to 60-100 bar gaseous H2 would over
 lattice hydrogen by orders of magnitude. Rule adopted: every uptake parameter must carry
 a charging-regime tag (electrochemical / gaseous) and cross-regime use is forbidden
 without explicit conversion evidence.
+
+## Addendum 2 — HyBlend CRADA final report authoritative findings (OSTI 2583498, March 2025)
+
+Source: HyBlend final report CRD-21-17525, Sandia materials testing on 12+ pipe steels
+(vintage + modern), pages 11-12. These are program-level verified findings, not single-paper claims.
+
+Fatigue crack growth in gaseous H2:
+1. Two regimes: pressure-dependent ∝ sqrt(fugacity) at low ΔK; pressure-INDEPENDENT
+   between 1 and 200 bar at high ΔK.
+2. At low pressure AND low ΔK, rates converge with moist-air measurements — H2 acceleration
+   can vanish entirely in part of the loading space.
+3. FCG nominally independent of microstructure across X42-X120 grades — justifies the
+   single design-curve approach for fatigue, and means microstructure modeling effort
+   belongs on FRACTURE and TRAPPING, not base-metal fatigue.
+4. Welding does not affect FCG (given no >1mm defects and neglecting residual stress).
+
+Fracture resistance in gaseous H2:
+5. Weakly pressure-dependent: testing scatter as large as the mean 1-vs-200 bar difference.
+6. Strength-dependent: higher strength → more sensitive. Vintage steels modest reduction
+   vs air; modern steels large reduction.
+7. Welds/HAZ nominally similar to base metal of same strength (limited data).
+
+Surface uptake — direct evidence against a naive assumption:
+8. Engineered defects on the OUTSIDE of pressure-cycled pipe induced hydrogen-assisted
+   failure without direct H2 exposure: "native oxides and surface scale do not prevent
+   H uptake and hydrogen-assisted fracture". Uptake layer must not assume protective films.
+
+Model/framework findings:
+9. Design curves are a nominal UPPER BOUND across all tested conditions — conservative by construction.
+10. Fracture-mechanics life predictions are conservative partly because cracks are assumed
+    to grow from the first cycle — crack INITIATION is not credited. Quantified opportunity:
+    initiation modeling is an accuracy lever independent of materials parameters.
+11. K-controlled single-specimen methodology measures FCG + fracture on the same specimen —
+    published datasets structured this way should be treated as paired, not independent.
+
+Data access notes:
+- Sandia Granta MI database (granta-mi.sandia.gov) UNREACHABLE from this environment (curl 000) — flagged as access gap.
+- h-mat.org reachable (200) — membership consortium, public data availability TBD.
+- Comprehensive public test-results overview "being prepared for public release" as of March 2025 — recheck availability.
+- Detailed numbers live in PVP papers (PVP2022-84757, PVP2024-123477, PVP2023-105622, IPC2024-134173) — mostly paywalled ASME; figure digitization or author contact needed.
