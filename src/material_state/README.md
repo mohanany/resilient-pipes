@@ -30,22 +30,22 @@ Cross-cutting rules (enforced in parameters.py):
 - The uptake layer cannot yet translate gas composition into lattice concentration for
   gaseous service (missing gaseous Sieverts solubility calibration — documented gap).
 
-## Sensitivity gate result (sensitivity_study.py, 2026-11-30)
+## Sensitivity gate v2 (corrected — see negative-results.md for v1 retractions)
 
-Scenario: 12.7 mm wall, 2 mm initial flaw, 250 MPa mean stress, R=0.5, X65-class.
+Scenario: X52-class pipe OD 324 mm, t 12.7 mm, flaw a/t=0.25, hoop 245 MPa, daily cycles.
 
-| blend | toughness case | median life (cycles) |
-|---|---|---|
-| air | air | 11,667 |
-| 25% H2 | air | 2,605 |
-| 25% H2 | H2-degraded | 2,422 |
-| 100% H2 | air | 1,768 |
-| 100% H2 | H2-degraded | 1,596 |
+| R ratio | blend | toughness | median life |
+|---|---|---|---|
+| 0.9 | any | any | no failure in ~2700 yr |
+| 0.57 | air | air | 373 yr |
+| 0.57 | 25% H2 | air | 7.8 yr |
+| 0.57 | 25% H2 | H2-degraded | 7.2 yr |
+| 0.57 | 100% H2 | air | 5.1 yr |
+| 0.57 | 100% H2 | H2-degraded | 4.5 yr |
 
-**Finding: hydrogen acceleration of fatigue crack GROWTH dominates over fracture
-toughness degradation by roughly an order of magnitude in this scenario** (4.5x life
-reduction from growth-rate acceleration vs ~7-10% additional from the toughness channel).
-Consequence: the high-value modeling target is impurity/uptake modulation of the GROWTH
-rate — exactly where master curves are silent — rather than further refinement of
-fracture toughness alone. Caveat: scenario-dependent; higher stress or larger flaws
-shift weight toward the fracture channel. This is ONE scenario, not a universal claim.
+**Finding: the pressure-cycling regime dominates all material variables.** At realistic
+transmission operation (R~0.9), fatigue is not the driver at any blend. Under aggressive
+cycling, hydrogen acceleration of crack growth costs ~48x life while toughness degradation
+adds ~10%. Consistent with Sandia's structural-integrity conclusions. Next correct steps:
+replace the uptake layer with the Somerday 2013 crack-tip competitive-adsorption framework
+and run the analysis inside HELPR's full probabilistic framework with PHMSA-derived inputs.

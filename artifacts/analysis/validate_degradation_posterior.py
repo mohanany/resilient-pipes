@@ -33,7 +33,11 @@ for label, path in [
         posterior["samples"][::20], np.linspace(0, conc.max(), 100)
     )
     xi_p5, xi_p95 = np.percentile(xi_samples, [5, 95])
-    at_bound = float(np.mean((b_samples > 2.9) | (b_samples < 0.3)))
+    # honest metric: fraction of posterior within 5% of the declared bound edges
+    b_lo, b_hi = law.b_bounds
+    edge_lo = b_lo + 0.05 * (b_hi - b_lo)
+    edge_hi = b_hi - 0.05 * (b_hi - b_lo)
+    at_bound = float(np.mean((b_samples > edge_hi) | (b_samples < edge_lo)))
     RESULTS[label] = {
         "k0_mpa_sqrtm": round(k0, 1),
         "acceptance": round(posterior["acceptance_rate"], 3),

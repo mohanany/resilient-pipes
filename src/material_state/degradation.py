@@ -1,11 +1,14 @@
 """Layer 3: degradation law — fracture resistance vs lattice hydrogen content.
 
-We use the Mandal-type saturation form documented in DATA_STUDY.md:
+We use the Mandal saturation form as published in the hydrogen-embrittlement
+literature (Mandal et al.; see fit_degradation_law.py provenance):
 
-    K(C) = K0 * (1 - xi * (1 - exp(-eta * C))^b)
+    K(C) / K(0) = xi + (1 - xi) * exp(-eta * C^b)
 
-with K0 the hydrogen-free toughness, xi the saturation loss fraction,
-eta the concentration scale, and b a shape exponent.
+with K0 the hydrogen-free toughness, xi the RESIDUAL toughness fraction at
+saturation (not the loss fraction), eta the concentration scale, and b a shape
+exponent. An earlier draft of this module used a non-standard invented form;
+that was corrected after the parameterization audit (see negative-results.md).
 
 The first-round analysis established that these parameters are NOT identifiable
 from the current electrochemical-charging data: bootstrap distributions hit
@@ -32,7 +35,7 @@ class DegradationLaw:
 
     def predict_curve(self, concentrations: np.ndarray, xi: float, eta: float, b: float) -> np.ndarray:
         """Toughness ratio K(C)/K0 along the curve."""
-        return 1.0 - xi * (1.0 - np.exp(-eta * concentrations)) ** b
+        return xi + (1.0 - xi) * np.exp(-eta * np.power(concentrations, b))
 
     def fit_posterior(
         self,

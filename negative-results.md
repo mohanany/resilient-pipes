@@ -5,3 +5,30 @@
 - Materials Project API access now works (user-provided key stored in approved secrets location). Remaining limitation: MP contains only ideal bulk crystal entries for Fe-H, all metastable/theoretical. There are no direct entries for interstitial H trapped at defects/grain boundaries in bcc steel, so MP data seed model design but cannot parameterize hydrogen trapping by themselves.
 - Pure incident-only PHMSA data is not enough for calibrated prediction of pipeline-segment risk because there are no non-incident exposure rows.
 - Claiming near-term quantum advantage for tabular incident prediction is not credible from current evidence; encoding cost, small data size, strong classical baselines, and lack of demonstrated practical QML advantage all oppose it.
+
+## Correction log — 2026-11-30 self-audit (prompted by operator review)
+
+1. RETRACTED: sensitivity v1 "air" row was actually 1% H2 (blend floored via max(blend,0.01)).
+   CC2938 at 1% H2 is already ~10x the air Paris rate at high dK. v1's "4.5x life reduction"
+   claim was wrong. v2 uses the air Paris curve for the 0% case.
+2. RETRACTED: "b hits bounds in 57%/64% of samples" was a bogus metric — threshold 2.9 vs
+   actual bound 5.0. Honest metric: 0% (X65) and 7% (X52). Non-identifiability evidence now
+   rests on X52's wide xi credible interval [0.26, 0.96], which remains valid.
+3. CORRECTED: degradation.py initially used an invented non-standard saturation form;
+   replaced with the literature Mandal form xi + (1-xi)exp(-eta*C^b). The apparent xi
+   contradiction (0.82 vs 0.18) was a parameterization difference, not a numerical error.
+4. RETRACTED: "no published FCG data with controlled impurities" — false. Somerday et al.
+   2013 (Acta Mater.) measured X52 FCG in H2 with 10-1000 vppm O2 and published a physics
+   model (O2 diffusion in crack channel + competitive adsorption passivation). Our simple
+   uptake inhibition model is strictly weaker than published work; replacing it with the
+   Somerday framework is the correct next step.
+5. NOTED: v1 scenario (167 MPa cyclic range, R=0.5) was unrealistic for transmission
+   service. v2 uses R=0.9 (transmission) and R=0.57 (storage-like) per published analyses.
+
+## Sensitivity v2 corrected findings (X52-class, OD324/t12.7, a/t=0.25, 245 MPa hoop)
+- R=0.9 transmission cycling: no failure within 1e6 cycles (~2700 yr) at ANY blend or
+  toughness state — pressure cycling regime dominates everything.
+- R=0.57 storage-like cycling: air 373 yr; 25% blend 7.8 yr (~48x reduction);
+  100% H2 5.1 yr. Toughness degradation adds only modest further reduction (~8-12%).
+- Consistent with Sandia's published conclusion: blending ratio is secondary;
+  pressure cycling management and defect condition dominate risk.

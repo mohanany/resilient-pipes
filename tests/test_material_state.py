@@ -76,7 +76,7 @@ class TestDegradationLaw:
         conc = np.array([0.0, 100.0])
         curve = law.predict_curve(conc, xi=0.8, eta=3.0, b=1.5)
         assert curve[0] == pytest.approx(1.0)
-        assert curve[1] == pytest.approx(1.0 - 0.8)
+        assert curve[1] == pytest.approx(0.8)  # xi is the residual saturation fraction
 
     def test_posterior_recovers_synthetic_truth(self):
         law = DegradationLaw(k0=75.0)
