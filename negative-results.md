@@ -75,3 +75,8 @@ inside HELPR.
   Result shift: X52 xi 90% CI [0.26, 0.96] -> [0.35, 0.95]; X65 unchanged [0.80, 0.85].
 - Scope limit of the acceptance test, stated explicitly: it verifies only the initial
   stress-intensity solution (Kmax). Crack-growth life is NOT benchmarked yet.
+
+## Access gaps 2026-12-01
+- phmsa.dot.gov annual-report page: Akamai "Access Denied" from this environment.
+  Workaround candidates: Zenodo/PUDL archive, data.transportation.gov portal. OPEN.
+- Zenodo API record 7683351: empty response. OPEN.
