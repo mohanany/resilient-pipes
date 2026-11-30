@@ -46,3 +46,16 @@ still_needed:
   - "da/dN vs delta-K curves in H2 at varying O2/frequency/pressure (Somerday X52 Acta Mater 2013; X65 PVP2025; vintage-steel 2026 preprint) — mostly figures, require digitization"
   - "gaseous-hydrogen fracture toughness K_JQ,H values (NIST 21 MPa study on 4 modern steels; X70 JNGSE 2022) — check NIST data repository"
   - "surface coverage / adsorption isotherm data for H2 and O2 on iron — needed for the uptake layer boundary condition"
+
+oxygen_inhibition_model_sources:
+  - id: S1
+    title: "Hydrogen Embrittlement of Structural Steels (DOE AMR 2013, PD025)"
+    url: "https://www.hydrogen.energy.gov/docs/hydrogenprogramlibraries/pdfs/review13/pd025_somerday_2013_o.pdf"
+  - id: S2
+    title: "Understanding the bounds of oxygen mitigated hydrogen embrittlement in ferritic steels"
+    url: "https://www.osti.gov/servlets/purl/1642713"
+  - id: S3
+    title: "Enhancing Reliability of Hydrogen-Assisted Cracking Properties Measured in H2 Gas"
+    url: "https://www.osti.gov/servlets/purl/1315113"
+  - note: "Slides only. Acta Mater. 2013 paper (10.1016/j.actamat.2013.07.001) not yet read."
+    retrieved: "2026-12-01"

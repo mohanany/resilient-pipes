@@ -13,10 +13,21 @@ additional gas-composition permeation data become available.
 """
 from __future__ import annotations
 
+import csv
 import math
-from dataclasses import dataclass
+import re
+from dataclasses import dataclass, field
+from pathlib import Path
 
 from material_state.parameters import ChargingRegime, ModelParameter
+
+
+L360_PERMEATION_TABLE = (
+    Path(__file__).resolve().parents[2] / "data" / "material_state"
+    / "l360_permeation_vs_environment.csv"
+)
+PURE_HYDROGEN_LABEL = "6 MPa H2"
+O2_ONLY_PATTERN = re.compile(r"(\d+) ppm O2 \+ 6 MPa H2")
 
 
 @dataclass
@@ -34,28 +45,52 @@ class UptakeModel:
     """
 
     inhibition_strength: ModelParameter
+    point_implied_strengths: dict = field(default_factory=dict)
 
     @classmethod
-    def calibrated_to_l360(cls) -> "UptakeModel":
-        # Point-implied strengths from phi = 1/(1 + k*c):
-        # 35 ppm -> phi=0.449  => k = 0.0351 per ppm
-        # 350 ppm -> phi=0.0325 => k = 0.0850 per ppm
-        strength_center = math.sqrt(0.0351 * 0.0850)  # geometric mean ~0.0546
-        strength_spread = 0.0300  # spans both implied values at ~1 sigma
+    def calibrated_to_l360(cls, table_path: Path = L360_PERMEATION_TABLE) -> "UptakeModel":
+        """Calibrate from the committed L360 permeation table (Zhou, Zhou & Zhang 2024).
+
+        Each O2-only row implies one strength via phi = 1 / (1 + k * c). All numbers
+        are DERIVED from the table. Modelling choices (ASSUMED, declared): the central
+        value is the geometric mean of the implied strengths, and the uncertainty is
+        half their range. The implied strengths disagree by a factor > 2, which is
+        direct evidence that this single-parameter form does not describe the data.
+        """
+        flux_by_o2_ppm = {}
+        baseline_flux = None
+        with open(table_path, newline="") as table_file:
+            for row in csv.DictReader(table_file):
+                environment = row["environment"]
+                flux = float(row["steady_state_current_uA_cm2"].split("±")[0])
+                if environment == PURE_HYDROGEN_LABEL:
+                    baseline_flux = flux
+                    continue
+                oxygen_only = O2_ONLY_PATTERN.fullmatch(environment)
+                if oxygen_only:
+                    flux_by_o2_ppm[float(oxygen_only.group(1))] = flux
+        if baseline_flux is None or len(flux_by_o2_ppm) < 2:
+            raise ValueError("permeation table lacks the pure-H2 row or two O2-only rows")
+
+        implied = {
+            o2_ppm: (baseline_flux / flux - 1.0) / o2_ppm
+            for o2_ppm, flux in flux_by_o2_ppm.items()
+        }
+        strengths = list(implied.values())
         inhibition = ModelParameter(
             name="o2_inhibition_strength",
-            value=round(strength_center, 5),
-            uncertainty=strength_spread,
+            value=math.exp(sum(math.log(strength) for strength in strengths) / len(strengths)),
+            uncertainty=(max(strengths) - min(strengths)) / 2.0,
             units="1/ppm_O2",
-            provenance="Zhang et al. L360 permeation study (6 MPa H2); "
-            "two-point calibration, provisional",
+            provenance="Zhou, Zhou & Zhang, Materials 17(9):2157 (2024), Table 3; "
+            "derived from l360_permeation_vs_environment.csv",
             regime=ChargingRegime.GASEOUS,
             distribution="normal",
-            bounds=(0.0, 1.0),
-            notes="High-uncertainty: two points cannot validate the "
-            "functional form. Do not extrapolate beyond 350 ppm O2.",
+            bounds=(0.0, max(strengths) * 2.0),
+            notes="Provisional. Valid only inside the measured O2 range of the table. "
+            "Superseded in principle by the Somerday crack-tip passivation model.",
         )
-        return cls(inhibition_strength=inhibition)
+        return cls(inhibition_strength=inhibition, point_implied_strengths=implied)
 
     def reduction_factor(self, o2_ppm: float) -> float:
         """Hydrogen entry flux relative to pure-H2 baseline at given O2 level."""

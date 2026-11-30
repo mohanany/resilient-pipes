@@ -66,3 +66,12 @@ temperature 293 K (not in slides) and +/-10% tolerance (declared engineering tol
 The homemade integrator in fatigue.py is now RETIRED for quantitative use; HELPR's
 solver is the quantitative engine. Platform validated — sensitivity analysis may proceed
 inside HELPR.
+
+## Cleanup 2026-12-01 — numeric provenance enforced in src/
+- Removed: fatigue.py, sensitivity_study.py, end_to_end_demo.py (retired, failed benchmark).
+- assessment.py: geometry factor and reliability level have no defaults any more.
+- uptake.py: calibration derived from the committed table instead of hardcoded numbers.
+- validate_degradation_posterior.py: scatter derived from replicates, not assumed 0.03.
+  Result shift: X52 xi 90% CI [0.26, 0.96] -> [0.35, 0.95]; X65 unchanged [0.80, 0.85].
+- Scope limit of the acceptance test, stated explicitly: it verifies only the initial
+  stress-intensity solution (Kmax). Crack-growth life is NOT benchmarked yet.

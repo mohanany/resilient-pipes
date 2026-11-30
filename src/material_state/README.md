@@ -12,7 +12,8 @@ Layer chain, each independently testable:
 3. **degradation.py** — Mandal-form toughness degradation with Metropolis-MCMC posterior.
    No point estimates: predictions are posterior-predictive bands. Validated on real
    X65/X52 toughness data. X65 residual fraction xi is constrained (90% CI [0.80, 0.85]);
-   X52 is not (90% CI [0.26, 0.96]). The measurement scatter (0.03) is an assumed value.
+   X52 is not (90% CI [0.35, 0.95]). Measurement scatter is derived from the two uncharged
+   replicates per steel (0.032 and 0.016), so it is itself weakly constrained.
 4. **assessment.py** — critical-flaw propagation: toughness posterior -> critical flaw
    distribution -> detection requirement. Quadratic toughness-to-flaw scaling amplifies
    material uncertainty into inspection cost.
@@ -22,8 +23,8 @@ Cross-cutting rules (enforced in parameters.py):
 - Electrochemical-regime parameters cannot be silently applied to gaseous service.
 
 ## Status and honest limitations
-- 16/16 unit tests pass (pytest).
-- End-to-end demo reproduces the chain on real data (artifacts/analysis/end_to_end_demo.py).
+- 16/16 unit tests pass (pytest). No end-to-end chain exists: uptake and trapping are
+  not connected to any analysis.
 - Validated layers: degradation (real data), assessment (analytic). Uptake is a provisional
   two-point calibration. Trapping uses assumed literature parameters, unfitted.
 - NOT yet coupled to HELPR fatigue evolution; the fracture-resistance channel is isolated first.

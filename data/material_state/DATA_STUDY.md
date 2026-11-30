@@ -173,3 +173,63 @@ Strategic conclusion for the model architecture (evidence-bounded):
   adds value over current practice; modern-vs-vintage divergence is the key empirical fact.
 - For UPTAKE: oxides do not block entry; gas impurities modulate entry by >30x. This layer
   remains the project's differentiating contribution.
+
+## Addendum 4 — Oxygen-inhibition model: what the primary sources actually say (2026-12-01)
+
+Sources read directly (text extracted from the public PDFs, page numbers given):
+- [S1] Somerday et al., DOE Annual Merit Review 2013, project PD025
+  (hydrogen.energy.gov .../review13/pd025_somerday_2013_o.pdf), pp. 8-10, 12
+- [S2] "Understanding the bounds of oxygen mitigated hydrogen embrittlement in ferritic
+  steels", Sandia, OSTI 1642713, pp. 3, 8-9, 11, 14, 19-20, 24-25
+- [S3] Somerday, "Enhancing Reliability of Hydrogen-Assisted Cracking Properties Measured
+  in H2 Gas", OSTI 1315113, pp. 17-18, 37
+The Acta Materialia 2013 paper itself (doi 10.1016/j.actamat.2013.07.001) was NOT read;
+everything below is from the authors' own slides.
+
+Structure of the published model:
+1. Premise: O2 out-competes H2 for sites on freshly exposed crack-tip surface; fresh area
+   per cycle is proportional to the inert crack-growth increment [S3 p.17].
+2. Key assumption: O2 adsorption is rate-limited by O2 DIFFUSION in the crack channel,
+   steady-state profile, zero O2 pressure at the tip [S1 p.9, S3 p.18].
+3. Result: a critical inert da/dN (or critical frequency) for onset of hydrogen-accelerated
+   growth, depending on O2 fraction, total pressure, frequency, R, delta-K, yield strength,
+   modulus, O2 diffusivity, and two surface quantities: the oxygen coverage required to
+   passivate (z_crit / z_pass) and the oxygen site density [S1 p.10, S2 p.3].
+
+Consequences for this project:
+- The transport part needs no electronic-structure input. The ONLY places electronic
+  structure enters are the passivation coverage and the site density.
+- That coverage is not settled: [S2 p.14] reports DFT O-H repulsions above 0.2 eV out to
+  third neighbours and concludes "Only 1/10 of a monolayer of O adsorption is enough to
+  block H adsorption - Much less than 6 monolayers is required". The critical inert growth
+  rate is inversely proportional to this coverage in the model equation.
+- Documented model failure: "Passivation model does not completely account for pressure
+  effects"; at low pressure the critical growth rate "becomes pressure dependent"
+  [S2 p.11]. Low hydrogen partial pressure is the blending regime.
+- Adatom interactions are stated to be "computed accurately in only a few systems, exact
+  nature (e.g. coverage dependence) unknown" [S2 p.24]; coverage dependence "cannot be
+  explained using conventional methods" [S2 p.25].
+- DFT (Staykov et al., Int. J. Quantum Chem. 2014, cited on [S3 p.37]): preadsorbed O on
+  Fe(100) raises the H2 dissociation activation energy. The slide lists transition-state
+  values of 0.1 eV and 0.6 eV; the text extraction does not preserve which panel is which,
+  so the assignment must be confirmed in the paper before the numbers are used.
+- Experimental support: O2 pre-exposure prevents deuterium adsorption on X52 in TDS
+  [S2 p.19]; O2 mitigation observed across ferritic steels independent of strength,
+  microstructure and composition [S2 p.20].
+
+Status of the earlier concern ("adsorption energy may not be the controlling parameter"):
+partially confirmed. Adsorption ENERGY is not a model input. The electronic-structure
+quantities that do matter are (a) the O coverage that blocks H2 dissociation, governed by
+lateral O-H interactions, and (b) the H2 dissociation barrier versus O coverage.
+Whether DFT is insufficiently accurate for these is NOT established by these sources.
+
+## Addendum 5 — L360 permeation table verified against the paper (2026-12-01)
+
+l360_permeation_vs_environment.csv matches Table 3 of Zhou, Zhou & Zhang, Materials
+17(9):2157 (2024) cell for cell (Europe PMC full text PMC11085601). Anomaly present in the
+published table itself: with 2.5% CO2 the O2 ordering inverts (350 ppm O2 -> 0.5217,
+35 ppm O2 -> 0.0289 uA/cm2), opposite to the O2-only rows. Unresolved: either a real
+CO2-O2 interaction or swapped rows in the paper. The mixed CO2+O2 rows must not be used
+for calibration until this is resolved. The two O2-only rows imply inhibition strengths
+of 0.0351 and 0.0850 per ppm under phi = 1/(1+k c), i.e. the single-parameter form is
+inconsistent with the data by a factor of 2.4.

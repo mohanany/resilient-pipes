@@ -7,7 +7,11 @@ Core relation (linear-elastic fracture mechanics, through-wall flaw idealization
 The critical flaw size scales with the SQUARE of toughness. Toughness uncertainty
 therefore amplifies into inspection-requirement uncertainty: this module exists to
 quantify how much of the detectability requirement is driven by material-state
-uncertainty versus geometry/loading uncertainty. Full probabilistic coupling to
+uncertainty versus geometry/loading uncertainty.
+
+The geometry factor and the reliability level have NO defaults: the caller must
+supply them with a documented basis. This module is an analytic screening relation
+only; quantitative crack evolution is delegated to HELPR (see acceptance test). Full probabilistic coupling to
 HELPR (fatigue evolution, pressure spectra) is the documented next step; this
 module deliberately isolates the fracture-resistance channel first.
 """
@@ -15,7 +19,7 @@ from __future__ import annotations
 
 import numpy as np
 
-BAR_TO_MPA = 0.1
+BAR_TO_MPA = 0.1  # SI definition: 1 bar = 0.1 MPa
 
 
 def hoop_stress_mpa(pressure_bar: float, outer_diameter_mm: float, wall_thickness_mm: float) -> float:
@@ -33,7 +37,7 @@ def hoop_stress_mpa(pressure_bar: float, outer_diameter_mm: float, wall_thicknes
 def critical_flaw_depth_mm(
     toughness_mpa_sqrtm: float,
     stress_mpa: float,
-    geometry_factor: float = 1.12,
+    geometry_factor: float,
 ) -> float:
     """Critical surface-flaw depth in mm (units: MPa, sqrt(m)->mm via x1000 conversion).
 
@@ -48,7 +52,7 @@ def critical_flaw_depth_mm(
 def critical_flaw_distribution(
     toughness_samples_mpa_sqrtm: np.ndarray,
     stress_mpa: float,
-    geometry_factor: float = 1.12,
+    geometry_factor: float,
 ) -> dict:
     """Propagate toughness posterior samples into critical-flaw statistics."""
     flaws = critical_flaw_depth_mm(np.asarray(toughness_samples_mpa_sqrtm), stress_mpa, geometry_factor)
@@ -64,8 +68,8 @@ def detection_requirement(
     toughness_samples_mpa_sqrtm: np.ndarray,
     stress_mpa: float,
     wall_thickness_mm: float,
-    reliability: float = 0.95,
-    geometry_factor: float = 1.12,
+    reliability: float,
+    geometry_factor: float,
 ) -> dict:
     """Smallest flaw depth inspection must reliably detect.
 
