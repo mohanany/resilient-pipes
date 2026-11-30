@@ -11,8 +11,8 @@ Layer chain, each independently testable:
    X70 baseline parameters carry ASSUMPTION provenance tags from the source study.
 3. **degradation.py** — Mandal-form toughness degradation with Metropolis-MCMC posterior.
    No point estimates: predictions are posterior-predictive bands. Validated on real
-   X65/X52 toughness data; confirms non-identifiability (b hits bounds in >55% of samples;
-   X52 xi 90% CI spans [0.03, 0.87]).
+   X65/X52 toughness data. X65 residual fraction xi is constrained (90% CI [0.80, 0.85]);
+   X52 is not (90% CI [0.26, 0.96]). The measurement scatter (0.03) is an assumed value.
 4. **assessment.py** — critical-flaw propagation: toughness posterior -> critical flaw
    distribution -> detection requirement. Quadratic toughness-to-flaw scaling amplifies
    material uncertainty into inspection cost.
@@ -30,22 +30,17 @@ Cross-cutting rules (enforced in parameters.py):
 - The uptake layer cannot yet translate gas composition into lattice concentration for
   gaseous service (missing gaseous Sieverts solubility calibration — documented gap).
 
-## Sensitivity gate v2 (corrected — see negative-results.md for v1 retractions)
+## Sensitivity gate: NO VALID QUANTITATIVE RESULT YET
 
-Scenario: X52-class pipe OD 324 mm, t 12.7 mm, flaw a/t=0.25, hoop 245 MPa, daily cycles.
+Both v1 and v2 of sensitivity_study.py are retracted (see negative-results.md).
+The simplified integrator in fatigue.py fails the published Sandia benchmark for the
+same pipe and flaw (OD 324 mm, t 12.7 mm, a/t = 0.25, 200 bar):
 
-| R ratio | blend | toughness | median life |
-|---|---|---|---|
-| 0.9 | any | any | no failure in ~2700 yr |
-| 0.57 | air | air | 373 yr |
-| 0.57 | 25% H2 | air | 7.8 yr |
-| 0.57 | 25% H2 | H2-degraded | 7.2 yr |
-| 0.57 | 100% H2 | air | 5.1 yr |
-| 0.57 | 100% H2 | H2-degraded | 4.5 yr |
+- Sandia starting Kmax = 33 MPa.sqrt(m); fatigue.py gives 27.5 (constant factor 1.12).
+- Sandia: blending ratio has no effect on fatigue at R = 0.5; fatigue.py gives a
+  factor ~1.9 between 25% and 100% H2.
 
-**Finding: the pressure-cycling regime dominates all material variables.** At realistic
-transmission operation (R~0.9), fatigue is not the driver at any blend. Under aggressive
-cycling, hydrogen acceleration of crack growth costs ~48x life while toughness degradation
-adds ~10%. Consistent with Sandia's structural-integrity conclusions. Next correct steps:
-replace the uptake layer with the Somerday 2013 crack-tip competitive-adsorption framework
-and run the analysis inside HELPR's full probabilistic framework with PHMSA-derived inputs.
+Only the qualitative ordering survived all three runs and agrees with Sandia's published
+conclusion: the pressure-cycling regime matters more than blend ratio or base material.
+Required before any new number: run HELPR's own crack-evolution solver and reproduce the
+Sandia example as an acceptance test.

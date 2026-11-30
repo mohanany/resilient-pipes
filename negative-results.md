@@ -32,3 +32,21 @@
   100% H2 5.1 yr. Toughness degradation adds only modest further reduction (~8-12%).
 - Consistent with Sandia's published conclusion: blending ratio is secondary;
   pressure cycling management and defect condition dominate risk.
+
+## Correction log 2 — second self-audit of the "corrected" v2 study
+
+6. RETRACTED: all v2 lifetimes (373 / 7.8 / 7.2 / 5.1 / 4.5 yr). The script passed the
+   maximum hoop stress (245 MPa) into an argument treated as MEAN stress, so the R=0.57
+   case ran at 312 MPa max stress (87% of X52 SMYS) and R=0.9 at 258 MPa.
+   With max stress held at 245 MPa the same integrator gives, for R=0.57:
+   air 770 yr, 25% H2 35 yr, 100% H2 19 yr. These are NOT adopted either (item 8).
+7. RETRACTED: "toughness degradation adds 8-12%". At 245 MPa the X65 critical depth is
+   capped at the wall thickness for both air and degraded toughness, so the effect is zero
+   in that scenario; the 8-12% was an artifact of the inflated stress. The scenario was
+   also labelled X52 while using X65 toughness data.
+8. BENCHMARK FAILURE: fatigue.py does not reproduce Sandia's published example for the
+   same geometry (starting Kmax 27.5 vs 33 MPa.sqrt(m); spurious blend dependence at
+   R~0.5). The constant geometry factor is the likely cause. The homemade integrator must
+   not be used for quantitative claims; HELPR's solver replaces it.
+9. STILL TRUE across v1, v2 and the recomputation: pressure-cycling regime dominates;
+   at R=0.9 no growth to failure within 1e6 cycles at any blend.
