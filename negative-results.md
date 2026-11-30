@@ -50,3 +50,19 @@
    not be used for quantitative claims; HELPR's solver replaces it.
 9. STILL TRUE across v1, v2 and the recomputation: pressure-cycling regime dominates;
    at R=0.9 no growth to failure within 1e6 cycles at any blend.
+
+## Acceptance test PASSED — HELPR reproduces Sandia benchmark (2026-11-30)
+
+artifacts/analysis/acceptance/sandia_benchmark_acceptance.py reproduces the Sandia
+H2IQ transmission-pipe example (OD 324 mm, t 12.7 mm, 200 bar, a/t=0.25, 2c=40 mm,
+R=0.5, 100% H2, X52):
+
+- HELPR initial Kmax = 33.01 MPa.sqrt(m) vs Sandia published 33.0 — deviation 0.04%
+- Hoop stress self-check: 245.1 MPa = 68.3% SMYS, matching the slides' "~68% SMYS"
+- 838.8 cycles to a/t=0.8 under these (aggressive) conditions
+
+Every input carries provenance class per NUMERIC-PROVENANCE.md. Two flagged assumptions:
+temperature 293 K (not in slides) and +/-10% tolerance (declared engineering tolerance).
+The homemade integrator in fatigue.py is now RETIRED for quantitative use; HELPR's
+solver is the quantitative engine. Platform validated — sensitivity analysis may proceed
+inside HELPR.

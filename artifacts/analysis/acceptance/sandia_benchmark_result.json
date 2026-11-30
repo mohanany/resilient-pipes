@@ -1,0 +1,12 @@
+{
+  "initial_kmax_helpr": 33.013768768779705,
+  "initial_kmax_expected_sandia": 33.0,
+  "relative_deviation": 0.0004,
+  "tolerance": 0.1,
+  "acceptance_passed": true,
+  "total_cycles_to_a_over_t_0.8": 838.8289951630705,
+  "final_a_over_t": 0.8028304526884041,
+  "hoop_stress_check_mpa": 245.1,
+  "hoop_fraction_of_smys": 0.683,
+  "stress_intensity_method": "anderson"
+}
