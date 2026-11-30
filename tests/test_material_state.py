@@ -136,3 +136,32 @@ class TestAssessment:
         result = detection_requirement(samples, stress_mpa=300.0, wall_thickness_mm=10.0)
         assert result["required_detection_mm"] < result["critical_flaw_median_mm"]
         assert 0.0 < result["required_detection_fraction_of_wall"] < 2.0
+
+
+class TestFatigue:
+    def test_hydrogen_growth_faster_than_air(self):
+        from material_state.fatigue import make_hydrogen_growth_model
+        model = make_hydrogen_growth_model(volume_fraction_h2=1.0)
+        # at moderate delta-K, hydrogen rate exceeds the air Paris curve
+        dn_hydrogen = model.calc_delta_n(1e-4, 20.0, 0.5)
+        import math
+        dn_air = 1e-4 / (6.89e-12 * 20.0 ** 3)
+        assert dn_hydrogen < dn_air  # fewer cycles per increment = faster growth
+
+    def test_cycles_decrease_for_weaker_endpoint(self):
+        from material_state.fatigue import cycles_to_failure, make_hydrogen_growth_model
+        model = make_hydrogen_growth_model(volume_fraction_h2=1.0)
+        far = cycles_to_failure(model, 1e-3, 8e-3, 100.0)
+        near = cycles_to_failure(model, 1e-3, 4e-3, 100.0)
+        assert 0 < near < far
+
+    def test_immediate_failures_counted(self):
+        from material_state.fatigue import fatigue_life_distribution, make_hydrogen_growth_model
+        model = make_hydrogen_growth_model(volume_fraction_h2=1.0)
+        # very low toughness at high stress: critical flaw below initial depth
+        result = fatigue_life_distribution(
+            np.array([5.0, 5.0, 200.0]), model,
+            initial_depth_m=3e-3, mean_stress_mpa=300.0, stress_ratio_r=0.5,
+            wall_thickness_m=12.7e-3, max_cycles=1e6,
+        )
+        assert result["immediate_failure_fraction"] > 0.5

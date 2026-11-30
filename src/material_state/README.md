@@ -29,3 +29,23 @@ Cross-cutting rules (enforced in parameters.py):
 - NOT yet coupled to HELPR fatigue evolution; the fracture-resistance channel is isolated first.
 - The uptake layer cannot yet translate gas composition into lattice concentration for
   gaseous service (missing gaseous Sieverts solubility calibration — documented gap).
+
+## Sensitivity gate result (sensitivity_study.py, 2026-11-30)
+
+Scenario: 12.7 mm wall, 2 mm initial flaw, 250 MPa mean stress, R=0.5, X65-class.
+
+| blend | toughness case | median life (cycles) |
+|---|---|---|
+| air | air | 11,667 |
+| 25% H2 | air | 2,605 |
+| 25% H2 | H2-degraded | 2,422 |
+| 100% H2 | air | 1,768 |
+| 100% H2 | H2-degraded | 1,596 |
+
+**Finding: hydrogen acceleration of fatigue crack GROWTH dominates over fracture
+toughness degradation by roughly an order of magnitude in this scenario** (4.5x life
+reduction from growth-rate acceleration vs ~7-10% additional from the toughness channel).
+Consequence: the high-value modeling target is impurity/uptake modulation of the GROWTH
+rate — exactly where master curves are silent — rather than further refinement of
+fracture toughness alone. Caveat: scenario-dependent; higher stress or larger flaws
+shift weight toward the fracture channel. This is ONE scenario, not a universal claim.
