@@ -1,38 +1,59 @@
-# Stage A equation sheet (IN PROGRESS — not complete)
+# Stage A equation sheet (IN PROGRESS)
 
-Rule: every entry carries value, units, source page, provenance class. Anything unread is UNKNOWN.
+Rule: every entry carries value, units, source page/location, provenance class. Unread = UNKNOWN.
 
-## 1. Quantum-for-corrosion literature resource facts (VERIFIED from full text)
+## 1. Somerday et al. 2013, Acta Materialia 61(16):6153-6170 — READ from full PDF (papers/j.actamat.2013.07.001.pdf)
 
-### Nguyen et al. 2026, npj Quantum Inf. 12:27 (open access, read 2026-12-01)
-Logical resources for ONE shot of qubitized QPE, first-quantization plane-wave,
-NOT including initial state preparation (their Table 1, p.2):
+### Model structure (verified from paper text)
+1. Before acceleration onset: oxygen adsorbed on new crack-tip surface; H uptake limited
+   by extent of adsorbed oxygen; coverage set by BALANCE between rate of new surface
+   creation (inert da/dN per cycle) and diffusion-limited O2 transport through crack channel.
+2. Crack growth increments equal measured inert da/dN; blunting/resharpening mechanism.
+3. Mass balance: adsorbed oxygen = oxygen flux through crack channel to crack tip,
+   per load cycle.
+4. RESULT: analytical expression for critical inert crack growth rate (da/dN)f_crit
+   required to keep oxygen coverage below passivation level z_crit (Eq. 1 in paper).
+   Depends on: O2 concentration in H2, load cycle frequency, load ratio R.
+   Second independent threshold: Kmax must exceed K_T^max for HE activation
+   (stress-driven; intergranular crack path).
+5. Material: X52 ERW pipe, OD 324 mm, ferrite-pearlite, pearlite volume fraction 7-10%
+   (point counting, same plane as Fig. 1).
+6. Testing per ASTM E647-05, compact tension specimens, H2 21 MPa,
+   O2 content 10-1000 vppm, frequencies and R varied.
 
-| Model | logical qubits | T-gates |
+### Parameter values — PARTIALLY EXTRACTED
+- Exact Eq. (1) form: present in paper but equation extraction garbled in PDF text;
+  the slides version (S1 p.9, S3 p.18) gives:
+  (da/dN)_crit * f = [0.3 chi D p_tot (1-nu^2) / (pi z_crit theta_0 R_g T E sigma_0)] * [dK/(a*(1-R))]^2
+  SYMBOLS NOT YET ALL PINNED: chi (O2 mole fraction), D (O2 diffusivity in H2),
+  theta_0 (O surface site density), sigma_0 (yield strength), a* (crack length from notch).
+- Numerical values of D, theta_0, z_crit, sigma_0: UNKNOWN — require careful reading of
+  paper Section 3 tables; flagged for next work session.
+
+## 2. Staykov et al. 2014, Int. J. Quantum Chem. 114(10):626-635 — READ from full PDF
+
+### DFT results on Fe(100) (verified values)
+| Quantity | Value | Notes |
 |---|---|---|
-| Mg dimer [12.7,12.7,19.9] Å | 2292 | 1.04e13 |
-| Mg monolayer [19.8,19.8,32.3] Å | 10358 | 68.2e13 |
-| Mg cluster | 26746 | 68.7e13 |
-| overall range across their models | 2292–38598 | (1.04–1962)e13 |
+| H2 chemisorption stabilization on clean Fe(100) | 0.08 eV | w.r.t. free H2 molecule |
+| H2 dissociation activation barrier, clean Fe(100) | 0.1 eV | transition state |
+| H2 dissociation activation barrier, Fe(100) + preadsorbed O | 0.6 eV | SAME slide ambiguity RESOLVED: paper text confirms 0.1 clean / 0.6 with O |
+| CO dissociation barrier on Fe | 1.5 eV | CO inhibits H2 dissociation by similar mechanism to O2 |
+| CH4 dissociation barrier | 0.8 eV at 2.0 Å | CH4 traces have NO effect on H2 dissociation |
+| Attractive force at 2.0 Å above surface: O2 vs H2 | -2.00 vs -0.85/-0.18 eV/Å | explains O2 winning sites |
+| H atoms: no subsurface migration observed in MD interval | — | first-principles MD, timestep 0.5 fs x 1000 steps |
+| Vacuum slab | 10 Å | model detail |
+| DFT functional | UNKNOWN — not yet extracted from methods section | MUST be pinned before comparison |
 
-Direct quote basis (p.1-2): "Representative computational models for magnesium and niobium
-alloys show that 2292 to 38598 logical qubits and (1.04 to 1962)×10^13 T-gates are required
-for simulating the ground-state energy of these systems under the first quantization
-encoding using plane waves basis."
+### Consequence for quantum targeting (verified chain)
+The controlling electronic-structure quantity in the passivation model is the H2
+dissociation barrier as a function of oxygen coverage — a quantity computed classically
+at DFT level with values 0.1 -> 0.6 eV. The 0.5 eV shift is the inhibition mechanism.
+Whether DFT error in this quantity exceeds its engineering significance is the Stage F
+question, decided only after Stage E sensitivity.
 
-Implication for our roadmap: fault-tolerant QPE on corrosion-relevant cells is thousands
-of logical qubits and >1e13 T-gates — far beyond any near-term hardware. Any near-term
-quantum contribution must come from SMALL embedded active spaces (Gujarati workflow),
-not brute-force QPE of realistic cells.
-
-### Gujarati et al. 2023, npj Quantum Inf. 9:88 (open access, read 2026-12-01)
-- Workflow: automated physics-based local embedding for molecule-surface reactions;
-  two methods compared (valence active space; density-difference natural orbitals).
-- Water dissociation on Mg surface as demo; active spaces as small as (2e,2o) for
-  cluster CCSD reference comparisons; VQE + exact automated circuit simplification.
-- KEY structural finding (p.2): compact active spaces are constructible for surface
-  reactions — supports feasibility of a small Fe/H/O active-space experiment.
-- DETAILED NUMBERS: not yet extracted (paper read in part). UNKNOWN entries remain.
-
-## 2. Passivation model equation sheet — PENDING Stage A completion
-## 3. DFT parameter sheet — PENDING Staykov/Somerday papers
+## 3. Quantum-corrosion resource facts (verified 2026-12-01, kept from previous version)
+Nguyen 2026: Mg corrosion cells need 2292-38598 logical qubits, (1.04-1962)e13 T-gates
+for one qubitized QPE shot, first quantization plane waves, excluding state prep.
+Gujarati 2023: embedded active spaces for surface reactions can be compact ((2e,2o) demo
+for water/Mg); automated physics-based active-space selection + exact circuit simplification.
