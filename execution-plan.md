@@ -1,4 +1,4 @@
-# Execution plan v2 (DRAFT, pending operator approval)
+# Execution plan v2.1 (operator decisions of 2026-12-01 incorporated)
 
 Date: 2026-12-01. Supersedes v1, which was written for a judging-oriented framing and
 targeted a quantity (bulk Fe-H trapping energy) that later evidence showed is not the
@@ -30,7 +30,9 @@ can reduce that limit. A negative answer is an acceptable outcome.
 2. Whether DFT is insufficiently accurate for that coverage or for the dissociation barrier.
 3. Whether HELPR crack-growth life (not only Kmax) matches an independent published result.
 4. Whether flaw-size uncertainty outweighs material-state uncertainty for realistic pipes.
-5. Corrosion (the second half of the challenge statement) has not been studied at all.
+5. Corrosion (the second half of the challenge statement) has not been studied at all;
+   it is now in scope (Stages P and K).
+6. No exposure-normalized corrosion rate has been computed from PHMSA data.
 
 ## 4. Working rules (apply to every stage)
 
@@ -78,12 +80,42 @@ Each stage lists its output, its gate, and what happens if the gate fails.
   The implementation is expected to fail there too; if it does not, that is an error.
 - Gate: Test 1 within data scatter; Test 2 reproduces the published discrepancy.
 
+### Stage P: PHMSA exposure-normalized baseline (classical corrosion likelihood)
+- Download the PHMSA gas transmission and gathering annual-report data (Form F 7100.2-1
+  files, published on the PHMSA annual report data page) and join them with the incident
+  file already analysed.
+- Output: corrosion incidents per mile-year, split by internal/external corrosion and by
+  the attributes both files share (for example decade installed, diameter class), with
+  count-based intervals. The same tables provide the pipe-population distributions used
+  as inputs in Stage E.
+- Gate: the mileage totals computed from the raw files reproduce PHMSA's own published
+  mileage table for the same years.
+- Stated limit: this gives a historical rate for natural-gas service. It cannot by itself
+  say anything about hydrogen service; that is what the physics chain is for.
+
+### Stage K: corrosion physics chain
+- Classical methods to be improved, named explicitly: remaining-strength assessment of
+  metal loss (ASME B31G, Modified B31G, RSTRENG), corrosion growth-rate estimation between
+  inspections, and in-line inspection sizing.
+- Reading first (as in Stage A): the PRCI review of remaining-strength methods, the DOE
+  corrosion-management topic paper, Coelho et al. 2022, Ohaeri et al. 2018, and the
+  corrosion parts of Nguyen et al. 2026 and Gujarati et al. 2023.
+- Output: the same kind of equation sheet as Stage A, plus the list of inputs whose
+  uncertainty is documented in those sources (growth rate, defect sizing, flow stress).
+- Coupling to the hydrogen chain, to be stated only with sources: corrosion and cathodic
+  protection as hydrogen sources at the surface; metal-loss features as sites where
+  cracks start.
+- Gate: every method implemented reproduces a worked example from its own standard or
+  from a published burst-test comparison before it is used.
+
 ### Stage E: decision gate (the central question)
 - Propagate the range of the passivation coverage found in Stage A through the model
   into the onset condition, then through HELPR into life, for operating cases taken
   from published pipeline analyses and PHMSA geometry distributions.
 - In the same framework, vary initial flaw size over the detection limits reported for
   current inspection tools.
+- Add the corrosion inputs from Stage K (growth rate, metal-loss sizing) to the same
+  ranking, so hydrogen-side and corrosion-side uncertainties are compared on one scale.
 - Output: a ranked table of which uncertainty moves the engineering result, with intervals.
 - Branches:
   - E1. Passivation coverage or dissociation barrier dominates: Stage F is justified.
@@ -102,7 +134,9 @@ Each stage lists its output, its gate, and what happens if the gate fails.
   with published estimates for corrosion chemistry.
 - Gate: F1 shows a classical spread that matters according to Stage E. If the classical
   spread is already small, the quantum calculation is not needed and that is reported.
-- Requires installing PySCF locally (free, CPU).
+- PySCF approved by the operator on condition of low resource use. Guard: start with the
+  smallest model, record wall time and peak memory, and do not enlarge the model until
+  the measured cost of the previous size is reported.
 
 ### Stage G: quantum sensing (only if E2, or as documented future work)
 - Convert the Stage E flaw-size sensitivity into a required detection limit.
@@ -117,21 +151,22 @@ Each stage lists its output, its gate, and what happens if the gate fails.
 
 ## 6. Order and dependencies
 
-A -> (B, C in parallel) -> D -> E -> F or G -> H. Stage E is the only point where the
+A -> (B, C, P, K in parallel) -> D -> E -> F or G -> H. Stage E is the only point where the
 direction of the quantum work is decided.
 
-## 7. Open decisions for the operator
+## 7. Operator decisions (2026-12-01)
 
-1. Scope: hydrogen fatigue/fracture only, or also corrosion? Corrosion is half of the
-   challenge statement and is currently untouched.
-2. Journal access: can the two paywalled papers be supplied if no open copy exists?
-3. PySCF installation for Stage F (free, local).
-4. PHMSA annual-report denominators: needed only for incident-rate modelling, which this
-   plan does not include. Confirm that this stays out of scope.
+1. Scope: corrosion is in scope together with hydrogen fatigue and fracture.
+2. Journal access: the operator will try to obtain the two closed papers (list in
+   literature-map.md); until then the authors' slides are used and marked secondary.
+3. PySCF: approved, with the resource guard in Stage F.
+4. PHMSA: the provided data is part of the solution path; exposure denominators are in
+   scope (Stage P).
 
 ## 8. Not in this plan
 
-- Quantum machine learning on PHMSA tables.
+- Quantum machine learning on PHMSA tables (the classical Stage P baseline comes first;
+  any learned model must beat it before it is considered).
 - Any claim of quantum advantage; Stage F can at most show a validated small calculation
   and a resource estimate.
 - Field-performance claims for any sensor.

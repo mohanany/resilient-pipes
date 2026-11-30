@@ -165,3 +165,16 @@ Key scientific reading:
 - ALL Fe-H compounds in MP are metastable at 0 K DFT reference: they decompose toward Fe + H2. This is consistent with the metallurgical reality that hydrogen in pipeline steel exists as dissolved interstitial atoms and trapped H at defects — not as stable bulk hydride phases at ambient conditions.
 - Consequence for mission design: MP entries are geometry/energetics references (e.g., FeH rocksalt at +0.058 eV/atom gives a DFT benchmark for Fe-H bonding), but the hydrogen-trapping quantities needed for embrittlement modeling require custom defect/interstitial supercell calculations, not off-the-shelf MP entries.
 - Useful MP assets for later: alpha-Fe has surface_properties, grain_boundaries, elasticity, bandstructure, dos, charge_density endpoints available — these can seed classical reference data and validation for the quantum-chemistry lane.
+
+## Access status of key papers (OpenAlex lookup, 2026-12-01)
+
+| Paper | DOI | Access |
+|---|---|---|
+| Somerday, Sofronis, Nibur, San Marchi, Kirchheim. Elucidating the variables affecting accelerated fatigue crack growth of steels in hydrogen gas with low oxygen concentrations. Acta Materialia 61(16), 6153-6170 (2013) | 10.1016/j.actamat.2013.07.001 | closed; OSTI record 1069037 has no full text |
+| Staykov, Yamabe, Somerday. Effect of hydrogen gas impurities on the hydrogen dissociation on iron surface. Int. J. Quantum Chem. 114(10), 626-635 (2014) | 10.1002/qua.24633 | closed |
+| Ohaeri, Eduok, Szpunar. Hydrogen related degradation in pipeline steel: A review. Int. J. Hydrogen Energy 43(31), 14584-14617 (2018) | 10.1016/j.ijhydene.2018.06.064 | closed |
+| San Marchi et al., ASME PVP2019-93803 (master design curves) | not resolved by OpenAlex | unknown; title not verified |
+| Gujarati et al. Quantum computation of reactions on surfaces using local embedding. npj Quantum Inf. 9, 88 (2023) | 10.1038/s41534-023-00753-1 | open |
+| Nguyen et al. Quantum computing for corrosion simulation: workflow and resource analysis. npj Quantum Inf. 12, 27 (2026) | 10.1038/s41534-025-01171-1 | open |
+| Bauer, Bravyi, Motta, Chan. Quantum Algorithms for Quantum Chemistry and Quantum Materials Science. Chem. Rev. 120(22), 12685-12717 (2020) | 10.1021/acs.chemrev.9b00829 | open (arXiv 2001.03685) |
+| Coelho et al. Reviewing machine learning of corrosion prediction in a data-oriented perspective. npj Mater. Degrad. 6, 8 (2022) | 10.1038/s41529-022-00218-4 | open |
