@@ -146,3 +146,30 @@ Data access notes:
 - h-mat.org reachable (200) — membership consortium, public data availability TBD.
 - Comprehensive public test-results overview "being prepared for public release" as of March 2025 — recheck availability.
 - Detailed numbers live in PVP papers (PVP2022-84757, PVP2024-123477, PVP2023-105622, IPC2024-134173) — mostly paywalled ASME; figure digitization or author contact needed.
+
+## Addendum 3 — H-Mat DataHUB + OSTI access round (2026-11-30, via hydrogen-materials MCP)
+
+Access resolution:
+- Sandia Granta MI database: officially UNDER CONSTRUCTION (per Sandia's own page), TCP/443
+  unreachable — this access gap is structural, not network-specific. Confirmed via granta_access_probe.
+- H-Mat DataHUB (data.h-mat.org) works: catalog holds mostly publication/presentation records,
+  limited raw numerical data (matches the catalog's own description).
+
+Key artifact acquired: San Marchi & Ronevich PVP2022-84757 presentation (SAND2022-5704C),
+the methodological basis for the K-controlled testing campaign. Verified content:
+- Master Design Curves (ref PVP2019-93803) in power-law form with fugacity dependence:
+  low-ΔK branch scaled by inverse square-root fugacity; high-ΔK branch da/dN ∝ ΔK^n · f(bar).
+  (Exact exponents garbled in PDF extraction; authoritative values must come from PVP2019-93803
+  or the ASME code case equations already implemented in HELPR.)
+- X80: three heats with diverse microstructure perform SIMILARLY in H2 (consistent with
+  microstructure-independence finding); R-ratio effects must not be ignored; H2 partial
+  pressure has complicated-but-predictable influence on fatigue and modest effect on fracture.
+- Contacts for data requests documented: cwsanma@sandia.gov, jaronev@sandia.gov.
+
+Strategic conclusion for the model architecture (evidence-bounded):
+- For FATIGUE: use master design curves as the baseline; improvements available from
+  impurity effects (O2/CO2 competitive adsorption — our L360 dataset) and crack initiation credit.
+- For FRACTURE: strength/microstructure-dependent degradation is where data-driven modeling
+  adds value over current practice; modern-vs-vintage divergence is the key empirical fact.
+- For UPTAKE: oxides do not block entry; gas impurities modulate entry by >30x. This layer
+  remains the project's differentiating contribution.
