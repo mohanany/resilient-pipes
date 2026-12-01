@@ -92,5 +92,22 @@ question, decided only after Stage E sensitivity.
 ## 3. Quantum-corrosion resource facts (verified 2026-12-01, kept from previous version)
 Nguyen 2026: Mg corrosion cells need 2292-38598 logical qubits, (1.04-1962)e13 T-gates
 for one qubitized QPE shot, first quantization plane waves, excluding state prep.
-Gujarati 2023: embedded active spaces for surface reactions can be compact ((2e,2o) demo
-for water/Mg); automated physics-based active-space selection + exact circuit simplification.
+Gujarati 2023 (arXiv 2203.07536v3, verified from full PDF — correct arXiv ID confirmed
+via API query; an earlier guessed ID was wrong and discarded):
+
+- Workflow: DFT periodic calculation -> two automated active-space selection methods
+  (Density Difference DD; DD+Natural Orbitals) -> active-space solver (VQE/qUCCSD,
+  entanglement forging, quantum circuit compression QCC) -> circuit simplification
+  technique reducing qubits/gates/depth -> IBM quantum hardware.
+- Application: water dissociation step in Mg corrosion. Reactant/product ground-state
+  energies computed; hardware results statistically compatible with noiseless classical
+  simulation for (2e,2o) active space with QCC 2-Pauli-string ansatz.
+- Active spaces: (2e,2o) = 2 qubits (EF); (10e,10o) = 20 JW / 18 P2QR qubits,
+  k-point meshes 1x1 to 4x4x1.
+- CRITICAL LIMITATION, verified verbatim: "we did not calculate activation energies
+  in this study" — transition states left to future work. Our passivation target
+  (H2 dissociation barrier vs O coverage on Fe) IS an activation barrier, i.e. the
+  hardest part was NOT demonstrated. Stage F must treat barrier computation on
+  transition-metal surfaces as undemonstrated, not as established capability.
+- Reference DFT barrier values for H2O on Mg (Williams et al [15], cited):
+  1.31 eV single molecule, 1.06 eV concerted — method comparison anchors only.
