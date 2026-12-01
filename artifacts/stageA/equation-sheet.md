@@ -27,8 +27,17 @@ Rule: every entry carries value, units, source page/location, provenance class. 
   (da/dN)_crit * f = [0.3 chi D p_tot (1-nu^2) / (pi z_crit theta_0 R_g T E sigma_0)] * [dK/(a*(1-R))]^2
   SYMBOLS NOT YET ALL PINNED: chi (O2 mole fraction), D (O2 diffusivity in H2),
   theta_0 (O surface site density), sigma_0 (yield strength), a* (crack length from notch).
-- Numerical values of D, theta_0, z_crit, sigma_0: UNKNOWN — require careful reading of
-  paper Section 3 tables; flagged for next work session.
+- Numerical values (verified from paper text):
+  - X52 yield strength 429 MPa, tensile 493 MPa (supplier report, Section 2.1)
+  - z_pass = 6 oxygen layers — EXPLICITLY A FITTING PARAMETER in the paper:
+    "since Eq. (1) includes a fitting parameter (the number of oxygen layers required
+    to passivate the surface z_pass)..." Used to compute critical frequencies.
+  - D, theta_0 numeric values: still UNKNOWN (in Appendix; needs careful read).
+- KEY TENSION DOCUMENTED IN LITERATURE ITSELF: z_pass = 6 layers as fit parameter
+  (Somerday 2013) vs DFT finding that 1/10 monolayer suffices to block H adsorption
+  (S2 p.14). Factor ~60 discrepancy in the central passivation quantity. This is the
+  candidate target for quantum-reducible uncertainty — IF Stage E shows the engineering
+  output is sensitive to it.
 
 ## 2. Staykov et al. 2014, Int. J. Quantum Chem. 114(10):626-635 — READ from full PDF
 
