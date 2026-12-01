@@ -39,6 +39,34 @@ Rule: every entry carries value, units, source page/location, provenance class. 
   candidate target for quantum-reducible uncertainty — IF Stage E shows the engineering
   output is sensitive to it.
 
+### Appendix extraction round 2 (verified from paper PDF, tables/appendix)
+- Mass balance foundation (OSTI 1364794 + paper): oxygen delivered to crack tip
+  (flux x channel height x cycle time) = oxygen adsorbed on crack tip
+  (S x coverage x pi x crack advance). S = surface adsorption site density, mol/m2,
+  cited to ref [34] — numeric value NOT stated in extracted text: UNKNOWN.
+- Table A2 — PREDICTED critical frequencies (model output, verified numbers):
+  test FCG20, inert da/dN = 7e-5 mm/cycle:
+  | v (vppm O2) | R | critical f (Hz) |
+  | 10 | 0.1 | 0.14 |
+  | 100 | 0.1 | 1.4 |
+  | 1000 | 0.1 | (row present, value garbled — expect ~14 from linear scaling) |
+  Linear scaling of f_crit with O2 content is the model's signature prediction.
+  => These are the Stage D acceptance targets: model must reproduce critical
+     frequencies within digitization scatter of Fig. 10b comparison.
+  NOTE: one column labeled (MPa) shows 150 — meaning unverified (not test pressure
+  21 MPa); do not use until resolved.
+- Inert da/dN at onset regime: 1.0e-5 mm/cycle (cf. Fig. 6).
+- Crack channel height h: between 1e-4 and 1e-2 m (alternative passivation param h*S).
+- TWO model variants exist in paper: A.1 static channel, A.2 dynamic crack opening.
+  Paper states comparing them is limited BECAUSE z_pass is a fitting parameter —
+  documented model-form uncertainty, directly relevant to Stage D fidelity choices.
+- Diffusivity D numeric value: NOT found as explicit number in extracted text —
+  possibly folded into fitting. UNKNOWN; check original PDF appendix visually if needed.
+- Assumptions verified: O2 adsorption rate-limited by diffusion in crack channel;
+  steady-state pO2 profile; pO2 = 0 at crack tip; lamellar flow justified by low
+  Reynolds number; turbulence neglected (would accelerate transport — conservative
+  direction for passivation).
+
 ## 2. Staykov et al. 2014, Int. J. Quantum Chem. 114(10):626-635 — READ from full PDF
 
 ### DFT results on Fe(100) (verified values)
