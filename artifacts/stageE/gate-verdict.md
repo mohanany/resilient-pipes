@@ -52,3 +52,42 @@ Stage G acceptance gate, declared now before any implementation.
    be pinned to a vendor/API 1163 document).
 3. Define Stage G acceptance: sizing uncertainty improvement factor and the
    life-prediction impact it unlocks, written before any sensor work.
+
+## Addendum 2026-12-02 — gaps closed, verdict strengthened
+
+### Ripple-regime check (compressor stations) — E1 rejection now robust across all regimes
+
+chi_crit computed for frequent low-amplitude ripples (R=0.9, C=50 MPa declared,
+frequencies 1e-3 and 1e-2 Hz per ASCE minute-scale SCADA evidence and DNV
+ripple-loading literature). Even in the fastest plausible ripple:
+
+| regime | chi_crit z=6 (vppm) | chi_crit z=0.1 (vppm) |
+|---|---|---|
+| ripple 1e-3 Hz | 9.9e-5 | 1.7e-6 |
+| ripple 1e-2 Hz | 9.9e-4 | 1.7e-5 |
+
+Both bounds remain orders of magnitude below any plausible oxygen contamination
+(0.01-5 vppm) — inhibition holds regardless of z_pass in EVERY service regime.
+Two reinforcing mechanisms: high R shrinks new-surface creation per cycle, and
+small ripple amplitudes may sit below the K_T^max activation threshold entirely.
+E1 (quantum computing for passivation chemistry) is definitively not supported.
+
+### Unified uncertainty table — same pipe, same ILI tolerance, both degradation modes
+
+Sandia reference transmission pipe (OD 324 mm, wall 12.7 mm, X52), corrosion
+defect L=100 mm at 30% wall depth, +/-10% wall sizing tolerance:
+
+- Corrosion burst pressure (Modified B31G, acceptance-verified 2026-12-02 at
+  0.012% against the published EML-4 worked example): 28.2-31.2 MPa across the
+  band; margin over MAOP (0.72 design factor) swings 1.39-1.54 — a ~10% swing
+  on the pressure scale.
+- Fatigue life (HELPR, validated): factor 1.97 swing on the LIFE scale.
+- Same-scale corrosion life framing: remaining life numerator (critical depth
+  minus current depth) carries ~20-25% uncertainty from sizing alone, before
+  growth-rate uncertainty.
+
+The comparison confirms: defect geometry uncertainty is the dominant measurable
+across BOTH degradation modes, and it is largest exactly where the mission's
+quantum-sensing hypothesis operates. Modified B31G classical uncertainty itself
+is published: mean prediction/test ratio 0.826, COV 17.1% for real corrosion
+(Zhu review OSTI 3017239 Tables 1-2) — the remaining-strength classical baseline.

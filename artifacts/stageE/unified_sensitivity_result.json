@@ -1,0 +1,58 @@
+{
+  "part1_ripple_zpass": {
+    "ripple_minute_scale_R0.9": {
+      "frequency_hz": 0.001,
+      "r_ratio": 0.9,
+      "c_mpa": 50.0,
+      "dk": 5.0,
+      "inert_inc": 8.6125e-07,
+      "chi_crit_z6_ppm": 9.90229491245334e-05,
+      "chi_crit_z0.1_ppm": 1.6503824854088901e-06
+    },
+    "ripple_fast_R0.9": {
+      "frequency_hz": 0.01,
+      "r_ratio": 0.9,
+      "c_mpa": 50.0,
+      "dk": 5.0,
+      "inert_inc": 8.6125e-07,
+      "chi_crit_z6_ppm": 0.0009902294912453344,
+      "chi_crit_z0.1_ppm": 1.6503824854088903e-05
+    },
+    "reference_daily_R0.1": {
+      "frequency_hz": 2.3e-05,
+      "r_ratio": 0.1,
+      "c_mpa": 150.0,
+      "dk": 10.0,
+      "inert_inc": 6.89e-06,
+      "chi_crit_z6_ppm": 0.0001639820037502274,
+      "chi_crit_z0.1_ppm": 2.733033395837124e-06
+    }
+  },
+  "part1_interpretation": "chi_crit values in vppm; compare against plausible O2 in pipeline hydrogen (order 0.01-5 vppm, uncertain)",
+  "part2_corrosion_depth_sensitivity": {
+    "cases": {
+      "minus": {
+        "depth_mm": 2.54,
+        "burst_mpa": 31.2,
+        "margin_over_maop": 1.54
+      },
+      "nominal": {
+        "depth_mm": 3.81,
+        "burst_mpa": 29.798,
+        "margin_over_maop": 1.471
+      },
+      "plus": {
+        "depth_mm": 5.08,
+        "burst_mpa": 28.204,
+        "margin_over_maop": 1.392
+      }
+    },
+    "burst_ratio_best_to_worst": 1.106,
+    "maop_mpa_at_0.72_design": 20.264,
+    "interpretation": "same +/-10% wall ILI tolerance as the fatigue-side analysis, same pipe"
+  },
+  "fatigue_side_reference": {
+    "life_ratio_shallow_to_deep": 1.97,
+    "source": "defect_depth_sensitivity_result.json (IPC2024 subscale pipe)"
+  }
+}
