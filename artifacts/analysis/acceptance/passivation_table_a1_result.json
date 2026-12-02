@@ -1,0 +1,46 @@
+{
+  "z_pass_calibrated": 5.798,
+  "z_pass_recovery_range": [
+    5.0,
+    7.0
+  ],
+  "calibration_passed": true,
+  "predictions": [
+    {
+      "test": "FCG17",
+      "predicted_mm_per_cycle": 9.663865325208298e-07,
+      "tabulated_mm_per_cycle": 9.7e-07,
+      "ratio": 0.9963,
+      "within_factor_1p1": true
+    },
+    {
+      "test": "FCG19",
+      "predicted_mm_per_cycle": 9.663865325208298e-05,
+      "tabulated_mm_per_cycle": 9.7e-05,
+      "ratio": 0.9963,
+      "within_factor_1p1": true
+    },
+    {
+      "test": "FCG21_C150",
+      "predicted_mm_per_cycle": 0.00031310923653674885,
+      "tabulated_mm_per_cycle": 0.00031,
+      "ratio": 1.01,
+      "within_factor_1p1": true
+    },
+    {
+      "test": "FCG21_C250",
+      "predicted_mm_per_cycle": 0.0008697478792687469,
+      "tabulated_mm_per_cycle": 0.00087,
+      "ratio": 0.9997,
+      "within_factor_1p1": true
+    }
+  ],
+  "predictions_passed": true,
+  "fcg9_predicted_at_0p5vppm": 4.831932662604148e-08,
+  "fcg9_tabulated_bound": 4.8e-08,
+  "inequality_passed": true,
+  "prefactor_recomputed_mm_per_mpa2_s": 0.00020873949102449927,
+  "prefactor_deviation": 0.006,
+  "prefactor_passed": true,
+  "acceptance_passed": true
+}

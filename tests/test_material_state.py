@@ -137,3 +137,42 @@ class TestAssessment:
         assert result["required_detection_mm"] < result["critical_flaw_median_mm"]
         assert 0.0 < result["required_detection_fraction_of_wall"] < 2.0
 
+
+
+class TestPassivationModel:
+    """Unit tests for the Somerday 2013 passivation model.
+
+    Table A1 acceptance values are tested in
+    artifacts/analysis/acceptance/passivation_table_a1.py; here we test
+    mechanics and scaling laws only.
+    """
+    from material_state.passivation import PassivationModel
+
+    def test_linear_scaling_in_oxygen(self):
+        from material_state.passivation import PassivationModel
+        model = PassivationModel(z_pass=6.0)
+        low = model.critical_increment_mm_per_cycle(1e-5, 0.1, 150.0, 10.0)
+        high = model.critical_increment_mm_per_cycle(1e-4, 0.1, 150.0, 10.0)
+        assert abs(high / low - 10.0) < 1e-9
+
+    def test_r_ratio_scaling(self):
+        from material_state.passivation import PassivationModel
+        model = PassivationModel(z_pass=6.0)
+        low_r = model.critical_increment_mm_per_cycle(1e-3, 0.1, 150.0, 10.0)
+        high_r = model.critical_increment_mm_per_cycle(1e-3, 0.5, 150.0, 10.0)
+        assert abs(high_r / low_r - (0.9 / 0.5) ** 2) < 1e-9
+
+    def test_inverse_frequency(self):
+        from material_state.passivation import PassivationModel
+        model = PassivationModel(z_pass=6.0)
+        increment = model.critical_increment_mm_per_cycle(1e-4, 0.1, 150.0, 10.0)
+        frequency = model.critical_frequency_hz(1e-4, 0.1, 150.0, increment)
+        assert abs(frequency - 10.0) < 1e-6
+
+    def test_calibration_requires_positive_inputs(self):
+        from material_state.passivation import PassivationModel
+        model = PassivationModel(z_pass=6.0)
+        with pytest.raises(ValueError):
+            model.critical_increment_mm_per_cycle(1e-4, 1.0, 150.0, 10.0)
+        with pytest.raises(ValueError):
+            model.critical_increment_mm_per_cycle(1e-4, 0.1, 150.0, 0.0)
