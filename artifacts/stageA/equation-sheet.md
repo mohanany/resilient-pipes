@@ -21,18 +21,60 @@ Rule: every entry carries value, units, source page/location, provenance class. 
 6. Testing per ASTM E647-05, compact tension specimens, H2 21 MPa,
    O2 content 10-1000 vppm, frequencies and R varied.
 
-### Parameter values — PARTIALLY EXTRACTED
-- Exact Eq. (1) form: present in paper but equation extraction garbled in PDF text;
-  the slides version (S1 p.9, S3 p.18) gives:
-  (da/dN)_crit * f = [0.3 chi D p_tot (1-nu^2) / (pi z_crit theta_0 R_g T E sigma_0)] * [dK/(a*(1-R))]^2
-  SYMBOLS NOT YET ALL PINNED: chi (O2 mole fraction), D (O2 diffusivity in H2),
-  theta_0 (O surface site density), sigma_0 (yield strength), a* (crack length from notch).
-- Numerical values (verified from paper text):
-  - X52 yield strength 429 MPa, tensile 493 MPa (supplier report, Section 2.1)
-  - z_pass = 6 oxygen layers — EXPLICITLY A FITTING PARAMETER in the paper:
-    "since Eq. (1) includes a fitting parameter (the number of oxygen layers required
-    to passivate the surface z_pass)..." Used to compute critical frequencies.
-  - D, theta_0 numeric values: still UNKNOWN (in Appendix; needs careful read).
+### Parameter values — FULLY EXTRACTED from Appendix A (read visually from rendered PDF pages 13-15, 2026-12-01)
+
+All appendix constants pinned. Eq. numbers refer to the paper's appendix.
+
+| Symbol | Value | Units | Source |
+|---|---|---|---|
+| nu (Poisson ratio, X52) | 0.3 | — | p.15, "for the X52 steel" |
+| E (elastic modulus) | 200 | GPa | same |
+| sigma_0 (yield strength) | 430 | MPa | same (paper rounds supplier 429) |
+| R_g T | 8.314 x 295 | J/mol | p.15 item 2 |
+| D x p_tot | 7.6 | Pa m^2/s | p.15 item 3 — pressure-independent product (ideal gas) |
+| D at 0.1 MPa | 7.6e-5 | m^2/s | Eq. (A2): D = 7.6e-6 / p_tot[MPa], refs [35,36] |
+| theta_O (O density in close-packed FeO layer) | 1.5e-5 | mol/m^2 | p.15 item 4 |
+| z_pass (layers in passivating film) | 6 | — | FITTING PARAMETER, calibrated from FCG18 |
+| t_d characteristic diffusion time | 47 | s | Eq. (A1): (a*)^2/(pi^2 D), a*=13 mm, 21 MPa |
+| sticking-coefficient argument | ~1e4 monolayers/s at 1 vppm, 21 MPa | — | justifies infinite-sink n(0)=0 |
+
+### Model equations (verified visually, pages 14-15)
+- (A1)  t_d = (a*)^2 / (pi^2 D)
+- (A3)  J = D (n(a*) - n(0)) / a*          Fick first law, steady state
+- (A5)  n(a*) = chi p_tot / (R_g T)        chi = O2 volume fraction
+- (A7)  dn_Omax = D n(a*)/a* h B dt        oxygen delivered per cycle (n(0)=0)
+- (A8)  dn_pass = z_pass theta_O B pi da   oxygen needed to passivate per cycle
+- (A10) da/dt|crit = D n(a*) h / (pi a* z_pass theta_O)
+- (A12) h = 0.6(1-nu^2)(sigma_0/E)(Kmax/sigma_0)^2   CTOD at max load, elastic-plastic
+- (A14) (da)f|crit = [0.3 chi D p_tot (1-nu^2) / (pi z_pass theta_O R_g T E sigma_0)]
+                     x (dK / (sqrt(a*) (1-R)))^2
+- (A15) same with C = dK/sqrt(a*)
+- (A16) NUMERIC FORM: (da/dN) f|crit = 2.1e-4 (chi/z_pass) (C/(1-R))^2   mm/cycle
+
+### SELF-CHECK of the 2.1e-4 prefactor (computed 2026-12-01)
+Plugging the table constants into the (A14) prefactor in SI gives 2.09e-19 m/(Pa^2 s);
+converting (A16)'s 2.1e-4 mm/(MPa^2 s) to the same units gives 2.1e-19 m/(Pa^2 s).
+MATCH within rounding — the numeric form is internally consistent with the constants.
+
+### C = dK/sqrt(a*) parameter (RESOLVES the earlier "150 MPa" mystery)
+- C is approximately constant for a* up to 10 mm; average value 150 MPa, varies <20%
+  over the crack-length interval; beyond a* = 10 mm can reach 250 MPa.
+- The garbled "150" column in the extracted table is C in MPa, NOT pressure. RESOLVED.
+
+### Table A1 — full verified values (z_pass = 6, f = 10 Hz unless noted)
+| Test | chi (vppm) | R | C (MPa) | critical da/dN (mm/cycle) |
+|---|---|---|---|---|
+| FCG9  | <0.5 | 0.1 | 150 | <4.8e-8 |
+| FCG17 | 10   | 0.1 | 150 | 9.7e-7 |
+| FCG18 | 100  | 0.1 | 150 | 1.0e-5  <- CALIBRATION POINT (footnote a: set at experimental value to calculate z_pass) |
+| FCG19 | 1000 | 0.1 | 150 | 9.7e-5 |
+| FCG21 | 1000 | 0.5 | 150 | 3.1e-4 |
+| FCG21 | 1000 | 0.5 | 250 | 8.7e-4 |
+
+Internal consistency checks PASS: FCG19/FCG17 ratio = 100 exactly (linear in chi);
+FCG21/FCG19 R-scaling: 9.7e-5 x (0.9/0.5)^2 = 3.14e-4 vs tabulated 3.1e-4.
+z_pass = 6 was calibrated ONLY on FCG18, then used to predict all other rows —
+the other four rows are genuine predictions and are the Stage D acceptance targets.
 - KEY TENSION DOCUMENTED IN LITERATURE ITSELF: z_pass = 6 layers as fit parameter
   (Somerday 2013) vs DFT finding that 1/10 monolayer suffices to block H adsorption
   (S2 p.14). Factor ~60 discrepancy in the central passivation quantity. This is the
@@ -42,8 +84,8 @@ Rule: every entry carries value, units, source page/location, provenance class. 
 ### Appendix extraction round 2 (verified from paper PDF, tables/appendix)
 - Mass balance foundation (OSTI 1364794 + paper): oxygen delivered to crack tip
   (flux x channel height x cycle time) = oxygen adsorbed on crack tip
-  (S x coverage x pi x crack advance). S = surface adsorption site density, mol/m2,
-  cited to ref [34] — numeric value NOT stated in extracted text: UNKNOWN.
+  (S x coverage x pi x crack advance). S RESOLVED 2026-12-01: it is theta_O = 1.5e-5
+  mol/m^2 (density of oxygen atoms in close-packed FeO layer, p.15 item 4).
 - Table A2 — PREDICTED critical frequencies (model output, verified numbers):
   test FCG20, inert da/dN = 7e-5 mm/cycle:
   | v (vppm O2) | R | critical f (Hz) |
@@ -53,15 +95,15 @@ Rule: every entry carries value, units, source page/location, provenance class. 
   Linear scaling of f_crit with O2 content is the model's signature prediction.
   => These are the Stage D acceptance targets: model must reproduce critical
      frequencies within digitization scatter of Fig. 10b comparison.
-  NOTE: one column labeled (MPa) shows 150 — meaning unverified (not test pressure
-  21 MPa); do not use until resolved.
+  NOTE: the "150" column RESOLVED 2026-12-01: it is C = dK/sqrt(a*) in MPa,
+  the crack-length-normalized driving force (see Table A1 section above).
 - Inert da/dN at onset regime: 1.0e-5 mm/cycle (cf. Fig. 6).
 - Crack channel height h: between 1e-4 and 1e-2 m (alternative passivation param h*S).
 - TWO model variants exist in paper: A.1 static channel, A.2 dynamic crack opening.
   Paper states comparing them is limited BECAUSE z_pass is a fitting parameter —
   documented model-form uncertainty, directly relevant to Stage D fidelity choices.
-- Diffusivity D numeric value: NOT found as explicit number in extracted text —
-  possibly folded into fitting. UNKNOWN; check original PDF appendix visually if needed.
+- Diffusivity D RESOLVED 2026-12-01: D = 7.6e-6/p_tot[MPa] m^2/s (Eq. A2); the
+  product D x p_tot = 7.6 Pa m^2/s is pressure-independent and is what enters the model.
 - Assumptions verified: O2 adsorption rate-limited by diffusion in crack channel;
   steady-state pO2 profile; pO2 = 0 at crack tip; lamellar flow justified by low
   Reynolds number; turbulence neglected (would accelerate transport — conservative
