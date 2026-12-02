@@ -1,0 +1,38 @@
+{
+  "scenarios": {
+    "storage_daily_R0.1": {
+      "frequency_hz": 2.3e-05,
+      "r_ratio": 0.1,
+      "inert_increment_mm_per_cycle_at_dK10": 6.89e-06,
+      "z_pass_6_fit": 0.0001639820037502274,
+      "z_pass_0.1_dft": 2.733033395837124e-06,
+      "uncertainty_factor": 59.99999999999999
+    },
+    "storage_hourly_R0.1": {
+      "frequency_hz": 0.00028,
+      "r_ratio": 0.1,
+      "inert_increment_mm_per_cycle_at_dK10": 6.89e-06,
+      "z_pass_6_fit": 0.0019963026543505943,
+      "z_pass_0.1_dft": 3.327171090584324e-05,
+      "uncertainty_factor": 59.99999999999999
+    },
+    "transmission_slow_R0.5": {
+      "frequency_hz": 1e-05,
+      "r_ratio": 0.5,
+      "inert_increment_mm_per_cycle_at_dK10": 6.89e-06,
+      "z_pass_6_fit": 2.2005099805451884e-05,
+      "z_pass_0.1_dft": 3.6675166342419804e-07,
+      "uncertainty_factor": 60.00000000000001
+    }
+  },
+  "interpretation": {
+    "chi_crit_meaning": "oxygen vppm required for passivation inhibition to hold at the given operating frequency; if actual gas O2 exceeds it, hydrogen acceleration is suppressed",
+    "z_pass_uncertainty_factor": 60.0,
+    "linearity_note": "model is exactly linear in chi/z_pass, so the factor-60 z_pass uncertainty maps to exactly factor-60 in required oxygen"
+  },
+  "caveats": [
+    "air curve scaling: HELPR constants used with mm/cycle convention of the passivation module; absolute chi_crit values shift with the inert-curve choice but the FACTOR-60 uncertainty ratio is exact and scale-invariant",
+    "C=150 MPa taken from paper's small-crack X52 tests; chi_crit scales as 1/C^2",
+    "scenario frequencies are ASSUMED ranges, not measurements"
+  ]
+}
