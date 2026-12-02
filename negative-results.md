@@ -94,3 +94,16 @@ subscale pipe test (ASTM A53, OD 60.3 x WT 3.91 mm, internal EDM notch a=2 mm / 
 - This upgrades the platform validation from the initial-Kmax-only check to full
   crack-evolution life. Caveat: fracture resistance input (55) is ASSUMED — not stated
   in the paper for this configuration; and hoop stress here is 97% SMYS by test design.
+
+
+## Stage P milestone — exposure-normalized corrosion rates computed (2026-12-02)
+
+artifacts/analysis/validate_phmsa_mileage.py + phmsa_corrosion_rates.py:
+- Annual-report mileage extraction validated against PHMSA's own published table:
+  transmission totals within 0.2-0.5% for 2022-2024 (gathering within 0.4%);
+  2019/2021 deviate up to 1.8% (snapshot-timing artifact, documented caveat).
+- First exposure-normalized rates: corrosion incidents on gas transmission lines
+  run 0.033-0.103 per 1000 mile-years (significant-only: 0.03-0.08) over 2018-2024.
+- Caveats recorded in artifacts/analysis/phmsa_corrosion_rates.json: numerator
+  includes gathering/UNGS incidents (rate slightly biased up); pre-2022 gathering
+  exposure under-reported; transmission-only is the consistent baseline.

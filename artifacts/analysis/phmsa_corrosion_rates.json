@@ -1,0 +1,59 @@
+{
+  "incident_rows_scanned": 2070,
+  "rates": {
+    "2018": {
+      "transmission_miles": 300155.0,
+      "corrosion_incidents": 10,
+      "significant_corrosion_incidents": 9,
+      "rate_per_1000_mile_years": 0.0333,
+      "significant_rate_per_1000_mile_years": 0.03
+    },
+    "2019": {
+      "transmission_miles": 296812.0,
+      "corrosion_incidents": 18,
+      "significant_corrosion_incidents": 16,
+      "rate_per_1000_mile_years": 0.0606,
+      "significant_rate_per_1000_mile_years": 0.0539
+    },
+    "2020": {
+      "transmission_miles": 300914.0,
+      "corrosion_incidents": 28,
+      "significant_corrosion_incidents": 25,
+      "rate_per_1000_mile_years": 0.093,
+      "significant_rate_per_1000_mile_years": 0.0831
+    },
+    "2021": {
+      "transmission_miles": 296814.0,
+      "corrosion_incidents": 18,
+      "significant_corrosion_incidents": 16,
+      "rate_per_1000_mile_years": 0.0606,
+      "significant_rate_per_1000_mile_years": 0.0539
+    },
+    "2022": {
+      "transmission_miles": 299879.0,
+      "corrosion_incidents": 25,
+      "significant_corrosion_incidents": 22,
+      "rate_per_1000_mile_years": 0.0834,
+      "significant_rate_per_1000_mile_years": 0.0734
+    },
+    "2023": {
+      "transmission_miles": 299786.0,
+      "corrosion_incidents": 31,
+      "significant_corrosion_incidents": 24,
+      "rate_per_1000_mile_years": 0.1034,
+      "significant_rate_per_1000_mile_years": 0.0801
+    },
+    "2024": {
+      "transmission_miles": 299544.0,
+      "corrosion_incidents": 25,
+      "significant_corrosion_incidents": 21,
+      "rate_per_1000_mile_years": 0.0835,
+      "significant_rate_per_1000_mile_years": 0.0701
+    }
+  },
+  "caveats": [
+    "incident file covers transmission+gathering+UNGS; denominator is transmission-only mileage",
+    "pre-2022 gathering mileage under-reported; transmission series is the consistent baseline",
+    "annual report supplements filed after the snapshot cause small mileage deviations"
+  ]
+}
