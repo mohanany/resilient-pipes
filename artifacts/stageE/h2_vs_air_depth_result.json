@@ -1,0 +1,23 @@
+{
+  "hydrogen": {
+    "lives_cycles": {
+      "shallow": 456.20916012108484,
+      "nominal": 343.82862956341324,
+      "deep": 232.16243001251544
+    },
+    "life_ratio_shallow_over_deep": 1.9650430093124518
+  },
+  "air": {
+    "lives_cycles": {
+      "shallow": 15523.554604491954,
+      "nominal": 11941.144664849995,
+      "deep": 8106.58105731745
+    },
+    "life_ratio_shallow_over_deep": 1.9149323857657021
+  },
+  "decisive_comparison": {
+    "hydrogen_ratio": 1.9650430093124518,
+    "air_ratio": 1.9149323857657021,
+    "amplification_factor": 1.026168351383703
+  }
+}

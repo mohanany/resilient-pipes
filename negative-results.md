@@ -120,3 +120,33 @@ artifacts/analysis/validate_phmsa_mileage.py + phmsa_corrosion_rates.py:
 - PVP2024-122529 confirms HELPR's CC2938 implementation matches the published
   design-curve basis: fugacity pressure correction sqrt(f/f_ref), f_ref = 106 MPa,
   justified via Sieverts' law [H] = S*f^0.5.
+
+## 2026-12-02 — REFUTED: hydrogen amplifies the value of depth-sizing precision
+
+Hypothesis under test (declared before execution in
+artifacts/stageE/hydrogen_vs_air_depth_sensitivity.py): fatigue-life sensitivity
+to depth-measurement error is larger in hydrogen than in air, which would make
+sizing precision worth more in hydrogen service specifically.
+
+Result at the validated IPC2024 reference case (same pipe, same cycling, same
+fracture resistance, isolating the growth-law effect):
+  hydrogen life ratio shallow/deep: 1.965
+  air life ratio shallow/deep:      1.915
+  amplification factor:             1.026 — statistically indistinguishable from 1.
+
+Physical interpretation: depth sensitivity enters through the K(a) geometry
+integral, which both environments share; the hydrogen acceleration scales all
+lives down by ~35x (344 vs 11941 cycles) but does not change the RELATIVE
+sensitivity to depth error.
+
+CONSEQUENCE FOR THE MISSION: the candidate novel-value framing "precision is
+worth more in hydrogen because sensitivity is amplified" is refuted. Any
+hydrogen-specific value argument must NOT use sensitivity amplification. The
+remaining candidate framing is timescale compression (absolute life 35x shorter
+makes episodic inspection spacing infeasible, pushing toward continuous
+monitoring) — a different mechanism, not yet validated, to be tested on its own
+evidence rather than assumed.
+
+Caveat documented: single reference case, identical fracture resistance in both
+environments (unrealistic for air), small depth band. The refutation is strong
+for the reference case; generality unchecked.
