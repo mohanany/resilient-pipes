@@ -80,3 +80,17 @@ inside HELPR.
 - phmsa.dot.gov annual-report page: Akamai "Access Denied" from this environment.
   Workaround candidates: Zenodo/PUDL archive, data.transportation.gov portal. OPEN.
 - Zenodo API record 7683351: empty response. OPEN.
+
+
+## Stage B PASSED — HELPR crack-evolution life validated against independent measurement (2026-12-02)
+
+artifacts/analysis/acceptance/ipc2024_life_validation.py reproduces the IPC2024-134173
+subscale pipe test (ASTM A53, OD 60.3 x WT 3.91 mm, internal EDM notch a=2 mm / 2c=20 mm,
+69-276 bar cycling, pure H2):
+
+- Our HELPR: 343.8 cycles to a/t=0.8 vs the paper's own HELPR number 347 — ratio 0.991
+- Measured life: 636 cycles. HELPR is conservative (344 < 636), confirming the paper's
+  central published finding one-sidedly as required.
+- This upgrades the platform validation from the initial-Kmax-only check to full
+  crack-evolution life. Caveat: fracture resistance input (55) is ASSUMED — not stated
+  in the paper for this configuration; and hoop stress here is 97% SMYS by test design.

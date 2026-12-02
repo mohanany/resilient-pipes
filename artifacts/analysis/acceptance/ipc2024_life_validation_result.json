@@ -1,0 +1,15 @@
+{
+  "helpr_cycles_to_a_over_t_0.8": 343.82862956341324,
+  "paper_helpr_cycles": 347.0,
+  "measured_cycles_test_I1": 636.0,
+  "reproduction_ratio_vs_paper": 0.991,
+  "reproduction_tolerance_factor": 1.5,
+  "reproduction_passed": true,
+  "conservatism_passed": true,
+  "final_a_over_t": 0.8015698237819133,
+  "initial_flaw_depth_pct": 51.15,
+  "hoop_stress_mpa": 199.0,
+  "hoop_fraction_of_smys": 0.971,
+  "assumed_fracture_resistance": 55.0,
+  "acceptance_passed": true
+}
