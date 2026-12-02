@@ -1,0 +1,8 @@
+{
+  "nominal_depth_pct_of_wall": 51.15,
+  "life_at_nominal": 343.82862956341324,
+  "life_at_depth_minus_10pct_wall": 456.20916012108455,
+  "life_at_depth_plus_10pct_wall": 232.16243001251544,
+  "life_ratio_shallow_to_deep": 1.97,
+  "ili_tolerance_assumption": "+/-10% of wall thickness, industry-typical MFL sizing tolerance, ASSUMED pending tool specification document"
+}
