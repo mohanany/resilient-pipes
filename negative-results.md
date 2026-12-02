@@ -107,3 +107,16 @@ artifacts/analysis/validate_phmsa_mileage.py + phmsa_corrosion_rates.py:
 - Caveats recorded in artifacts/analysis/phmsa_corrosion_rates.json: numerator
   includes gathering/UNGS incidents (rate slightly biased up); pre-2022 gathering
   exposure under-reported; transmission-only is the consistent baseline.
+
+
+## Session data acquisitions (2026-12-02)
+
+- H2IQ slides correct file finally obtained: artifacts/stageA/h2iq-march2022.pdf
+  (valid PDF from energy.gov — the challenge-file link works, earlier failure was
+  a wrong URL).
+- Four Sandia conference papers archived: IPC2024-134173, PVP2022-84757,
+  PVP2024-122529, PVP2024-123477 (all open OSTI fulltexts).
+- Coelho 2022 npj corrosion-ML review archived in artifacts/stageK/.
+- PVP2024-122529 confirms HELPR's CC2938 implementation matches the published
+  design-curve basis: fugacity pressure correction sqrt(f/f_ref), f_ref = 106 MPa,
+  justified via Sieverts' law [H] = S*f^0.5.
