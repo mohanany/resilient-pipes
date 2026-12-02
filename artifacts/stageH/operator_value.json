@@ -1,0 +1,27 @@
+{
+  "critical_depth_mm_at_margin_1.25": 7.0,
+  "maop_mpa": 20.264,
+  "growth_rate_assumed_mm_per_yr": 0.3,
+  "scenarios": {
+    "ili_standard_pm10pct": {
+      "sizing_tolerance_mm": 1.27,
+      "conservative_assumed_depth_mm": 5.08,
+      "years_to_critical": 6.4
+    },
+    "quantum_enhanced_pm2.5pct": {
+      "sizing_tolerance_mm": 0.32,
+      "conservative_assumed_depth_mm": 4.13,
+      "years_to_critical": 9.58
+    }
+  },
+  "reassessment_interval_extension_years": 3.18,
+  "fatigue_side_reference": "life factor 1.97 across +/-10% wall (HELPR validated chain)",
+  "cost_context": {
+    "ili_mfl_usd_per_mile_typical": [
+      4500,
+      13000
+    ],
+    "classical_incumbent": "permanent UT arrays trend depth at 0.001 inch (0.025 mm) accuracy \u2014 the honest competitor in this niche"
+  },
+  "interpretation": "depth uncertainty reduction converts directly into reassessment interval: each mm of sizing uncertainty costs 1/growth_rate years of mandated conservatism"
+}

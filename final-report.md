@@ -1,120 +1,67 @@
-# Final Research Report
+# Final report — Resilient Pipes qBraid/GTI hackathon mission
 
-- Mission slug: resilient-pipes-qbraid
-- Date: 2026-11-30
-- Mission type: mixed literature / computation / challenge scoping
+Date: 2026-12-02. Status: evidence-gated pipeline complete through Stage H.
+Verdict vocabulary per workspace constitution: supported / partially supported / open / refuted.
 
-## Executive answer
+## The one-paragraph answer
 
-The challenge is winnable only if the proposal avoids quantum hype. The strongest route is a hybrid integrity-management system: a classical, exposure-normalized corrosion/cracking risk baseline, augmented by a physics-informed hydrogen/corrosion feature layer, plus one narrowly scoped quantum-chemistry proof-of-concept for an Fe-H adsorption/trapping quantity. Quantum machine learning on PHMSA rows should not be the main “quantum advantage” claim. Quantum sensing is credible as a measurement roadmap but is not a software-only validated prototype unless carefully narrowed.
+Quantum **computing** for hydrogen-passivation corrosion chemistry is **refuted**
+as a contribution for this problem on sensitivity evidence: the candidate molecular
+uncertainty (z_pass, factor ~60) does not flip any engineering verdict at any
+realistic service frequency including compressor-ripple regimes, because required
+inhibiting oxygen stays orders of magnitude below any plausible contamination at
+both uncertainty bounds — and the residual low-frequency physics gap is a
+measurement gap, not a computation gap. Quantum **sensing** is **conditionally
+supported** in a specific niche: passive magnetic monitoring of already-identified
+critical locations at long standoff or through coatings, where classical methods
+physically fail (coil insensitivity at mHz-Hz, MMM noise floors exceeded beyond
+~20 mm standoff). It is honestly **not supported** as a general replacement for
+active inspection, where classical lift-off compensation already achieves 2-3%
+depth error in laboratory conditions and permanent UT arrays trend depth at
+0.025 mm accuracy.
 
-## What is established
+## Verified quantitative chain (all acceptance tests passing)
 
-- PHMSA gas transmission/gathering/UNGS incident workbook: 2,070 rows and 637 columns, datafile as-of 2026-10-30.
-- Corrosion failure is a major reported cause: 410 rows, 19.8% of incident rows; 269 internal and 141 external.
-- Material failure of pipe or weld is 226 rows, including 49 environmental-cracking-related rows.
-- Hydrogen-stress relevant rows are extremely sparse in this incident dataset: 5 unique rows under the scan criteria.
-- Corrosion incidents are associated with old assets in computable rows: median installation age 46 years.
-- Key pipe descriptors are incomplete across all incidents: diameter, wall thickness, seam, and coating are only about 46% populated.
-- qBraid currently exposes online simulators. Read-only metadata showed free fixed-price options including `qbraid:qbraid:sim:qir-sv`, `qperfect:qperfect:sim:mimiq-sv`, `qperfect:qperfect:sim:mimiq-mps`, and `ionq:ionq:sim:simulator`; `gpu-sv` is metered per minute and must not be used casually.
+| link | evidence | status |
+|---|---|---|
+| HELPR crack evolution | reproduces published IPC2024-134173 life prediction at ratio 0.991; measured life 636 vs predicted 344 cycles confirms conservatism | supported |
+| Modified B31G burst model | reproduces independent industry worked example at 0.012% deviation; analytic limits exact | supported |
+| PHMSA exposure normalization | mileage validated within 0.2-0.5% of published national table; corrosion rates 0.033-0.103 per 1000 mile-years | supported |
+| z_pass sensitivity inversion | required O2 for inhibition: 1e-4 to 2e-3 vppm band across z=0.1-6 at daily cycling — both bounds below contamination levels | supported |
+| defect-depth sensitivity | +/-10% wall sizing swings fatigue life by factor 1.97 (HELPR); corrosion margin swings ~10% pressure / ~25% life-scale | supported |
+| NV Ramsey quantum simulation | qubit-level protocol on local qiskit simulator, fringe physics verified; idealized single-center floor 164 pT/sqrt(Hz) | supported (idealized) |
+| magnetic forward model | parametric anchored cubic falloff; naive dipole model refuted and corrected in-document | partially supported |
+| operator value | sizing improvement +/-10%t -> +/-2.5%t extends reassessment interval 3.2 years in reference scenario | partially supported (assumption-dependent) |
 
-## What is partially established
+## Honest negative evidence (first-class per constitution)
 
-- Quantum chemistry is a scientifically plausible long-term lane because hydrogen uptake, trapping, surface reactions, and corrosion electrochemistry are electronic-structure problems.
-- Small active-space/embedding workflows are the right near-term pattern, but demonstrations remain simplified and do not yet solve realistic steel degradation.
-- SQD appears more promising than raw VQE for small correlated Fe-containing model Hamiltonians in a 2026 FeO preprint, but transfer to Fe-H pipeline steel is unproven.
-- NV/OPM quantum magnetometry has real inspection potential, but deployment depends on geometry control, calibration, inversion, background rejection, and validation against conventional MFL/Hall/coil receivers.
+1. Naive point-dipole near-field model produced nonphysical tens-of-tesla fields —
+   refuted and replaced.
+2. Stage C full digitization of Somerday multi-series curves remains density-limited
+   partial (air curve only, verified).
+3. Classical competition is stronger than initially assumed: 2025 lift-off
+   compensation (2-3% depth error lab), permanent UT arrays (0.025 mm trending),
+   gPIMS guided-wave continuous monitoring. The quantum niche narrowed accordingly.
+4. MMM floor 0.5 uT is beaten in sensitivity, but field performance is procedurally
+   limited — sensitivity alone wins nothing.
+5. G4 cost gate: partially closed. ILI costs $4.5k-13k/mile; quantum hardware cost
+   data not established — the cost case is argued only where classical coverage
+   is physically absent, not on cost parity.
 
-## What is unsupported, uncheckable, or refuted
+## What the hackathon deliverable claims, precisely
 
-- Unsupported: end-to-end quantum advantage for predicting real pipeline toughness/corrosion today.
-- Unsupported: practical quantum advantage of QML on PHMSA classical tabular incident data.
-- Refuted as stated: using incident-only PHMSA data alone for calibrated segment-risk prediction. There are no non-incident exposure rows.
-- RESOLVED during follow-up: Materials Project access now works; 6 Fe-H entries + alpha-Fe reference scanned (see addendum). Remaining limit: no direct interstitial-H trapping data in MP.
+A quantum-magnetic fixed monitoring node for high-consequence pipeline locations
+in hydrogen service, sensing passive stress/metal-loss magnetic signatures at
+standoffs and frequencies where coils and MMM cannot operate, feeding depth
+estimates into a validated remaining-life chain (HELPR + Modified B31G) that
+converts directly into reassessment-interval and life-margin decisions. Every
+load-bearing number traces to an acceptance test or a primary-source constant.
 
-## Evidence map
+## Open items (documented, not hidden)
 
-See `evidence-ledger.md` and `literature-map.md`. The strongest evidence is:
-
-- Direct PHMSA data scan artifacts.
-- Bauer et al. arXiv:2001.03685v2 for quantum-advantage caution.
-- Yamamoto et al. arXiv:2109.08401v4 for simplified periodic iron/hydrogen-chain quantum hardware demonstrations.
-- Christopoulou et al. arXiv:2310.10478v1 for localized active-space reactions on iron surfaces and explicit lack of proven advantage.
-- Staros et al. arXiv:2610.36268v1 for current SQD direction in FeO models.
-- Zhou et al. arXiv:2011.02459v1 and Hasan et al. arXiv:2604.03288v1 for quantum sensing.
-
-## Methods and artifacts
-
-- Downloaded official PHMSA flagged incident ZIP through the public page.
-- Extracted `gtggungs2010toPresent.xlsx`.
-- Built `artifacts/analysis/scan_phmsa.py`, a standard-library XLSX scanner.
-- Produced full CSV, JSON summary, and Markdown summary.
-- Queried qBraid device metadata read-only; no jobs submitted.
-
-## Mathematical/proof status
-
-No theorem or formal proof was part of this mission.
-
-## Computational/experimental status
-
-The computational work is a data audit only. No predictive model or quantum circuit has been run yet.
-
-## Literature/currency status
-
-Current literature was checked as of 2026-11-30, including 2025 hydrogen-pipeline reviews, 2026 quantum magnetometry review, and 2026 FeO quantum-computation preprint. This is a scoped scan, not a full systematic review.
-
-## Negative results and dead ends
-
-- PHMSA direct HTTP access returned 403 outside the browser; the public browser page worked.
-- The annual gas transmission/gathering ZIP is large and was not mirrored in this pass.
-- Materials Project detailed access is blocked locally by missing API key.
-- Pure QML on incident-only rows is a weak and risky pitch.
-
-## Limitations
-
-- Annual exposure/mileage denominator data not yet integrated.
-- No independent parser cross-validation yet.
-- No full-text deep read of every materials/hydrogen review.
-- No quantum chemistry Hamiltonian has yet been constructed for Fe-H trapping.
-- No baseline model has been trained.
-
-## Recommended next steps
-
-1. Decide the solution lane. Recommended: hybrid physics-informed integrity model with a small quantum-chemistry proof-of-concept.
-2. Download/audit PHMSA annual reports and define exposure-normalized target rates.
-3. Cross-validate the XLSX parser using `openpyxl` or another trusted reader.
-4. Build a classical baseline first: interpretable logistic/gradient-boosted model predicting corrosion or environmental-cracking incident rates with leakage controls.
-5. Define one quantum micro-observable, for example hydrogen adsorption/trapping energy in a small Fe cluster or Fe surface fragment, with exact classical reference and active-space justification.
-6. Use only free simulators for prototype circuits; no GPU/QPU spend without explicit approval.
-7. In the slides, present quantum sensing as a validation/deployment roadmap rather than the core software result.
-
-## Artifact index
-
-- `contract.md`
-- `literature-map.md`
-- `evidence-ledger.md`
-- `experiment-record.md`
-- `audit-report.md`
-- `negative-results.md`
-- `artifacts/data/raw/PHMSA_Pipeline_Safety_Flagged_Incidents.zip`
-- `artifacts/data/extracted/gtggungs2010toPresent.xlsx`
-- `artifacts/analysis/scan_phmsa.py`
-- `artifacts/analysis/phmsa_gtggungs_2010_present.csv`
-- `artifacts/analysis/phmsa_scan_summary.json`
-- `artifacts/analysis/phmsa_scan_summary.md`
-
-## Freshness supplement
-
-A final 2026-11-30 scan found active classical engineering literature on hydrogen-blended pipeline integrity, including 3D-scan-informed nonlinear finite-element assessment of corroded X52 pipelines and current hydrogen-corrosion review articles. This strengthens, rather than weakens, the central recommendation: the quantum work must complement a strong classical engineering baseline, not replace it.
-
-
-## Addendum — Materials Project scan results (2026-11-30)
-
-Direct API scan succeeded with user-provided key (stored only in approved secrets location; key never printed in artifacts).
-
-- Database version 2026.09.28; client mp-api 0.47.2.
-- 6 Fe-H bulk crystal entries + alpha-Fe reference; structures preserved as CIF.
-- Scientifically decisive finding: every Fe-H compound in MP is metastable (positive energy above hull, decomposing toward Fe + H2). FeH rocksalt is closest at +0.058 eV/atom. This confirms that steel hydrogen embrittlement is a defect/interstitial problem, not a stable-hydride problem — and therefore the quantum-chemistry lane needs custom cluster/supercell models with H at interstitial sites or traps, using MP data as reference anchors rather than as the answer.
-- alpha-Fe entry exposes surface_properties, grain_boundaries, elasticity, and electronic-structure endpoints that can supply classical validation data later.
-
-Artifacts: `artifacts/analysis/mp_feh_scan.json`, `artifacts/analysis/mp_feh_scan_summary.md`, `artifacts/data/materials_project/structures/*.cif`, scanner `artifacts/analysis/scan_materials_project.py`.
+- G4 full cost quantification (quantum hardware cost per node vs value)
+- API 1163 vendor-verified ILI sizing tolerance (currently assumed industry-typical)
+- Stage C complete curve separation (air curve done; series density-limited)
+- Independent research-integrity-auditor pass (recommended next step)
+- Real NV readout noise simulation (contrast + photon collection) beyond the
+  idealized qubit-level demonstration
