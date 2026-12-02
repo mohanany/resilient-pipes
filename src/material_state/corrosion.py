@@ -8,11 +8,11 @@ restates the original Kiefner & Vieth NG-18/PRCI formulations. All constants
 are STANDARD provenance from that source:
 
   ASME B31G (1984):     flow stress = 1.1 * SMYS,  parabolic area (2/3 factor),
-                        M = sqrt(1 + 0.8 x^2), x = L/sqrt(D t)
+                        M = sqrt(1 + 0.8 q^2), q = L/sqrt(D t)
   Modified B31G (1989): flow stress = SMYS + 69 MPa (SMYS + 10 ksi),
                         arbitrary area (0.85 factor),
-                        M = sqrt(1 + 0.6275 x^2 - 0.003375 x^4)  for x^2 <= 50
-                        M = 3.3 + 0.032 x^2                       for x^2 > 50
+                        M = sqrt(1 + 0.6275 q^2 - 0.003375 q^4)  for q^2 <= 50
+                        M = 3.3 + 0.032 q^2                       for q^2 > 50
   Burst pressure:       P = 2 sigma_flow t/D * (1 - c(d/t)) / (1 - c(d/t)/M)
   Validity: d/t <= 0.8, thin wall (D/t >= 20), vintage grades up to X65.
 
@@ -36,16 +36,16 @@ MAX_DEPTH_FRACTION = 0.8                # validity limit, STANDARD
 
 def folias_factor_modified(length_m, diameter_m, wall_m):
     """Two-part Folias bulging factor of Modified B31G (STANDARD equations)."""
-    x_squared = (length_m ** 2) / (diameter_m * wall_m)
-    if x_squared <= 50.0:
-        return math.sqrt(1.0 + 0.6275 * x_squared - 0.003375 * x_squared ** 2)
-    return 3.3 + 0.032 * x_squared
+    folias_length_parameter_squared = (length_m ** 2) / (diameter_m * wall_m)
+    if folias_length_parameter_squared <= 50.0:
+        return math.sqrt(1.0 + 0.6275 * folias_length_parameter_squared - 0.003375 * folias_length_parameter_squared ** 2)
+    return 3.3 + 0.032 * folias_length_parameter_squared
 
 
 def folias_factor_original(length_m, diameter_m, wall_m):
     """Single-term Folias factor of the original ASME B31G."""
-    x_squared = (length_m ** 2) / (diameter_m * wall_m)
-    return math.sqrt(1.0 + 0.8 * x_squared)
+    folias_length_parameter_squared = (length_m ** 2) / (diameter_m * wall_m)
+    return math.sqrt(1.0 + 0.8 * folias_length_parameter_squared)
 
 
 @dataclass

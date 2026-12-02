@@ -1,0 +1,69 @@
+{
+  "simulator": "qiskit BasicSimulator (built-in statevector-class local simulator), free tier compliant",
+  "seed": 20261202,
+  "shots": 4096,
+  "evolution_time_us": 4.0,
+  "t2_star_assumed_us": 5.0,
+  "fringe_scan": [
+    {
+      "field_T": 0.0,
+      "population0": 1.0
+    },
+    {
+      "field_T": 1e-09,
+      "population0": 1.0
+    },
+    {
+      "field_T": 5e-09,
+      "population0": 1.0
+    },
+    {
+      "field_T": 1e-08,
+      "population0": 1.0
+    },
+    {
+      "field_T": 5e-08,
+      "population0": 1.0
+    },
+    {
+      "field_T": 1e-07,
+      "population0": 0.999755859375
+    },
+    {
+      "field_T": 5e-07,
+      "population0": 0.968017578125
+    },
+    {
+      "field_T": 1e-06,
+      "population0": 0.882568359375
+    },
+    {
+      "field_T": 5e-06,
+      "population0": 0.036376953125
+    },
+    {
+      "field_T": 1e-05,
+      "population0": 0.872314453125
+    }
+  ],
+  "slope_dP_per_T": 211547.85156249997,
+  "single_shot_field_resolution_T": 3.6930178880553956e-08,
+  "coherence_visibility": 0.4493289641172216,
+  "sensitivity_floor_T_per_sqrtHz_single_center": 1.6437924919044193e-10,
+  "analysis_notes": [
+    "slope extracted at the steepest fringe segment (quadrature operation), not at zero field where the cosine fringe is flat",
+    "idealized qubit-level simulation: perfect readout contrast. Real NV readout degrades by optical contrast C~0.2-0.3 and percent-class photon collection, moving single-center sensitivity to the nT/sqrt(Hz) class in practice",
+    "ensembles of N centers improve as 1/sqrt(N); N~1e11-1e13 in mm-scale diamonds reaches pT-fT/sqrt(Hz) class (literature), consistent with the arXiv 2604.03288 review"
+  ],
+  "requirement_context": {
+    "field_at_10mm_standoff_microT_band": [
+      8.0,
+      80.0
+    ],
+    "field_at_50mm_standoff_microT_band": [
+      0.06,
+      0.64
+    ],
+    "mmm_classical_floor_microT": 0.5
+  }
+}

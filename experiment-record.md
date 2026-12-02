@@ -114,3 +114,11 @@ No compute server or paid cloud resource was started. Browser-held annual-report
 - Embedded .nc tables are API-579 geometry/FAD tables, NOT fatigue design curves. Design curves are analytic equations in crack_growth.py — callable directly for calibration comparisons.
 - Material-state data package created: data/material_state/ with sources.yaml, 4 experimental CSVs, DATA_STUDY.md.
 - First fit: degradation_fit_results.json — Mandal-law fit converges but parameters are non-identifiable (bootstrap hits bounds). Documented as a key quantitative finding.
+
+## 2026-12-02 — NV Ramsey sensing protocol simulation
+
+- Backend: qiskit BasicSimulator (built-in, local CPU, free — no cloud/QPU/GPU, no cost)
+- qiskit 2.6.2, python venv .venv, linux x86_64
+- Script: artifacts/stageG/nv_ramsey_simulation.py; raw output: artifacts/stageG/nv_ramsey_result.json
+- 1 qubit, Ramsey pi/2-phase-pi/2, shots=4096 per field point, evolution 4 us
+- No qBraid cloud jobs submitted; no approval required (local free tier)

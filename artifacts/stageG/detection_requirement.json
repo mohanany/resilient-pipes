@@ -1,0 +1,55 @@
+{
+  "required_depth_resolution_mm": 0.318,
+  "anchored_surface_band_mT_at_2mm": [
+    1.0,
+    10.0
+  ],
+  "anchor_basis": "MFL gaussmeter practice, 100 Gauss full-scale class at 2-20 mm lift-off (WVU ETD; ANSYS lift-off studies)",
+  "validity_caveat": "cubic scaling valid only for standoff beyond the defect lateral scale; near field excluded by construction",
+  "falloff_table": [
+    {
+      "standoff_mm": 2,
+      "field_microT_low_band": 1000.0,
+      "field_microT_high_band": 10000.0,
+      "field_pT_low_band": 1000000.0,
+      "field_pT_high_band": 10000000.0
+    },
+    {
+      "standoff_mm": 5,
+      "field_microT_low_band": 64.0,
+      "field_microT_high_band": 640.0,
+      "field_pT_low_band": 64000.0,
+      "field_pT_high_band": 640000.0
+    },
+    {
+      "standoff_mm": 10,
+      "field_microT_low_band": 8.0,
+      "field_microT_high_band": 80.0,
+      "field_pT_low_band": 8000.0,
+      "field_pT_high_band": 80000.0
+    },
+    {
+      "standoff_mm": 20,
+      "field_microT_low_band": 1.0,
+      "field_microT_high_band": 10.0,
+      "field_pT_low_band": 1000.0,
+      "field_pT_high_band": 10000.0
+    },
+    {
+      "standoff_mm": 50,
+      "field_microT_low_band": 0.06,
+      "field_microT_high_band": 0.64,
+      "field_pT_low_band": 64.0,
+      "field_pT_high_band": 640.0
+    }
+  ],
+  "classical_passive_baseline": "MMM hardware sensitivity 0.4 A/m = 0.5 microT, GB/T 35090-2018 system in arXiv 2604.03288",
+  "classical_active_baseline_sharpened": "2025 lift-off compensation: 2.0-2.9% depth error at 3-4 mm lift-off (lab conditions) \u2014 best classical already near the requirement",
+  "quantum_reference": "NV diamond imager 0.1 mm resolution at up to 3 mm standoff, arXiv 2011.02459",
+  "regimes_where_classical_weakens": [
+    "passive un-magnetized monitoring (self-fields microT class and below)",
+    "thick coatings/insulation increasing standoff beyond compensation validity",
+    "low-frequency drift fields mHz-Hz where coils vanish physically",
+    "irregular real corrosion morphology vs machined calibration defects"
+  ]
+}
