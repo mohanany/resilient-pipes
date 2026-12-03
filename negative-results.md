@@ -150,3 +150,18 @@ evidence rather than assumed.
 Caveat documented: single reference case, identical fracture resistance in both
 environments (unrealistic for air), small depth band. The refutation is strong
 for the reference case; generality unchecked.
+
+## 2026-12-02 — REFUTED: dynamical decoupling for pipeline monitoring frequencies
+
+First DD band-matching implementation produced absurd values (1e-40 T/sqrtHz)
+because noise was normalized without modeling signal coupling through the
+protocol filter — implementation error documented and corrected in
+artifacts/stageG/dd_band_design.py. The CORRECTED physics then exposed a deeper
+design-level negative result: NV coherence times (~ms) place all DD passbands
+at kHz, while pipeline monitoring signals live at mHz-Hz. No pulse sequence
+bridges three-to-six decades. Dynamical decoupling is the wrong tool for this
+application; the correct quantum modality is DC continuous magnetometry
+(OPM-style), consistent with why the infrastructure literature converges on
+OPMs rather than pulsed NV schemes. The earlier submission-draft plan for
+"band-matched DD sensor design" is hereby withdrawn as misconceived for this
+spectrum — evidence-first revision, exactly as the framework intends.

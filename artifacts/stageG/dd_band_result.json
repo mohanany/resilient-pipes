@@ -1,0 +1,28 @@
+{
+  "probe_frequencies": {
+    "storage_daily_2.3e-5Hz": {
+      "ramsey_dc_t4us": 6.319687407631006e-11,
+      "echo_n1_T500us": 6.9039794031855015,
+      "xy8_n32_T2.8ms": 3.2894312305834554
+    },
+    "ripple_1e-2Hz": {
+      "ramsey_dc_t4us": 6.319687407631022e-11,
+      "echo_n1_T500us": 0.3129285350187036,
+      "xy8_n32_T2.8ms": 3.2894312305834554
+    },
+    "transient_1Hz": {
+      "ramsey_dc_t4us": 6.319687407797333e-11,
+      "echo_n1_T500us": 3.128511989134213e-05,
+      "xy8_n32_T2.8ms": 3.2894312305834554
+    },
+    "khz_band_1kHz": {
+      "ramsey_dc_t4us": 6.31985373820109e-11,
+      "echo_n1_T500us": 3.121159061523333e-11,
+      "xy8_n32_T2.8ms": 3.2894312305834554
+    }
+  },
+  "interpretation": {
+    "at_pipeline_frequencies_mHz_to_Hz": "DD sequences are blind: their bandpass sits at kHz. Sensitivity values there are huge (bad) by orders of magnitude. Ramsey/DC-mode remains the only quantum-compatible readout for the application spectrum.",
+    "design_verdict": "dynamical decoupling REFUTED for this application spectrum; correct modality is DC continuous magnetometry (OPM-style or CW-NV), where sensitivity scales with ensemble size and total integration time, not pulse sequences. This is why the infrastructure literature converges on OPMs for infrastructure monitoring."
+  }
+}
