@@ -9,8 +9,8 @@ ax.text(6.25, 6.3, "THE PROPOSAL — and the evidence behind every line of it", 
 # Left: the proposal
 ax.add_patch(plt.Rectangle((0.15,2.5), 3.7, 3.35, facecolor="#f6f8fa", edgecolor=GREEN, lw=2.2))
 ax.text(2.0, 5.55, "WHAT WE PROPOSE", ha="center", fontsize=11.5, weight="bold", color=GREEN)
-ax.text(2.0, 4.6, "Continuous passive quantum\nmagnetic monitoring at critical\npipeline locations — feeding\ndirectly into operator decisions:\nwhen to inspect, when to repair,\nhow long between reassessments", ha="center", fontsize=10.5, color=INK)
-ax.text(2.0, 2.85, "Decision-integrated sensing,\nNOT quantum computing for chemistry", ha="center", fontsize=9.5, weight="bold", color=GOLD)
+ax.text(2.0, 4.35, "Continuous passive quantum\nmagnetic monitoring at critical\npipeline locations — feeding\ndirectly into operator decisions:\nwhen to inspect, when to repair,\nhow long between reassessments", ha="center", fontsize=10.5, color=INK)
+ax.text(2.0, 2.78, "Decision-integrated sensing,\nNOT quantum computing for chemistry", ha="center", fontsize=9.5, weight="bold", color=GOLD)
 
 # Middle: evidence pillars
 ax.add_patch(plt.Rectangle((4.15,2.5), 4.1, 3.35, facecolor="#f6f8fa", edgecolor=BLUE, lw=2.2))
