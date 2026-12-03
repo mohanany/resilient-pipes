@@ -11,12 +11,50 @@
       "positive_binding_affinity_ev": 1.85461494824054,
       "signed_reaction_energy_ev": -1.85461494824054,
       "signed_reaction_energy_hartree": -0.06815584224469484
+    },
+    "ROHF/RHF": {
+      "convention": "E_bind(operator sign) = E(Fe2H) - E(Fe2) - 0.5*E(H2); negative means bound",
+      "method_note": "ROHF/def2-SVP for open-shell Fe species and RHF/def2-SVP for H2",
+      "positive_binding_affinity_ev": 5.319479049609664,
+      "signed_reaction_energy_ev": -5.319479049609664,
+      "signed_reaction_energy_hartree": -0.19548724940080286
+    },
+    "UCCSD(T)": {
+      "convention": "E_bind(operator sign) = E(Fe2H) - E(Fe2) - 0.5*E(H2); negative means bound",
+      "method_note": "UCCSD(T)/def2-SVP on UHF references with Fe 1s2s2p3s3p frozen",
+      "positive_binding_affinity_ev": 1.8865636558764776,
+      "signed_reaction_energy_ev": -1.8865636558764776,
+      "signed_reaction_energy_hartree": -0.06932993559470402
+    },
+    "UHF": {
+      "convention": "E_bind(operator sign) = E(Fe2H) - E(Fe2) - 0.5*E(H2); negative means bound",
+      "method_note": "UHF/def2-SVP; RHF and UHF coincide for closed-shell H2 within numerical precision",
+      "positive_binding_affinity_ev": 9.587574877306206,
+      "signed_reaction_energy_ev": -9.587574877306206,
+      "signed_reaction_energy_hartree": -0.35233687804943226
+    },
+    "frozen-SOMO CASCI-corrected": {
+      "convention": "E_bind(operator sign) = E(Fe2H) - E(Fe2) - 0.5*E(H2); negative means bound",
+      "correlation_energies_hartree": {
+        "Fe2": -0.15412870747699214,
+        "Fe2H": -0.08466900143631673,
+        "H2": -0.0027979009688632317
+      },
+      "method_note": "ROHF/RHF reaction energy plus differences in exact frozen-SOMO active-space correlation energies",
+      "positive_binding_affinity_ev": 3.391316778033675,
+      "signed_reaction_energy_ev": -3.391316778033675,
+      "signed_reaction_energy_hartree": -0.12462859287569583
     }
   },
+  "memory_at_completion": {
+    "ru_maxrss_kib_linux": 485856,
+    "tracemalloc_current_bytes": 83509359,
+    "tracemalloc_peak_bytes": 326654385
+  },
   "memory_snapshot": {
-    "ru_maxrss_kib_linux": 410120,
-    "tracemalloc_current_bytes": 83190222,
-    "tracemalloc_peak_bytes": 210824051
+    "ru_maxrss_kib_linux": 485856,
+    "tracemalloc_current_bytes": 83509455,
+    "tracemalloc_peak_bytes": 326654385
   },
   "molecular_constants": {
     "basis_set": "def2-svp",
@@ -75,6 +113,15 @@
           "status": "not_run_during_scan"
         },
         "walltime_seconds": 32.28738416999113
+      },
+      "UCCSD(T)": {
+        "ccsd_energy_hartree": -2524.445549782551,
+        "converged": false,
+        "energy_hartree": -2524.623809291237,
+        "frozen_spatial_orbitals": 18,
+        "perturbative_triples_hartree": -0.1782595086863169,
+        "status": "completed",
+        "walltime_seconds": 152.75853648601333
       },
       "UHF": {
         "converged": true,
@@ -167,6 +214,12 @@
         "spin_square": 6.0,
         "spin_square_expected": 6.0,
         "walltime_seconds": 1.0863112800288945
+      },
+      "stability_diagnostic": {
+        "external_stable": false,
+        "internal_stable": false,
+        "status": "completed",
+        "walltime_seconds": 1.244032334012445
       }
     },
     "Fe2H": {
@@ -209,6 +262,15 @@
           "status": "not_run_during_scan"
         },
         "walltime_seconds": 45.97489289601799
+      },
+      "UCCSD(T)": {
+        "ccsd_energy_hartree": -2525.235589169635,
+        "converged": false,
+        "energy_hartree": -2525.274813948602,
+        "frozen_spatial_orbitals": 18,
+        "perturbative_triples_hartree": -0.0392247789667603,
+        "status": "completed",
+        "walltime_seconds": 199.69514977902872
       },
       "UHF": {
         "converged": true,
@@ -301,6 +363,12 @@
         "spin_square": 15.75,
         "spin_square_expected": 15.75,
         "walltime_seconds": 7.70380436303094
+      },
+      "stability_diagnostic": {
+        "external_stable": false,
+        "internal_stable": false,
+        "status": "completed",
+        "walltime_seconds": 0.7267943369806744
       }
     },
     "H2": {
@@ -334,6 +402,15 @@
         "spin_square": -8.881784197001252e-16,
         "spin_square_expected": 0.0,
         "walltime_seconds": 1.3162574429879896
+      },
+      "UCCSD(T)": {
+        "ccsd_energy_hartree": -1.1633494435403222,
+        "converged": true,
+        "energy_hartree": -1.1633494435403222,
+        "frozen_spatial_orbitals": 0,
+        "perturbative_triples_hartree": 0.0,
+        "status": "completed",
+        "walltime_seconds": 0.8293404320138507
       },
       "UHF": {
         "converged": true,
@@ -432,6 +509,33 @@
     "Fe2H": 7,
     "H2": 0
   },
-  "updated_utc": "2026-12-03T06:09:58Z",
+  "spin_contamination": {
+    "Fe2": {
+      "UHF": {
+        "delta": 1.495078980577432,
+        "spin_square": 7.495078980577432,
+        "spin_square_expected": 6.0
+      },
+      "UKS_PBE": {
+        "delta": 1.5572450681731773,
+        "spin_square": 7.557245068173177,
+        "spin_square_expected": 6.0
+      }
+    },
+    "Fe2H": {
+      "UHF": {
+        "delta": 1.9065571825030503,
+        "spin_square": 17.65655718250305,
+        "spin_square_expected": 15.75
+      },
+      "UKS_PBE": {
+        "delta": 0.17548972749106895,
+        "spin_square": 15.925489727491069,
+        "spin_square_expected": 15.75
+      }
+    }
+  },
+  "updated_utc": "2026-12-03T06:15:53Z",
+  "walltime_seconds_this_invocation": 397.230456203979,
   "workflow_version": "1.0.0-audit"
 }

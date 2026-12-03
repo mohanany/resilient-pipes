@@ -1,0 +1,40 @@
+{
+  "artifact": "workflow_summary.json",
+  "environment": {
+    "captured_utc": "2026-12-03T06:17:32Z",
+    "command": "/home/mdeb/Downloads/toolbox/quantum-researcher/missions/resilient-pipes-qbraid/src/quantum_chain/workflow.py",
+    "cpu_count_os": 4,
+    "machine": "x86_64",
+    "memory_at_capture": {
+      "ru_maxrss_kib_linux": 485856,
+      "tracemalloc_current_bytes": 49589265,
+      "tracemalloc_peak_bytes": 326654385
+    },
+    "package_versions": {
+      "numpy": "2.5.5",
+      "pyscf": "2.15.1",
+      "qiskit": "2.6.2",
+      "qiskit_nature": "0.8.0",
+      "scipy": "1.18.1"
+    },
+    "platform": "Linux-6.1.0-56-amd64-x86_64-with-glibc2.36",
+    "processor": "",
+    "python_executable": "/home/mdeb/Downloads/pipeleakchallenge/.venv/bin/python",
+    "python_version": "3.12.13 (main, Jul 23 2026, 14:43:28) [Clang 22.1.3 ]",
+    "workflow_version": "1.0.0-audit"
+  },
+  "memory_at_completion": {
+    "ru_maxrss_kib_linux": 485856,
+    "tracemalloc_current_bytes": 49589108,
+    "tracemalloc_peak_bytes": 326654385
+  },
+  "skip_uccsdt": false,
+  "stage_walltimes_seconds": {
+    "binding_methods": 397.24602097604657,
+    "geometry_scan": 222.3961807130254,
+    "spin_scan_reference_height": 1163.95354661101,
+    "vqe_verification": 98.40534097200725
+  },
+  "total_workflow_walltime_seconds": 1882.0010892720893,
+  "workflow_version": "1.0.0-audit"
+}
