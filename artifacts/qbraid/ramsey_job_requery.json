@@ -1,0 +1,160 @@
+{
+  "all_completed": true,
+  "all_costs_zero": true,
+  "artifact_type": "qbraid_ramsey_job_independent_requery",
+  "job_count": 10,
+  "records": [
+    {
+      "cost": 0.0,
+      "deviceQrn": "qbraid:qbraid:sim:qir-sv",
+      "estimatedCost": 0.0,
+      "job_id": "qbraid:qbraid:sim:qir-sv-c152-qjob-6b10fae8cfa2bca912017afc",
+      "numCircuits": 1,
+      "queuePosition": null,
+      "shots": 2000,
+      "status": "COMPLETED",
+      "timeStamps": {
+        "createdAt": "2026-12-03T05:15:21Z",
+        "endedAt": "2026-12-03T05:15:21Z",
+        "executionDuration": 44
+      }
+    },
+    {
+      "cost": 0.0,
+      "deviceQrn": "qbraid:qbraid:sim:qir-sv",
+      "estimatedCost": 0.0,
+      "job_id": "qbraid:qbraid:sim:qir-sv-c152-qjob-6b10faf5cfa2bca912017b13",
+      "numCircuits": 1,
+      "queuePosition": null,
+      "shots": 2000,
+      "status": "COMPLETED",
+      "timeStamps": {
+        "createdAt": "2026-12-03T05:15:34Z",
+        "endedAt": "2026-12-03T05:15:34Z",
+        "executionDuration": 57
+      }
+    },
+    {
+      "cost": 0.0,
+      "deviceQrn": "qbraid:qbraid:sim:qir-sv",
+      "estimatedCost": 0.0,
+      "job_id": "qbraid:qbraid:sim:qir-sv-c152-qjob-6b10fb06cfa2bca912017b30",
+      "numCircuits": 1,
+      "queuePosition": null,
+      "shots": 2000,
+      "status": "COMPLETED",
+      "timeStamps": {
+        "createdAt": "2026-12-03T05:15:52Z",
+        "endedAt": "2026-12-03T05:15:52Z",
+        "executionDuration": 45
+      }
+    },
+    {
+      "cost": 0.0,
+      "deviceQrn": "qbraid:qbraid:sim:qir-sv",
+      "estimatedCost": 0.0,
+      "job_id": "qbraid:qbraid:sim:qir-sv-c152-qjob-6b10fb0ecfa2bca912017b35",
+      "numCircuits": 1,
+      "queuePosition": null,
+      "shots": 2000,
+      "status": "COMPLETED",
+      "timeStamps": {
+        "createdAt": "2026-12-03T05:15:59Z",
+        "endedAt": "2026-12-03T05:15:59Z",
+        "executionDuration": 47
+      }
+    },
+    {
+      "cost": 0.0,
+      "deviceQrn": "qbraid:qbraid:sim:qir-sv",
+      "estimatedCost": 0.0,
+      "job_id": "qbraid:qbraid:sim:qir-sv-c152-qjob-6b10fb20cfa2bca912017b56",
+      "numCircuits": 1,
+      "queuePosition": null,
+      "shots": 2000,
+      "status": "COMPLETED",
+      "timeStamps": {
+        "createdAt": "2026-12-03T05:16:18Z",
+        "endedAt": "2026-12-03T05:16:18Z",
+        "executionDuration": 45
+      }
+    },
+    {
+      "cost": 0.0,
+      "deviceQrn": "qbraid:qbraid:sim:qir-sv",
+      "estimatedCost": 0.0,
+      "job_id": "qbraid:qbraid:sim:qir-sv-c152-qjob-6b10fb27cfa2bca912017b6c",
+      "numCircuits": 1,
+      "queuePosition": null,
+      "shots": 2000,
+      "status": "COMPLETED",
+      "timeStamps": {
+        "createdAt": "2026-12-03T05:16:25Z",
+        "endedAt": "2026-12-03T05:16:25Z",
+        "executionDuration": 42
+      }
+    },
+    {
+      "cost": 0.0,
+      "deviceQrn": "qbraid:qbraid:sim:qir-sv",
+      "estimatedCost": 0.0,
+      "job_id": "qbraid:qbraid:sim:qir-sv-c152-qjob-6b10fb3acfa2bca912017b77",
+      "numCircuits": 1,
+      "queuePosition": null,
+      "shots": 2000,
+      "status": "COMPLETED",
+      "timeStamps": {
+        "createdAt": "2026-12-03T05:16:43Z",
+        "endedAt": "2026-12-03T05:16:43Z",
+        "executionDuration": 43
+      }
+    },
+    {
+      "cost": 0.0,
+      "deviceQrn": "qbraid:qbraid:sim:qir-sv",
+      "estimatedCost": 0.0,
+      "job_id": "qbraid:qbraid:sim:qir-sv-c152-qjob-6b10fb46cfa2bca912017b82",
+      "numCircuits": 1,
+      "queuePosition": null,
+      "shots": 2000,
+      "status": "COMPLETED",
+      "timeStamps": {
+        "createdAt": "2026-12-03T05:16:56Z",
+        "endedAt": "2026-12-03T05:16:56Z",
+        "executionDuration": 44
+      }
+    },
+    {
+      "cost": 0.0,
+      "deviceQrn": "qbraid:qbraid:sim:qir-sv",
+      "estimatedCost": 0.0,
+      "job_id": "qbraid:qbraid:sim:qir-sv-c152-qjob-6b10fb58cfa2bca912017b87",
+      "numCircuits": 1,
+      "queuePosition": null,
+      "shots": 2000,
+      "status": "COMPLETED",
+      "timeStamps": {
+        "createdAt": "2026-12-03T05:17:14Z",
+        "endedAt": "2026-12-03T05:17:14Z",
+        "executionDuration": 51
+      }
+    },
+    {
+      "cost": 0.0,
+      "deviceQrn": "qbraid:qbraid:sim:qir-sv",
+      "estimatedCost": 0.0,
+      "job_id": "qbraid:qbraid:sim:qir-sv-c152-qjob-6b10fb6acfa2bca912017bb0",
+      "numCircuits": 1,
+      "queuePosition": null,
+      "shots": 2000,
+      "status": "COMPLETED",
+      "timeStamps": {
+        "createdAt": "2026-12-03T05:17:32Z",
+        "endedAt": "2026-12-03T05:17:32Z",
+        "executionDuration": 44
+      }
+    }
+  ],
+  "retrieved_at_utc": "2026-12-03T05:35:47.893553+00:00",
+  "source_artifact": "/home/mdeb/Downloads/toolbox/quantum-researcher/missions/resilient-pipes-qbraid/artifacts/qbraid/ramsey_qbraid_job.json"
+}

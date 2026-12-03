@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resilient Pipes — Quantum, Verified</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --steel:#0B1119; --steel2:#101925; --panel:#141F2E;
+    --ink:#E8EEF4; --dim:#8FA1B3; --faint:#54667A;
+    --cyan:#3ED6C3; --amber:#E8A33D; --red:#E05B4B; --green:#43C67A;
+    --hair:#223349;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%;background:var(--steel);color:var(--ink);
+    font-family:'IBM Plex Sans',sans-serif;overflow:hidden}
+  .deck{width:100vw;height:100vh;position:relative}
+  .slide{position:absolute;inset:0;display:none;padding:6vh 7vw 9vh;
+    flex-direction:column;justify-content:center;background:
+    radial-gradient(120% 90% at 85% -10%, #13202F 0%, var(--steel) 55%)}
+  .slide.active{display:flex;animation:enter .45s ease both}
+  @keyframes enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:clamp(10px,1.1vw,14px);
+    letter-spacing:.22em;text-transform:uppercase;color:var(--cyan);margin-bottom:2.2vh}
+  h1,h2{font-family:'Space Grotesk',sans-serif;font-weight:700;line-height:1.04;
+    letter-spacing:-.015em}
+  h1{font-size:clamp(34px,4.6vw,66px);max-width:20ch}
+  h2{font-size:clamp(26px,3.4vw,50px);max-width:24ch;margin-bottom:3vh}
+  .sub{font-size:clamp(14px,1.5vw,21px);color:var(--dim);max-width:62ch;line-height:1.55;margin-top:2.4vh}
+  .accent{color:var(--cyan)} .amber{color:var(--amber)} .red{color:var(--red)} .green{color:var(--green)}
+
+  .stamp{display:inline-flex;align-items:center;gap:.55em;font-family:'IBM Plex Mono',monospace;
+    font-weight:600;font-size:clamp(10px,1vw,13px);letter-spacing:.14em;padding:.45em .9em;
+    border:1.5px solid currentColor;border-radius:3px;text-transform:uppercase;transform:rotate(-1.2deg)}
+  .stamp.refuted{color:var(--red)} .stamp.passed{color:var(--green)} .stamp.open{color:var(--amber)}
+
+  table{border-collapse:collapse;width:100%;font-family:'IBM Plex Mono',monospace;
+    font-size:clamp(10px,1.15vw,15px)}
+  th{font-weight:500;color:var(--faint);text-align:left;letter-spacing:.08em;text-transform:uppercase;
+    font-size:.82em;padding:.7em .9em;border-bottom:1px solid var(--hair)}
+  td{padding:.65em .9em;border-bottom:1px solid var(--hair);color:var(--ink)}
+  tr:last-child td{border-bottom:none}
+  .num{text-align:right;font-variant-numeric:tabular-nums}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:center}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6vw;margin-top:3vh}
+  .card{background:var(--panel);border:1px solid var(--hair);border-radius:8px;padding:2.2vh 1.4vw}
+  .card .k{font-family:'IBM Plex Mono',monospace;font-size:clamp(20px,2.4vw,34px);font-weight:600;color:var(--cyan)}
+  .card .l{font-size:clamp(11px,1.1vw,14px);color:var(--dim);margin-top:.8vh;line-height:1.45}
+  .card.warn .k{color:var(--amber)} .card.bad .k{color:var(--red)} .card.good .k{color:var(--green)}
+
+  .chain{display:flex;align-items:stretch;gap:.7vw;margin-top:3vh;flex-wrap:wrap}
+  .link{flex:1;min-width:130px;background:var(--panel);border:1px solid var(--hair);border-radius:8px;
+    padding:1.8vh 1vw;font-size:clamp(11px,1.05vw,14px);line-height:1.4;color:var(--dim);position:relative}
+  .link b{color:var(--ink);font-weight:600;display:block;margin-bottom:.5vh}
+  .link:not(:last-child)::after{content:"→";position:absolute;right:-.85vw;top:50%;transform:translateY(-50%);
+    color:var(--cyan);font-family:'IBM Plex Mono',monospace;z-index:2}
+
+  .fringe{position:absolute;left:0;right:0;bottom:0;height:16vh;opacity:.5;pointer-events:none}
+  .pagenum{position:absolute;bottom:3.2vh;right:3.4vw;font-family:'IBM Plex Mono',monospace;
+    font-size:12px;color:var(--faint);letter-spacing:.15em}
+  .hint{position:absolute;bottom:3.2vh;left:3.4vw;font-family:'IBM Plex Mono',monospace;
+    font-size:11px;color:var(--faint);letter-spacing:.1em}
+  .bigclaim{font-family:'Space Grotesk',sans-serif;font-size:clamp(18px,2.1vw,30px);
+    line-height:1.35;max-width:56ch;font-weight:500}
+  ul.clean{list-style:none;margin-top:1.5vh}
+  ul.clean li{padding:.55em 0 .55em 1.5em;position:relative;color:var(--dim);
+    font-size:clamp(12px,1.3vw,17px);line-height:1.5;max-width:70ch}
+  ul.clean li::before{content:"";position:absolute;left:0;top:1.05em;width:.7em;height:2px;background:var(--cyan)}
+  ul.clean li b{color:var(--ink)}
+  .reflist{margin-top:2.5vh;font-family:'IBM Plex Mono',monospace;font-size:clamp(9px,.95vw,12px);
+    color:var(--faint);line-height:1.8}
+  .mono{font-family:'IBM Plex Mono',monospace}
+  @media (prefers-reduced-motion:reduce){.slide.active{animation:none}}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+<!-- 1 ─ TITLE -->
+<section class="slide">
+  <div class="eyebrow">qBraid × GTI — Resilient Pipes Hackathon</div>
+  <h1>Where quantum matters in hydrogen pipeline integrity —<br><span class="accent">and where it doesn’t.</span></h1>
+  <p class="sub">We inverted the question everyone else asks. Not <em>“what can quantum computing do for pipelines?”</em>
+  but <em>“which engineering decision would a quantum device actually change?”</em> Then we tested every candidate
+  against the decision — and published the refutations alongside the survivor.</p>
+  <div style="margin-top:3.5vh;display:flex;gap:1.2vw;flex-wrap:wrap">
+    <span class="stamp refuted">2× refuted — quantum computing</span>
+    <span class="stamp passed">1× conditional survivor — quantum sensing</span>
+    <span class="stamp open">9× documented negative results</span>
+  </div>
+  <svg class="fringe" viewBox="0 0 1200 160" preserveAspectRatio="none">
+    <path id="fringePath" fill="none" stroke="#3ED6C3" stroke-width="1.6" opacity="0.85"/>
+  </svg>
+  <div class="pagenum">01 / 08</div>
+</section>
+
+<!-- 2 ─ METHOD -->
+<section class="slide">
+  <div class="eyebrow">The method — the contribution itself</div>
+  <h2>Invert the decision <span class="accent">before</span> building the device.</h2>
+  <div class="grid2">
+    <div>
+      <ul class="clean">
+        <li><b>Gate A — decision inversion.</b> Sweep the uncertain input across its full literature band.
+        If no value inside the band flips the engineering decision, precision — quantum or otherwise — is worthless here.</li>
+        <li><b>Gate B — the classical race.</b> The quantum proposal must beat the best classical alternative
+        at the same standoff, cost and procedure — not a strawman.</li>
+        <li>Applied to three candidates in one project: <b>two refuted with numbers, one survives conditionally.</b></li>
+      </ul>
+    </div>
+    <div class="card" style="padding:3vh 2vw">
+      <div class="mono" style="font-size:clamp(11px,1.15vw,15px);line-height:2.1;color:var(--dim)">
+        candidate quantum claim<br>
+        <span style="color:var(--cyan)">&nbsp;&nbsp;↓</span> invert: does input uncertainty flip the decision?<br>
+        <span style="color:var(--red)">&nbsp;&nbsp;├─ no flip across the whole band → REFUTED, with evidence</span><br>
+        <span style="color:var(--cyan)">&nbsp;&nbsp;↓ yes</span><br>
+        &nbsp;&nbsp;beat the classical incumbent at same geometry?<br>
+        <span style="color:var(--red)">&nbsp;&nbsp;├─ no → REFUTED, honestly documented</span><br>
+        <span style="color:var(--green)">&nbsp;&nbsp;└─ yes → conditional case, requirements derived backwards</span>
+      </div>
+    </div>
+  </div>
+  <div class="pagenum">02 / 08</div>
+</section>
+
+<!-- 3 ─ REFUTATION 1 -->
+<section class="slide">
+  <div class="eyebrow">Candidate 1 — quantum chemistry for oxygen passivation</div>
+  <h2>Even a perfect quantum calculation <span class="red">changes nothing.</span></h2>
+  <p class="sub" style="margin-top:0;margin-bottom:2.5vh">Critical O₂ concentration required for the passivation parameter
+  z<sub>pass</sub> to flip a crack-growth decision — across every operating regime, including the compressor-ripple loophole at 0.01 Hz:</p>
+  <div class="grid2">
+    <table>
+      <tr><th>operating regime</th><th class="num">frequency</th><th class="num">O₂ required (vppm)</th></tr>
+      <tr><td>daily storage cycling</td><td class="num">2.3e-5 Hz</td><td class="num red">1.6e-4 – 2.7e-6</td></tr>
+      <tr><td>fast storage</td><td class="num">2.8e-4 Hz</td><td class="num red">2.0e-3 – 3.3e-5</td></tr>
+      <tr><td>slow transmission, R=0.5</td><td class="num">1e-5 Hz</td><td class="num red">2.2e-5 – 3.7e-7</td></tr>
+      <tr><td>compressor ripple, R=0.9</td><td class="num">1e-2 Hz</td><td class="num red">≤ 1e-3 (both z extremes)</td></tr>
+    </table>
+    <div>
+      <p class="sub" style="margin:0">Required concentrations sit <b class="red">orders of magnitude below realistic contamination</b>
+      across the entire uncertainty band — so no chemistry accuracy, however perfect, reverses the integrity decision.</p>
+      <div style="margin-top:2.5vh"><span class="stamp refuted">Refuted — Gate A</span></div>
+    </div>
+  </div>
+  <div class="pagenum">03 / 08</div>
+</section>
+
+<!-- 4 ─ REFUTATION 2 -->
+<section class="slide">
+  <div class="eyebrow">Candidate 2 — quantum-computed hydrogen trap energies</div>
+  <h2>The sensitivity was <span class="red">engineered into the model</span>, not found in the steel.</h2>
+  <div class="grid2">
+    <div>
+      <ul class="clean">
+        <li>Decision sensitivity exists only inside a <b>0.4–0.55 eV window</b> — and the nominal trap energy (0.47 eV)
+        was placed inside it. Circular by construction.</li>
+        <li>Measured TDS binding energies on actual X52/X65 pipe steels: <b class="amber">0.09–0.35 eV — below the window.</b></li>
+        <li>Embrittlement correlates with <b>mobile-hydrogen supply kinetics</b> (reversible-trap ratios), not equilibrium
+        deep-trap occupancy — the model parametrizes the wrong physics for the decision.</li>
+        <li>TDS on real pipe subzones is <b>routine published practice</b> — experiment already wins for existing assets.</li>
+      </ul>
+      <div style="margin-top:2vh"><span class="stamp refuted">Refuted — Gate A + Gate B independently</span></div>
+    </div>
+    <div class="card" style="padding:3vh 2vw">
+      <div class="mono" style="font-size:clamp(11px,1.1vw,14px);line-height:2.0;color:var(--dim)">
+        trap occupancy vs binding energy E_b<br><br>
+        sensitivity to the decision:<br>
+        <span style="color:var(--faint)">0.09–0.35 eV (measured) ── flat, no sensitivity</span><br>
+        <span style="color:var(--amber)">0.4–0.55 eV (window) ─── sharp transition</span><br>
+        <span style="color:var(--faint)">&gt; 0.55 eV ─────────── traps always full</span><br><br>
+        DFT method spread on Fe–H: <span style="color:var(--cyan)">0.16–0.95 eV</span><br>
+        → classical methods genuinely disagree —<br>
+        &nbsp;&nbsp;in a place where it cannot matter.
+      </div>
+    </div>
+  </div>
+  <div class="pagenum">04 / 08</div>
+</section>
+
+<!-- 5 ─ THE SURVIVOR -->
+<section class="slide">
+  <div class="eyebrow">The survivor — passive continuous magnetic monitoring</div>
+  <h2>One regime where classical physics <span class="accent">runs out of probe.</span></h2>
+  <div class="chain">
+    <div class="link"><b>Timescale compression</b>H2 service shortens damage evolution ~35× (Kiefner/PHMSA, official)</div>
+    <div class="link"><b>Tracking &gt; snapshots</b>integrity needs continuous damage tracking — not periodic inspection</div>
+    <div class="link"><b>The gap</b>endorsed practice counts the <em>loading</em> (ENTSOG) — nobody tracks the <em>damage</em></div>
+    <div class="link"><b>The signal</b>passive stress-corrosion fields: µT–nT class, mHz–Hz, behind coating</div>
+    <div class="link"><b>The physics</b>induction coils die as dΦ/dt→0 — quantum magnetometers stay sensitive at DC</div>
+  </div>
+  <div class="grid3">
+    <div class="card good"><div class="k">0.2 mm</div><div class="l">girth-weld cracks already detected by atomic magnetometers <b>without magnetization</b> — PipeChina 2026, independent confirmation of the passive niche</div></div>
+    <div class="card"><div class="k">5–10 mm</div><div class="l">standoff where classical MMM floor (0.5 µT) is already exceeded in the passive regime — coating alone puts you in the quantum-only zone</div></div>
+    <div class="card warn"><div class="k">µT–nT</div><div class="l">literature-anchored passive SMFL signal band — max ~25 µT at the surface (doi 10.3233/JAE-180031), decaying cubically</div></div>
+  </div>
+  <div style="margin-top:2.5vh"><span class="stamp passed">Passed conditionally — the passive, low-frequency, long-standoff niche only</span></div>
+  <div class="pagenum">05 / 08</div>
+</section>
+
+<!-- 6 ─ QUANTUM ARTIFACT -->
+<section class="slide">
+  <div class="eyebrow">The quantum artifact — executed, not promised</div>
+  <h2>We ran the qubit physics — and <span class="red">refuted the wrong quantum tool</span> with exact math.</h2>
+  <div class="grid2">
+    <div>
+      <ul class="clean">
+        <li><b>Ramsey protocol simulated</b> on qiskit with exact NV physics (28.024 GHz/T): idealized single-center floor <b class="accent">164 pT/√Hz</b>.</li>
+        <li><b>Exact pulsed coupling integrals</b> — verified against the Hahn-echo closed form to 1e-9, in cancellation-free numerics.</li>
+        <li>Pulsed sequences (echo/CPMG/XY) <b>refocus DC and slow fields by design</b> — coupling vanishes linearly as f→0. Pipeline signals live at mHz–Hz. Conclusion convergent with Rev. Mod. Phys. 92, 015004.</li>
+      </ul>
+      <div style="margin-top:2vh"><span class="stamp refuted">DD refuted for this spectrum</span>&nbsp;&nbsp;<span class="stamp passed">DC continuous mode confirmed (OPM/CW-NV)</span></div>
+    </div>
+    <table>
+      <tr><th>signal frequency</th><th class="num">Ramsey DC</th><th class="num">echo n=1</th></tr>
+      <tr><td>daily storage 2.3e-5 Hz</td><td class="num green">6.3e-11</td><td class="num red">3.8e-04</td></tr>
+      <tr><td>ripple 0.01 Hz</td><td class="num green">6.3e-11</td><td class="num red">8.8e-07</td></tr>
+      <tr><td>transient 1 Hz</td><td class="num green">6.3e-11</td><td class="num red">8.8e-09</td></tr>
+      <tr><td>kHz band 1000 Hz</td><td class="num">6.3e-11</td><td class="num green">1.1e-11 ✓</td></tr>
+    </table>
+  </div>
+  <p class="sub" style="margin-top:2vh">sensitivity in T/√Hz, lower is better — echo only wins in the kHz band, exactly as physics demands.</p>
+  <div class="pagenum">06 / 08</div>
+</section>
+
+<!-- 7 ─ VALIDATED CHAIN -->
+<section class="slide">
+  <div class="eyebrow">The validated engineering chain — evidence, not claims</div>
+  <h2>Every load-bearing number passes <span class="green">a live acceptance test.</span></h2>
+  <table style="max-width:68vw">
+    <tr><th>chain link</th><th>evidence</th><th class="num">result</th></tr>
+    <tr><td>fatigue crack evolution (HELPR)</td><td>reproduces IPC2024-134173 published life prediction</td><td class="num green">0.991 ✓</td></tr>
+    <tr><td>corrosion burst pressure (Mod. B31G)</td><td>independent industry worked example; analytic limit exact</td><td class="num green">0.012% dev ✓</td></tr>
+    <tr><td>passivation chemistry (Somerday)</td><td>physical prefactor re-derived vs Table A1</td><td class="num green">0.6% dev ✓</td></tr>
+    <tr><td>PHMSA exposure normalization</td><td>computed national mileage vs published table</td><td class="num green">0.2–0.5% ✓</td></tr>
+    <tr><td>test suite, repo root</td><td>pytest — all artifacts collectable, nothing hidden</td><td class="num green">24 passed ✓</td></tr>
+    <tr><td>operator value of precision</td><td>±10%→±2.5% wall sizing extends reassessment interval</td><td class="num amber">+3.2 years</td></tr>
+  </table>
+  <div class="grid3" style="margin-top:3vh">
+    <div class="card bad"><div class="k">1.026</div><div class="l">hydrogen amplification of sizing value — ≈1, <b>refuted by our own test</b> and published as a negative result</div></div>
+    <div class="card"><div class="k">38 T</div><div class="l">nonphysical field from our naive dipole model — caught, retracted, replaced. Negative evidence is a first-class artifact here</div></div>
+    <div class="card good"><div class="k">9</div><div class="l">documented negative results — including two of our own errors we caught in self-audit before the judges could</div></div>
+  </div>
+  <div class="pagenum">07 / 08</div>
+</section>
+
+<!-- 8 ─ CLAIM -->
+<section class="slide">
+  <div class="eyebrow">What we claim — precisely</div>
+  <p class="bigclaim">Quantum computing contributes <span class="red">nothing</span> to the integrity decisions of existing pipelines — and we can show it, twice, with numbers.</p>
+  <p class="bigclaim" style="margin-top:2.5vh">Quantum sensing contributes where physics leaves <span class="accent">no classical alternative</span>: continuous passive monitoring of damage evolution, in the low-frequency regime where induction-based sensing vanishes.</p>
+  <p class="sub">Honestly bounded: the sensor is a requirements specification derived backwards from decisions, not field hardware;
+  the passive forward model is order-of-magnitude pending measurement anchoring; the optical (Raman) branch is open reconnaissance.
+  The framework itself — invert the decision before building the device — is reusable for any quantum-application assessment.</p>
+  <div class="reflist">
+    evidence trail: SUBMISSION.md · artifacts/stageE,F,G,H,K · negative-results.md — every number traces to an acceptance test or a primary source<br>
+    key sources: Kiefner/PHMSA task 4 · Rev. Mod. Phys. 92, 015004 · Measurement review 2026 · IPC2024-134173 · doi 10.3233/JAE-180031 · PipeChina 2026
+  </div>
+  <div style="margin-top:2.5vh"><span class="stamp passed">framework delivered</span>&nbsp;&nbsp;<span class="stamp open">niche: conditional, honest, physics-defined</span></div>
+  <div class="pagenum">08 / 08</div>
+</section>
+
+<div class="hint">← → navigate · F fullscreen</div>
+</div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+let idx=0;
+function show(i){
+  idx=(i+slides.length)%slides.length;
+  slides.forEach((s,j)=>s.classList.toggle('active',j===idx));
+}
+document.addEventListener('keydown',e=>{
+  if(['ArrowRight','ArrowDown',' ','PageDown'].includes(e.key))show(idx+1);
+  if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key))show(idx-1);
+  if(e.key==='f'||e.key==='F')document.documentElement.requestFullscreen?.();
+  if(e.key==='Home')show(0); if(e.key==='End')show(slides.length-1);
+});
+document.addEventListener('click',()=>show(idx+1));
+// Ramsey fringe signature: decaying cosine trace on the title slide
+const p=document.getElementById('fringePath');
+if(p){
+  let d='M0,80';
+  for(let x=0;x<=1200;x+=4){
+    const t=x/1200;
+    const y=80-52*Math.exp(-t*2.6)*Math.cos(t*34);
+    d+=` L${x},${y.toFixed(1)}`;
+  }
+  p.setAttribute('d',d);
+}
+show(0);
+</script>
+</body>
+</html>

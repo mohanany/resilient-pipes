@@ -1,0 +1,2167 @@
+{
+  "artifact_type": "qbraid_device_inventory",
+  "authentication": {
+    "key_file_path": "/home/mdeb/.config/devin/secrets/qbraid-api-key.txt",
+    "key_material_recorded": false,
+    "method": "QbraidProvider(api_key=<read at runtime from approved secret file>)"
+  },
+  "cost_probe": {
+    "basis": "qBraid documentation identifies qbraid:qbraid:sim:qir-sv as a free 30-qubit QIR state-vector simulator with a 2,000-shot maximum.",
+    "shots": 2000
+  },
+  "devices": [
+    {
+      "average_queue_time_seconds": null,
+      "cost_class": "simulator_paid_or_pricing_unknown",
+      "cost_estimate_at_probe_shots": {
+        "deviceQrn": "aws:aws:sim:dm1",
+        "estimatedCost": 0.375,
+        "pricingAvailable": true,
+        "pricingModel": null,
+        "reason": null,
+        "shots": 2000
+      },
+      "device_type": "SIMULATOR",
+      "direct_access": true,
+      "max_shots": 50000,
+      "min_shots": 0,
+      "name": "DM1",
+      "noise_models": [],
+      "num_qubits": 17,
+      "pricing": {
+        "perMinute": 7.5,
+        "perShot": 0.0,
+        "perTask": 0.0
+      },
+      "pricing_model": "fixed",
+      "qrn": "aws:aws:sim:dm1",
+      "queue_depth": 0,
+      "raw_schema_record": {
+        "avgQueueTime": null,
+        "batchJobSupport": false,
+        "deviceType": "SIMULATOR",
+        "directAccess": true,
+        "maxShots": 50000,
+        "minShots": 0,
+        "modality": null,
+        "name": "DM1",
+        "nextAvailable": null,
+        "noiseModels": [],
+        "numberQubits": 17,
+        "paradigm": "gate_model",
+        "pricing": {
+          "perMinute": 7.5,
+          "perShot": 0.0,
+          "perTask": 0.0
+        },
+        "pricingModel": "fixed",
+        "qrn": "aws:aws:sim:dm1",
+        "queueDepth": 0,
+        "runInputTypes": [
+          "braket",
+          "qasm3"
+        ],
+        "status": "ONLINE",
+        "statusMsg": null,
+        "topology": null,
+        "vendor": "aws"
+      },
+      "run_input_types": [
+        "braket",
+        "qasm3"
+      ],
+      "status": "ONLINE",
+      "status_message": null,
+      "vendor": "aws"
+    },
+    {
+      "average_queue_time_seconds": 0,
+      "cost_class": "simulator_paid_or_pricing_unknown",
+      "cost_estimate_at_probe_shots": {
+        "deviceQrn": "azure:pasqal:sim:emu-tn",
+        "estimatedCost": 1.4749999999999999,
+        "pricingAvailable": true,
+        "pricingModel": null,
+        "reason": null,
+        "shots": 2000
+      },
+      "device_type": "SIMULATOR",
+      "direct_access": true,
+      "max_shots": null,
+      "min_shots": 1,
+      "name": "Emulator",
+      "noise_models": [],
+      "num_qubits": 100,
+      "pricing": {
+        "perMinute": 25.0,
+        "perShot": 0.0,
+        "perTask": 0.0
+      },
+      "pricing_model": "fixed",
+      "qrn": "azure:pasqal:sim:emu-tn",
+      "queue_depth": null,
+      "raw_schema_record": {
+        "avgQueueTime": 0,
+        "batchJobSupport": false,
+        "deviceType": "SIMULATOR",
+        "directAccess": true,
+        "maxShots": null,
+        "minShots": 1,
+        "modality": "neutral atom",
+        "name": "Emulator",
+        "nextAvailable": null,
+        "noiseModels": [],
+        "numberQubits": 100,
+        "paradigm": "analog",
+        "pricing": {
+          "perMinute": 25.0,
+          "perShot": 0.0,
+          "perTask": 0.0
+        },
+        "pricingModel": "fixed",
+        "qrn": "azure:pasqal:sim:emu-tn",
+        "queueDepth": null,
+        "runInputTypes": [
+          "pulser"
+        ],
+        "status": "OFFLINE",
+        "statusMsg": null,
+        "topology": null,
+        "vendor": "azure"
+      },
+      "run_input_types": [
+        "pulser"
+      ],
+      "status": "OFFLINE",
+      "status_message": null,
+      "vendor": "azure"
+    },
+    {
+      "average_queue_time_seconds": null,
+      "cost_class": "non_simulator_not_eligible_under_free_only_rule",
+      "cost_estimate_at_probe_shots": null,
+      "device_type": "QPU",
+      "direct_access": true,
+      "max_shots": 20000,
+      "min_shots": 1,
+      "name": "Emerald",
+      "noise_models": [],
+      "num_qubits": 54,
+      "pricing": {
+        "perMinute": 0.0,
+        "perShot": 0.16,
+        "perTask": 30.0
+      },
+      "pricing_model": "fixed",
+      "qrn": "aws:iqm:qpu:emerald",
+      "queue_depth": 5,
+      "raw_schema_record": {
+        "avgQueueTime": null,
+        "batchJobSupport": false,
+        "deviceType": "QPU",
+        "directAccess": true,
+        "maxShots": 20000,
+        "minShots": 1,
+        "modality": "superconducting",
+        "name": "Emerald",
+        "nextAvailable": null,
+        "noiseModels": [],
+        "numberQubits": 54,
+        "paradigm": "gate_model",
+        "pricing": {
+          "perMinute": 0.0,
+          "perShot": 0.16,
+          "perTask": 30.0
+        },
+        "pricingModel": "fixed",
+        "qrn": "aws:iqm:qpu:emerald",
+        "queueDepth": 5,
+        "runInputTypes": [
+          "braket",
+          "qasm3"
+        ],
+        "status": "OFFLINE",
+        "statusMsg": null,
+        "topology": {
+          "gridCols": 7,
+          "rowSpans": [
+            [
+              2,
+              4
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              3
+            ]
+          ],
+          "type": "square-lattice-clipped"
+        },
+        "vendor": "aws"
+      },
+      "run_input_types": [
+        "braket",
+        "qasm3"
+      ],
+      "status": "OFFLINE",
+      "status_message": null,
+      "vendor": "aws"
+    },
+    {
+      "average_queue_time_seconds": 0,
+      "cost_class": "non_simulator_not_eligible_under_free_only_rule",
+      "cost_estimate_at_probe_shots": null,
+      "device_type": "QPU",
+      "direct_access": true,
+      "max_shots": null,
+      "min_shots": 1,
+      "name": "Forte 1 (Azure)",
+      "noise_models": [],
+      "num_qubits": 36,
+      "pricing": null,
+      "pricing_model": "dynamic",
+      "qrn": "azure:ionq:qpu:forte-1",
+      "queue_depth": null,
+      "raw_schema_record": {
+        "avgQueueTime": 0,
+        "batchJobSupport": false,
+        "deviceType": "QPU",
+        "directAccess": true,
+        "maxShots": null,
+        "minShots": 1,
+        "modality": "trapped ion",
+        "name": "Forte 1 (Azure)",
+        "nextAvailable": null,
+        "noiseModels": [],
+        "numberQubits": 36,
+        "paradigm": "gate_model",
+        "pricing": null,
+        "pricingModel": "dynamic",
+        "qrn": "azure:ionq:qpu:forte-1",
+        "queueDepth": null,
+        "runInputTypes": [
+          "qasm3"
+        ],
+        "status": "OFFLINE",
+        "statusMsg": null,
+        "topology": {
+          "qubits": 36,
+          "type": "fully-connected"
+        },
+        "vendor": "azure"
+      },
+      "run_input_types": [
+        "qasm3"
+      ],
+      "status": "OFFLINE",
+      "status_message": null,
+      "vendor": "azure"
+    },
+    {
+      "average_queue_time_seconds": 4410,
+      "cost_class": "non_simulator_not_eligible_under_free_only_rule",
+      "cost_estimate_at_probe_shots": null,
+      "device_type": "QPU",
+      "direct_access": true,
+      "max_shots": null,
+      "min_shots": 1,
+      "name": "Forte 1",
+      "noise_models": [],
+      "num_qubits": 36,
+      "pricing": null,
+      "pricing_model": "dynamic",
+      "qrn": "ionq:ionq:qpu:forte-1",
+      "queue_depth": null,
+      "raw_schema_record": {
+        "avgQueueTime": 4410,
+        "batchJobSupport": false,
+        "deviceType": "QPU",
+        "directAccess": true,
+        "maxShots": null,
+        "minShots": 1,
+        "modality": "trapped ion",
+        "name": "Forte 1",
+        "nextAvailable": null,
+        "noiseModels": [],
+        "numberQubits": 36,
+        "paradigm": "gate_model",
+        "pricing": null,
+        "pricingModel": "dynamic",
+        "qrn": "ionq:ionq:qpu:forte-1",
+        "queueDepth": null,
+        "runInputTypes": [
+          "qasm3"
+        ],
+        "status": "UNAVAILABLE",
+        "statusMsg": null,
+        "topology": {
+          "qubits": 36,
+          "type": "fully-connected"
+        },
+        "vendor": "ionq"
+      },
+      "run_input_types": [
+        "qasm3"
+      ],
+      "status": "UNAVAILABLE",
+      "status_message": null,
+      "vendor": "ionq"
+    },
+    {
+      "average_queue_time_seconds": null,
+      "cost_class": "free_simulator_by_zero_pricing",
+      "cost_estimate_at_probe_shots": {
+        "deviceQrn": "qbraid:qbraid:sim:qir-sv",
+        "estimatedCost": 0.0,
+        "pricingAvailable": true,
+        "pricingModel": null,
+        "reason": null,
+        "shots": 2000
+      },
+      "device_type": "SIMULATOR",
+      "direct_access": true,
+      "max_shots": 2000,
+      "min_shots": 1,
+      "name": "QIR Simulator",
+      "noise_models": [],
+      "num_qubits": 30,
+      "pricing": {
+        "perMinute": 0.0,
+        "perShot": 0.0,
+        "perTask": 0.0
+      },
+      "pricing_model": "fixed",
+      "qrn": "qbraid:qbraid:sim:qir-sv",
+      "queue_depth": 0,
+      "raw_schema_record": {
+        "avgQueueTime": null,
+        "batchJobSupport": false,
+        "deviceType": "SIMULATOR",
+        "directAccess": true,
+        "maxShots": 2000,
+        "minShots": 1,
+        "modality": null,
+        "name": "QIR Simulator",
+        "nextAvailable": null,
+        "noiseModels": [],
+        "numberQubits": 30,
+        "paradigm": "gate_model",
+        "pricing": {
+          "perMinute": 0.0,
+          "perShot": 0.0,
+          "perTask": 0.0
+        },
+        "pricingModel": "fixed",
+        "qrn": "qbraid:qbraid:sim:qir-sv",
+        "queueDepth": 0,
+        "runInputTypes": [
+          "qasm3",
+          "pyqir"
+        ],
+        "status": "ONLINE",
+        "statusMsg": null,
+        "topology": null,
+        "vendor": "qbraid"
+      },
+      "run_input_types": [
+        "qasm3",
+        "pyqir"
+      ],
+      "status": "ONLINE",
+      "status_message": null,
+      "vendor": "qbraid"
+    },
+    {
+      "average_queue_time_seconds": 5,
+      "cost_class": "free_simulator_by_zero_pricing",
+      "cost_estimate_at_probe_shots": {
+        "deviceQrn": "azure:quantinuum:sim:h2-1sc",
+        "estimatedCost": 0.0,
+        "pricingAvailable": true,
+        "pricingModel": null,
+        "reason": null,
+        "shots": 2000
+      },
+      "device_type": "SIMULATOR",
+      "direct_access": true,
+      "max_shots": null,
+      "min_shots": 1,
+      "name": "H2-1 Syntax Checker",
+      "noise_models": [],
+      "num_qubits": 56,
+      "pricing": {
+        "perMinute": 0.0,
+        "perShot": 0.0,
+        "perTask": 0.0
+      },
+      "pricing_model": "fixed",
+      "qrn": "azure:quantinuum:sim:h2-1sc",
+      "queue_depth": null,
+      "raw_schema_record": {
+        "avgQueueTime": 5,
+        "batchJobSupport": false,
+        "deviceType": "SIMULATOR",
+        "directAccess": true,
+        "maxShots": null,
+        "minShots": 1,
+        "modality": "trapped ion",
+        "name": "H2-1 Syntax Checker",
+        "nextAvailable": null,
+        "noiseModels": [],
+        "numberQubits": 56,
+        "paradigm": "gate_model",
+        "pricing": {
+          "perMinute": 0.0,
+          "perShot": 0.0,
+          "perTask": 0.0
+        },
+        "pricingModel": "fixed",
+        "qrn": "azure:quantinuum:sim:h2-1sc",
+        "queueDepth": null,
+        "runInputTypes": [
+          "qasm2"
+        ],
+        "status": "OFFLINE",
+        "statusMsg": null,
+        "topology": null,
+        "vendor": "azure"
+      },
+      "run_input_types": [
+        "qasm2"
+      ],
+      "status": "OFFLINE",
+      "status_message": null,
+      "vendor": "azure"
+    },
+    {
+      "average_queue_time_seconds": 0,
+      "cost_class": "non_simulator_not_eligible_under_free_only_rule",
+      "cost_estimate_at_probe_shots": null,
+      "device_type": "QPU",
+      "direct_access": true,
+      "max_shots": null,
+      "min_shots": 1,
+      "name": "Cepheus-1-36Q",
+      "noise_models": [],
+      "num_qubits": 36,
+      "pricing": {
+        "perMinute": 12000.0,
+        "perShot": 0.0,
+        "perTask": 0.0
+      },
+      "pricing_model": "fixed",
+      "qrn": "azure:rigetti:qpu:cepheus-1-36q",
+      "queue_depth": null,
+      "raw_schema_record": {
+        "avgQueueTime": 0,
+        "batchJobSupport": false,
+        "deviceType": "QPU",
+        "directAccess": true,
+        "maxShots": null,
+        "minShots": 1,
+        "modality": "superconducting",
+        "name": "Cepheus-1-36Q",
+        "nextAvailable": null,
+        "noiseModels": [],
+        "numberQubits": 36,
+        "paradigm": "gate_model",
+        "pricing": {
+          "perMinute": 12000.0,
+          "perShot": 0.0,
+          "perTask": 0.0
+        },
+        "pricingModel": "fixed",
+        "qrn": "azure:rigetti:qpu:cepheus-1-36q",
+        "queueDepth": null,
+        "runInputTypes": [
+          "pyquil"
+        ],
+        "status": "OFFLINE",
+        "statusMsg": null,
+        "topology": null,
+        "vendor": "azure"
+      },
+      "run_input_types": [
+        "pyquil"
+      ],
+      "status": "OFFLINE",
+      "status_message": null,
+      "vendor": "azure"
+    },
+    {
+      "average_queue_time_seconds": 0,
+      "cost_class": "free_simulator_by_zero_pricing",
+      "cost_estimate_at_probe_shots": {
+        "deviceQrn": "azure:ionq:sim:simulator",
+        "estimatedCost": 0.0,
+        "pricingAvailable": true,
+        "pricingModel": null,
+        "reason": null,
+        "shots": 2000
+      },
+      "device_type": "SIMULATOR",
+      "direct_access": true,
+      "max_shots": null,
+      "min_shots": 1,
+      "name": "Simulator (Azure)",
+      "noise_models": [],
+      "num_qubits": 29,
+      "pricing": {
+        "perMinute": 0.0,
+        "perShot": 0.0,
+        "perTask": 0.0
+      },
+      "pricing_model": "fixed",
+      "qrn": "azure:ionq:sim:simulator",
+      "queue_depth": null,
+      "raw_schema_record": {
+        "avgQueueTime": 0,
+        "batchJobSupport": false,
+        "deviceType": "SIMULATOR",
+        "directAccess": true,
+        "maxShots": null,
+        "minShots": 1,
+        "modality": "trapped ion",
+        "name": "Simulator (Azure)",
+        "nextAvailable": null,
+        "noiseModels": [],
+        "numberQubits": 29,
+        "paradigm": "gate_model",
+        "pricing": {
+          "perMinute": 0.0,
+          "perShot": 0.0,
+          "perTask": 0.0
+        },
+        "pricingModel": "fixed",
+        "qrn": "azure:ionq:sim:simulator",
+        "queueDepth": null,
+        "runInputTypes": [
+          "qasm3"
+        ],
+        "status": "OFFLINE",
+        "statusMsg": null,
+        "topology": null,
+        "vendor": "azure"
+      },
+      "run_input_types": [
+        "qasm3"
+      ],
+      "status": "OFFLINE",
+      "status_message": null,
+      "vendor": "azure"
+    },
+    {
+      "average_queue_time_seconds": null,
+      "cost_class": "non_simulator_not_eligible_under_free_only_rule",
+      "cost_estimate_at_probe_shots": null,
+      "device_type": "QPU",
+      "direct_access": true,
+      "max_shots": 2000,
+      "min_shots": 1,
+      "name": "IBEX Q1",
+      "noise_models": [],
+      "num_qubits": 12,
+      "pricing": {
+        "perMinute": 0.0,
+        "perShot": 2.35,
+        "perTask": 30.0
+      },
+      "pricing_model": "fixed",
+      "qrn": "aws:aqt:qpu:ibex-q1",
+      "queue_depth": 127,
+      "raw_schema_record": {
+        "avgQueueTime": null,
+        "batchJobSupport": false,
+        "deviceType": "QPU",
+        "directAccess": true,
+        "maxShots": 2000,
+        "minShots": 1,
+        "modality": "trapped ion",
+        "name": "IBEX Q1",
+        "nextAvailable": null,
+        "noiseModels": [],
+        "numberQubits": 12,
+        "paradigm": "gate_model",
+        "pricing": {
+          "perMinute": 0.0,
+          "perShot": 2.35,
+          "perTask": 30.0
+        },
+        "pricingModel": "fixed",
+        "qrn": "aws:aqt:qpu:ibex-q1",
+        "queueDepth": 127,
+        "runInputTypes": [
+          "braket",
+          "qasm3"
+        ],
+        "status": "ONLINE",
+        "statusMsg": null,
+        "topology": {
+          "qubits": 12,
+          "type": "fully-connected"
+        },
+        "vendor": "aws"
+      },
+      "run_input_types": [
+        "braket",
+        "qasm3"
+      ],
+      "status": "ONLINE",
+      "status_message": null,
+      "vendor": "aws"
+    },
+    {
+      "average_queue_time_seconds": null,
+      "cost_class": "non_simulator_not_eligible_under_free_only_rule",
+      "cost_estimate_at_probe_shots": null,
+      "device_type": "QPU",
+      "direct_access": true,
+      "max_shots": 1000,
+      "min_shots": 1,
+      "name": "Aquila",
+      "noise_models": [],
+      "num_qubits": 256,
+      "pricing": {
+        "perMinute": 0.0,
+        "perShot": 1.0,
+        "perTask": 30.0
+      },
+      "pricing_model": "fixed",
+      "qrn": "aws:quera:qpu:aquila",
+      "queue_depth": 0,
+      "raw_schema_record": {
+        "avgQueueTime": null,
+        "batchJobSupport": false,
+        "deviceType": "QPU",
+        "directAccess": true,
+        "maxShots": 1000,
+        "minShots": 1,
+        "modality": "neutral atom",
+        "name": "Aquila",
+        "nextAvailable": null,
+        "noiseModels": [],
+        "numberQubits": 256,
+        "paradigm": "analog",
+        "pricing": {
+          "perMinute": 0.0,
+          "perShot": 1.0,
+          "perTask": 30.0
+        },
+        "pricingModel": "fixed",
+        "qrn": "aws:quera:qpu:aquila",
+        "queueDepth": 0,
+        "runInputTypes": [
+          "braket_ahs"
+        ],
+        "status": "ONLINE",
+        "statusMsg": null,
+        "topology": null,
+        "vendor": "aws"
+      },
+      "run_input_types": [
+        "braket_ahs"
+      ],
+      "status": "ONLINE",
+      "status_message": null,
+      "vendor": "aws"
+    },
+    {
+      "average_queue_time_seconds": 95,
+      "cost_class": "free_simulator_by_zero_pricing",
+      "cost_estimate_at_probe_shots": {
+        "deviceQrn": "azure:quantinuum:sim:h2-1e",
+        "estimatedCost": 0.0,
+        "pricingAvailable": true,
+        "pricingModel": null,
+        "reason": null,
+        "shots": 2000
+      },
+      "device_type": "SIMULATOR",
+      "direct_access": true,
+      "max_shots": null,
+      "min_shots": 1,
+      "name": "H2-1 Emulator",
+      "noise_models": [],
+      "num_qubits": 56,
+      "pricing": {
+        "perMinute": 0.0,
+        "perShot": 0.0,
+        "perTask": 0.0
+      },
+      "pricing_model": "fixed",
+      "qrn": "azure:quantinuum:sim:h2-1e",
+      "queue_depth": null,
+      "raw_schema_record": {
+        "avgQueueTime": 95,
+        "batchJobSupport": false,
+        "deviceType": "SIMULATOR",
+        "directAccess": true,
+        "maxShots": null,
+        "minShots": 1,
+        "modality": "trapped ion",
+        "name": "H2-1 Emulator",
+        "nextAvailable": null,
+        "noiseModels": [],
+        "numberQubits": 56,
+        "paradigm": "gate_model",
+        "pricing": {
+          "perMinute": 0.0,
+          "perShot": 0.0,
+          "perTask": 0.0
+        },
+        "pricingModel": "fixed",
+        "qrn": "azure:quantinuum:sim:h2-1e",
+        "queueDepth": null,
+        "runInputTypes": [
+          "qasm2"
+        ],
+        "status": "OFFLINE",
+        "statusMsg": null,
+        "topology": null,
+        "vendor": "azure"
+      },
+      "run_input_types": [
+        "qasm2"
+      ],
+      "status": "OFFLINE",
+      "status_message": null,
+      "vendor": "azure"
+    },
+    {
+      "average_queue_time_seconds": 0,
+      "cost_class": "non_simulator_not_eligible_under_free_only_rule",
+      "cost_estimate_at_probe_shots": null,
+      "device_type": "QPU",
+      "direct_access": true,
+      "max_shots": null,
+      "min_shots": 1,
+      "name": "Fresnel",
+      "noise_models": [],
+      "num_qubits": 100,
+      "pricing": {
+        "perMinute": 500.0,
+        "perShot": 0.0,
+        "perTask": 0.0
+      },
+      "pricing_model": "fixed",
+      "qrn": "azure:pasqal:qpu:fresnel",
+      "queue_depth": null,
+      "raw_schema_record": {
+        "avgQueueTime": 0,
+        "batchJobSupport": false,
+        "deviceType": "QPU",
+        "directAccess": true,
+        "maxShots": null,
+        "minShots": 1,
+        "modality": "neutral atom",
+        "name": "Fresnel",
+        "nextAvailable": null,
+        "noiseModels": [],
+        "numberQubits": 100,
+        "paradigm": "analog",
+        "pricing": {
+          "perMinute": 500.0,
+          "perShot": 0.0,
+          "perTask": 0.0
+        },
+        "pricingModel": "fixed",
+        "qrn": "azure:pasqal:qpu:fresnel",
+        "queueDepth": null,
+        "runInputTypes": [
+          "pulser"
+        ],
+        "status": "OFFLINE",
+        "statusMsg": null,
+        "topology": null,
+        "vendor": "azure"
+      },
+      "run_input_types": [
+        "pulser"
+      ],
+      "status": "OFFLINE",
+      "status_message": null,
+      "vendor": "azure"
+    },
+    {
+      "average_queue_time_seconds": null,
+      "cost_class": "non_simulator_not_eligible_under_free_only_rule",
+      "cost_estimate_at_probe_shots": null,
+      "device_type": "QPU",
+      "direct_access": true,
+      "max_shots": null,
+      "min_shots": 100,
+      "name": "Forte 1 (AWS)",
+      "noise_models": [],
+      "num_qubits": 36,
+      "pricing": {
+        "perMinute": 0.0,
+        "perShot": 8.0,
+        "perTask": 30.0
+      },
+      "pricing_model": "fixed",
+      "qrn": "aws:ionq:qpu:forte-1",
+      "queue_depth": 1,
+      "raw_schema_record": {
+        "avgQueueTime": null,
+        "batchJobSupport": false,
+        "deviceType": "QPU",
+        "directAccess": true,
+        "maxShots": null,
+        "minShots": 100,
+        "modality": "trapped ion",
+        "name": "Forte 1 (AWS)",
+        "nextAvailable": null,
+        "noiseModels": [],
+        "numberQubits": 36,
+        "paradigm": "gate_model",
+        "pricing": {
+          "perMinute": 0.0,
+          "perShot": 8.0,
+          "perTask": 30.0
+        },
+        "pricingModel": "fixed",
+        "qrn": "aws:ionq:qpu:forte-1",
+        "queueDepth": 1,
+        "runInputTypes": [
+          "braket",
+          "qasm3"
+        ],
+        "status": "OFFLINE",
+        "statusMsg": null,
+        "topology": {
+          "qubits": 36,
+          "type": "fully-connected"
+        },
+        "vendor": "aws"
+      },
+      "run_input_types": [
+        "braket",
+        "qasm3"
+      ],
+      "status": "OFFLINE",
+      "status_message": null,
+      "vendor": "aws"
+    },
+    {
+      "average_queue_time_seconds": 0,
+      "cost_class": "free_simulator_by_zero_pricing",
+      "cost_estimate_at_probe_shots": {
+        "deviceQrn": "ionq:ionq:sim:simulator",
+        "estimatedCost": 0.0,
+        "pricingAvailable": true,
+        "pricingModel": null,
+        "reason": null,
+        "shots": 2000
+      },
+      "device_type": "SIMULATOR",
+      "direct_access": true,
+      "max_shots": 1000000,
+      "min_shots": 1,
+      "name": "Simulator",
+      "noise_models": [
+        "ideal",
+        "aria-1",
+        "aria-2",
+        "forte-1",
+        "forte-enterprise-1"
+      ],
+      "num_qubits": 29,
+      "pricing": {
+        "perMinute": 0.0,
+        "perShot": 0.0,
+        "perTask": 0.0
+      },
+      "pricing_model": "fixed",
+      "qrn": "ionq:ionq:sim:simulator",
+      "queue_depth": null,
+      "raw_schema_record": {
+        "avgQueueTime": 0,
+        "batchJobSupport": false,
+        "deviceType": "SIMULATOR",
+        "directAccess": true,
+        "maxShots": 1000000,
+        "minShots": 1,
+        "modality": null,
+        "name": "Simulator",
+        "nextAvailable": null,
+        "noiseModels": [
+          "ideal",
+          "aria-1",
+          "aria-2",
+          "forte-1",
+          "forte-enterprise-1"
+        ],
+        "numberQubits": 29,
+        "paradigm": "gate_model",
+        "pricing": {
+          "perMinute": 0.0,
+          "perShot": 0.0,
+          "perTask": 0.0
+        },
+        "pricingModel": "fixed",
+        "qrn": "ionq:ionq:sim:simulator",
+        "queueDepth": null,
+        "runInputTypes": [
+          "qasm3"
+        ],
+        "status": "ONLINE",
+        "statusMsg": null,
+        "topology": null,
+        "vendor": "ionq"
+      },
+      "run_input_types": [
+        "qasm3"
+      ],
+      "status": "ONLINE",
+      "status_message": null,
+      "vendor": "ionq"
+    },
+    {
+      "average_queue_time_seconds": null,
+      "cost_class": "non_simulator_not_eligible_under_free_only_rule",
+      "cost_estimate_at_probe_shots": null,
+      "device_type": "QPU",
+      "direct_access": true,
+      "max_shots": 20000,
+      "min_shots": 1,
+      "name": "Garnet",
+      "noise_models": [],
+      "num_qubits": 20,
+      "pricing": {
+        "perMinute": 0.0,
+        "perShot": 0.145,
+        "perTask": 30.0
+      },
+      "pricing_model": "fixed",
+      "qrn": "aws:iqm:qpu:garnet",
+      "queue_depth": 0,
+      "raw_schema_record": {
+        "avgQueueTime": null,
+        "batchJobSupport": false,
+        "deviceType": "QPU",
+        "directAccess": true,
+        "maxShots": 20000,
+        "minShots": 1,
+        "modality": "superconducting",
+        "name": "Garnet",
+        "nextAvailable": null,
+        "noiseModels": [],
+        "numberQubits": 20,
+        "paradigm": "gate_model",
+        "pricing": {
+          "perMinute": 0.0,
+          "perShot": 0.145,
+          "perTask": 30.0
+        },
+        "pricingModel": "fixed",
+        "qrn": "aws:iqm:qpu:garnet",
+        "queueDepth": 0,
+        "runInputTypes": [
+          "braket",
+          "qasm3"
+        ],
+        "status": "ONLINE",
+        "statusMsg": null,
+        "topology": {
+          "gridCols": 5,
+          "rowSpans": [
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "type": "square-lattice-clipped"
+        },
+        "vendor": "aws"
+      },
+      "run_input_types": [
+        "braket",
+        "qasm3"
+      ],
+      "status": "ONLINE",
+      "status_message": null,
+      "vendor": "aws"
+    },
+    {
+      "average_queue_time_seconds": null,
+      "cost_class": "simulator_paid_or_pricing_unknown",
+      "cost_estimate_at_probe_shots": {
+        "deviceQrn": "aws:aws:sim:sv1",
+        "estimatedCost": 0.375,
+        "pricingAvailable": true,
+        "pricingModel": null,
+        "reason": null,
+        "shots": 2000
+      },
+      "device_type": "SIMULATOR",
+      "direct_access": true,
+      "max_shots": 50000,
+      "min_shots": 0,
+      "name": "SV1",
+      "noise_models": [],
+      "num_qubits": 34,
+      "pricing": {
+        "perMinute": 7.5,
+        "perShot": 0.0,
+        "perTask": 0.0
+      },
+      "pricing_model": "fixed",
+      "qrn": "aws:aws:sim:sv1",
+      "queue_depth": 0,
+      "raw_schema_record": {
+        "avgQueueTime": null,
+        "batchJobSupport": false,
+        "deviceType": "SIMULATOR",
+        "directAccess": true,
+        "maxShots": 50000,
+        "minShots": 0,
+        "modality": null,
+        "name": "SV1",
+        "nextAvailable": null,
+        "noiseModels": [],
+        "numberQubits": 34,
+        "paradigm": "gate_model",
+        "pricing": {
+          "perMinute": 7.5,
+          "perShot": 0.0,
+          "perTask": 0.0
+        },
+        "pricingModel": "fixed",
+        "qrn": "aws:aws:sim:sv1",
+        "queueDepth": 0,
+        "runInputTypes": [
+          "braket",
+          "qasm3"
+        ],
+        "status": "ONLINE",
+        "statusMsg": null,
+        "topology": null,
+        "vendor": "aws"
+      },
+      "run_input_types": [
+        "braket",
+        "qasm3"
+      ],
+      "status": "ONLINE",
+      "status_message": null,
+      "vendor": "aws"
+    },
+    {
+      "average_queue_time_seconds": null,
+      "cost_class": "non_simulator_not_eligible_under_free_only_rule",
+      "cost_estimate_at_probe_shots": null,
+      "device_type": "QPU",
+      "direct_access": true,
+      "max_shots": null,
+      "min_shots": 100,
+      "name": "Forte Enterprise 1 (AWS)",
+      "noise_models": [],
+      "num_qubits": 36,
+      "pricing": {
+        "perMinute": 0.0,
+        "perShot": 8.0,
+        "perTask": 30.0
+      },
+      "pricing_model": "fixed",
+      "qrn": "aws:ionq:qpu:forte-enterprise-1",
+      "queue_depth": 0,
+      "raw_schema_record": {
+        "avgQueueTime": null,
+        "batchJobSupport": false,
+        "deviceType": "QPU",
+        "directAccess": true,
+        "maxShots": null,
+        "minShots": 100,
+        "modality": "trapped ion",
+        "name": "Forte Enterprise 1 (AWS)",
+        "nextAvailable": null,
+        "noiseModels": [],
+        "numberQubits": 36,
+        "paradigm": "gate_model",
+        "pricing": {
+          "perMinute": 0.0,
+          "perShot": 8.0,
+          "perTask": 30.0
+        },
+        "pricingModel": "fixed",
+        "qrn": "aws:ionq:qpu:forte-enterprise-1",
+        "queueDepth": 0,
+        "runInputTypes": [
+          "braket",
+          "qasm3"
+        ],
+        "status": "ONLINE",
+        "statusMsg": null,
+        "topology": {
+          "qubits": 36,
+          "type": "fully-connected"
+        },
+        "vendor": "aws"
+      },
+      "run_input_types": [
+        "braket",
+        "qasm3"
+      ],
+      "status": "ONLINE",
+      "status_message": null,
+      "vendor": "aws"
+    },
+    {
+      "average_queue_time_seconds": 0,
+      "cost_class": "free_simulator_by_zero_pricing",
+      "cost_estimate_at_probe_shots": {
+        "deviceQrn": "azure:rigetti:sim:qvm",
+        "estimatedCost": 0.0,
+        "pricingAvailable": true,
+        "pricingModel": null,
+        "reason": null,
+        "shots": 2000
+      },
+      "device_type": "SIMULATOR",
+      "direct_access": true,
+      "max_shots": null,
+      "min_shots": 1,
+      "name": "QVM Simulator",
+      "noise_models": [],
+      "num_qubits": null,
+      "pricing": {
+        "perMinute": 0.0,
+        "perShot": 0.0,
+        "perTask": 0.0
+      },
+      "pricing_model": "fixed",
+      "qrn": "azure:rigetti:sim:qvm",
+      "queue_depth": null,
+      "raw_schema_record": {
+        "avgQueueTime": 0,
+        "batchJobSupport": false,
+        "deviceType": "SIMULATOR",
+        "directAccess": true,
+        "maxShots": null,
+        "minShots": 1,
+        "modality": null,
+        "name": "QVM Simulator",
+        "nextAvailable": null,
+        "noiseModels": [],
+        "numberQubits": null,
+        "paradigm": "gate_model",
+        "pricing": {
+          "perMinute": 0.0,
+          "perShot": 0.0,
+          "perTask": 0.0
+        },
+        "pricingModel": "fixed",
+        "qrn": "azure:rigetti:sim:qvm",
+        "queueDepth": null,
+        "runInputTypes": [
+          "pyquil"
+        ],
+        "status": "OFFLINE",
+        "statusMsg": null,
+        "topology": null,
+        "vendor": "azure"
+      },
+      "run_input_types": [
+        "pyquil"
+      ],
+      "status": "OFFLINE",
+      "status_message": null,
+      "vendor": "azure"
+    },
+    {
+      "average_queue_time_seconds": 0,
+      "cost_class": "non_simulator_not_eligible_under_free_only_rule",
+      "cost_estimate_at_probe_shots": null,
+      "device_type": "QPU",
+      "direct_access": true,
+      "max_shots": null,
+      "min_shots": 1,
+      "name": "Forte Enterprise 1 (Azure)",
+      "noise_models": [],
+      "num_qubits": 36,
+      "pricing": null,
+      "pricing_model": "dynamic",
+      "qrn": "azure:ionq:qpu:forte-enterprise-1",
+      "queue_depth": null,
+      "raw_schema_record": {
+        "avgQueueTime": 0,
+        "batchJobSupport": false,
+        "deviceType": "QPU",
+        "directAccess": true,
+        "maxShots": null,
+        "minShots": 1,
+        "modality": "trapped ion",
+        "name": "Forte Enterprise 1 (Azure)",
+        "nextAvailable": null,
+        "noiseModels": [],
+        "numberQubits": 36,
+        "paradigm": "gate_model",
+        "pricing": null,
+        "pricingModel": "dynamic",
+        "qrn": "azure:ionq:qpu:forte-enterprise-1",
+        "queueDepth": null,
+        "runInputTypes": [
+          "qasm3"
+        ],
+        "status": "OFFLINE",
+        "statusMsg": null,
+        "topology": {
+          "qubits": 36,
+          "type": "fully-connected"
+        },
+        "vendor": "azure"
+      },
+      "run_input_types": [
+        "qasm3"
+      ],
+      "status": "OFFLINE",
+      "status_message": null,
+      "vendor": "azure"
+    },
+    {
+      "average_queue_time_seconds": null,
+      "cost_class": "non_simulator_not_eligible_under_free_only_rule",
+      "cost_estimate_at_probe_shots": null,
+      "device_type": "QPU",
+      "direct_access": true,
+      "max_shots": null,
+      "min_shots": 1,
+      "name": "Cepheus-1-108Q",
+      "noise_models": [],
+      "num_qubits": 107,
+      "pricing": {
+        "perMinute": 12000.0,
+        "perShot": 0.0,
+        "perTask": 0.0
+      },
+      "pricing_model": "fixed",
+      "qrn": "rigetti:rigetti:qpu:cepheus-1-108q",
+      "queue_depth": null,
+      "raw_schema_record": {
+        "avgQueueTime": null,
+        "batchJobSupport": false,
+        "deviceType": "QPU",
+        "directAccess": true,
+        "maxShots": null,
+        "minShots": 1,
+        "modality": "superconducting",
+        "name": "Cepheus-1-108Q",
+        "nextAvailable": null,
+        "noiseModels": [],
+        "numberQubits": 107,
+        "paradigm": "gate_model",
+        "pricing": {
+          "perMinute": 12000.0,
+          "perShot": 0.0,
+          "perTask": 0.0
+        },
+        "pricingModel": "fixed",
+        "qrn": "rigetti:rigetti:qpu:cepheus-1-108q",
+        "queueDepth": null,
+        "runInputTypes": [
+          "pyquil",
+          "qasm2",
+          "qasm3"
+        ],
+        "status": "ONLINE",
+        "statusMsg": null,
+        "topology": {
+          "cols": 9,
+          "rows": 12,
+          "type": "square-lattice"
+        },
+        "vendor": "rigetti"
+      },
+      "run_input_types": [
+        "pyquil",
+        "qasm2",
+        "qasm3"
+      ],
+      "status": "ONLINE",
+      "status_message": null,
+      "vendor": "rigetti"
+    },
+    {
+      "average_queue_time_seconds": null,
+      "cost_class": "free_simulator_by_zero_pricing",
+      "cost_estimate_at_probe_shots": {
+        "deviceQrn": "qbraid:quobly:sim:alloy-forge",
+        "estimatedCost": 0.0,
+        "pricingAvailable": true,
+        "pricingModel": null,
+        "reason": null,
+        "shots": 2000
+      },
+      "device_type": "SIMULATOR",
+      "direct_access": true,
+      "max_shots": 1000,
+      "min_shots": 1,
+      "name": "Alloy Forge Emulator",
+      "noise_models": [],
+      "num_qubits": 10,
+      "pricing": {
+        "perMinute": 0.0,
+        "perShot": 0.0,
+        "perTask": 0.0
+      },
+      "pricing_model": "fixed",
+      "qrn": "qbraid:quobly:sim:alloy-forge",
+      "queue_depth": 0,
+      "raw_schema_record": {
+        "avgQueueTime": null,
+        "batchJobSupport": false,
+        "deviceType": "SIMULATOR",
+        "directAccess": true,
+        "maxShots": 1000,
+        "minShots": 1,
+        "modality": null,
+        "name": "Alloy Forge Emulator",
+        "nextAvailable": null,
+        "noiseModels": [],
+        "numberQubits": 10,
+        "paradigm": "gate_model",
+        "pricing": {
+          "perMinute": 0.0,
+          "perShot": 0.0,
+          "perTask": 0.0
+        },
+        "pricingModel": "fixed",
+        "qrn": "qbraid:quobly:sim:alloy-forge",
+        "queueDepth": 0,
+        "runInputTypes": [
+          "qasm2",
+          "qasm3"
+        ],
+        "status": "ONLINE",
+        "statusMsg": null,
+        "topology": null,
+        "vendor": "qbraid"
+      },
+      "run_input_types": [
+        "qasm2",
+        "qasm3"
+      ],
+      "status": "ONLINE",
+      "status_message": null,
+      "vendor": "qbraid"
+    },
+    {
+      "average_queue_time_seconds": null,
+      "cost_class": "non_simulator_not_eligible_under_free_only_rule",
+      "cost_estimate_at_probe_shots": null,
+      "device_type": "QPU",
+      "direct_access": true,
+      "max_shots": 50000,
+      "min_shots": 10,
+      "name": "Cepheus-1-108Q (AWS)",
+      "noise_models": [],
+      "num_qubits": 107,
+      "pricing": {
+        "perMinute": 0.0,
+        "perShot": 0.0425,
+        "perTask": 30.0
+      },
+      "pricing_model": "fixed",
+      "qrn": "aws:rigetti:qpu:cepheus-1-108q",
+      "queue_depth": 0,
+      "raw_schema_record": {
+        "avgQueueTime": null,
+        "batchJobSupport": false,
+        "deviceType": "QPU",
+        "directAccess": true,
+        "maxShots": 50000,
+        "minShots": 10,
+        "modality": "superconducting",
+        "name": "Cepheus-1-108Q (AWS)",
+        "nextAvailable": null,
+        "noiseModels": [],
+        "numberQubits": 107,
+        "paradigm": "gate_model",
+        "pricing": {
+          "perMinute": 0.0,
+          "perShot": 0.0425,
+          "perTask": 30.0
+        },
+        "pricingModel": "fixed",
+        "qrn": "aws:rigetti:qpu:cepheus-1-108q",
+        "queueDepth": 0,
+        "runInputTypes": [
+          "braket",
+          "qasm3"
+        ],
+        "status": "ONLINE",
+        "statusMsg": null,
+        "topology": {
+          "cols": 9,
+          "rows": 12,
+          "type": "square-lattice"
+        },
+        "vendor": "aws"
+      },
+      "run_input_types": [
+        "braket",
+        "qasm3"
+      ],
+      "status": "ONLINE",
+      "status_message": null,
+      "vendor": "aws"
+    },
+    {
+      "average_queue_time_seconds": null,
+      "cost_class": "non_simulator_not_eligible_under_free_only_rule",
+      "cost_estimate_at_probe_shots": null,
+      "device_type": "QPU",
+      "direct_access": true,
+      "max_shots": 2000,
+      "min_shots": 1,
+      "name": "IBEX Q1 (OQ)",
+      "noise_models": [],
+      "num_qubits": 12,
+      "pricing": {
+        "perMinute": 0.0,
+        "perShot": 0.0,
+        "perTask": 0.0
+      },
+      "pricing_model": "fixed",
+      "qrn": "openquantum:aqt:qpu:ibex-q1",
+      "queue_depth": null,
+      "raw_schema_record": {
+        "avgQueueTime": null,
+        "batchJobSupport": false,
+        "deviceType": "QPU",
+        "directAccess": true,
+        "maxShots": 2000,
+        "minShots": 1,
+        "modality": "trapped ion",
+        "name": "IBEX Q1 (OQ)",
+        "nextAvailable": null,
+        "noiseModels": [],
+        "numberQubits": 12,
+        "paradigm": "gate_model",
+        "pricing": {
+          "perMinute": 0.0,
+          "perShot": 0.0,
+          "perTask": 0.0
+        },
+        "pricingModel": "fixed",
+        "qrn": "openquantum:aqt:qpu:ibex-q1",
+        "queueDepth": null,
+        "runInputTypes": [
+          "qasm2",
+          "qasm3"
+        ],
+        "status": "ONLINE",
+        "statusMsg": null,
+        "topology": {
+          "qubits": 12,
+          "type": "fully-connected"
+        },
+        "vendor": "openquantum"
+      },
+      "run_input_types": [
+        "qasm2",
+        "qasm3"
+      ],
+      "status": "ONLINE",
+      "status_message": null,
+      "vendor": "openquantum"
+    },
+    {
+      "average_queue_time_seconds": null,
+      "cost_class": "non_simulator_not_eligible_under_free_only_rule",
+      "cost_estimate_at_probe_shots": null,
+      "device_type": "QPU",
+      "direct_access": true,
+      "max_shots": 5000,
+      "min_shots": 100,
+      "name": "Forte 1 (OQ)",
+      "noise_models": [],
+      "num_qubits": 36,
+      "pricing": {
+        "perMinute": 0.0,
+        "perShot": 0.0,
+        "perTask": 0.0
+      },
+      "pricing_model": "fixed",
+      "qrn": "openquantum:ionq:qpu:forte-1",
+      "queue_depth": null,
+      "raw_schema_record": {
+        "avgQueueTime": null,
+        "batchJobSupport": false,
+        "deviceType": "QPU",
+        "directAccess": true,
+        "maxShots": 5000,
+        "minShots": 100,
+        "modality": "trapped ion",
+        "name": "Forte 1 (OQ)",
+        "nextAvailable": null,
+        "noiseModels": [],
+        "numberQubits": 36,
+        "paradigm": "gate_model",
+        "pricing": {
+          "perMinute": 0.0,
+          "perShot": 0.0,
+          "perTask": 0.0
+        },
+        "pricingModel": "fixed",
+        "qrn": "openquantum:ionq:qpu:forte-1",
+        "queueDepth": null,
+        "runInputTypes": [
+          "qasm2",
+          "qasm3"
+        ],
+        "status": "ONLINE",
+        "statusMsg": null,
+        "topology": {
+          "qubits": 36,
+          "type": "fully-connected"
+        },
+        "vendor": "openquantum"
+      },
+      "run_input_types": [
+        "qasm2",
+        "qasm3"
+      ],
+      "status": "ONLINE",
+      "status_message": null,
+      "vendor": "openquantum"
+    },
+    {
+      "average_queue_time_seconds": null,
+      "cost_class": "non_simulator_not_eligible_under_free_only_rule",
+      "cost_estimate_at_probe_shots": null,
+      "device_type": "QPU",
+      "direct_access": true,
+      "max_shots": null,
+      "min_shots": 1,
+      "name": "Forte Enterprise 1 (OQ)",
+      "noise_models": [],
+      "num_qubits": 36,
+      "pricing": {
+        "perMinute": 0.0,
+        "perShot": 0.0,
+        "perTask": 0.0
+      },
+      "pricing_model": "fixed",
+      "qrn": "openquantum:ionq:qpu:forte-enterprise",
+      "queue_depth": null,
+      "raw_schema_record": {
+        "avgQueueTime": null,
+        "batchJobSupport": false,
+        "deviceType": "QPU",
+        "directAccess": true,
+        "maxShots": null,
+        "minShots": 1,
+        "modality": "trapped ion",
+        "name": "Forte Enterprise 1 (OQ)",
+        "nextAvailable": null,
+        "noiseModels": [],
+        "numberQubits": 36,
+        "paradigm": "gate_model",
+        "pricing": {
+          "perMinute": 0.0,
+          "perShot": 0.0,
+          "perTask": 0.0
+        },
+        "pricingModel": "fixed",
+        "qrn": "openquantum:ionq:qpu:forte-enterprise",
+        "queueDepth": null,
+        "runInputTypes": [
+          "qasm2",
+          "qasm3"
+        ],
+        "status": "ONLINE",
+        "statusMsg": null,
+        "topology": null,
+        "vendor": "openquantum"
+      },
+      "run_input_types": [
+        "qasm2",
+        "qasm3"
+      ],
+      "status": "ONLINE",
+      "status_message": null,
+      "vendor": "openquantum"
+    },
+    {
+      "average_queue_time_seconds": null,
+      "cost_class": "non_simulator_not_eligible_under_free_only_rule",
+      "cost_estimate_at_probe_shots": null,
+      "device_type": "QPU",
+      "direct_access": true,
+      "max_shots": null,
+      "min_shots": 1,
+      "name": "Emerald (OQ)",
+      "noise_models": [],
+      "num_qubits": 54,
+      "pricing": {
+        "perMinute": 0.0,
+        "perShot": 0.0,
+        "perTask": 0.0
+      },
+      "pricing_model": "fixed",
+      "qrn": "openquantum:iqm:qpu:emerald",
+      "queue_depth": null,
+      "raw_schema_record": {
+        "avgQueueTime": null,
+        "batchJobSupport": false,
+        "deviceType": "QPU",
+        "directAccess": true,
+        "maxShots": null,
+        "minShots": 1,
+        "modality": "superconducting",
+        "name": "Emerald (OQ)",
+        "nextAvailable": null,
+        "noiseModels": [],
+        "numberQubits": 54,
+        "paradigm": "gate_model",
+        "pricing": {
+          "perMinute": 0.0,
+          "perShot": 0.0,
+          "perTask": 0.0
+        },
+        "pricingModel": "fixed",
+        "qrn": "openquantum:iqm:qpu:emerald",
+        "queueDepth": null,
+        "runInputTypes": [
+          "qasm2",
+          "qasm3"
+        ],
+        "status": "ONLINE",
+        "statusMsg": null,
+        "topology": {
+          "gridCols": 7,
+          "rowSpans": [
+            [
+              2,
+              4
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              3
+            ]
+          ],
+          "type": "square-lattice-clipped"
+        },
+        "vendor": "openquantum"
+      },
+      "run_input_types": [
+        "qasm2",
+        "qasm3"
+      ],
+      "status": "ONLINE",
+      "status_message": null,
+      "vendor": "openquantum"
+    },
+    {
+      "average_queue_time_seconds": null,
+      "cost_class": "non_simulator_not_eligible_under_free_only_rule",
+      "cost_estimate_at_probe_shots": null,
+      "device_type": "QPU",
+      "direct_access": true,
+      "max_shots": null,
+      "min_shots": 1,
+      "name": "Garnet (OQ)",
+      "noise_models": [],
+      "num_qubits": 20,
+      "pricing": {
+        "perMinute": 0.0,
+        "perShot": 0.0,
+        "perTask": 0.0
+      },
+      "pricing_model": "fixed",
+      "qrn": "openquantum:iqm:qpu:garnet",
+      "queue_depth": null,
+      "raw_schema_record": {
+        "avgQueueTime": null,
+        "batchJobSupport": false,
+        "deviceType": "QPU",
+        "directAccess": true,
+        "maxShots": null,
+        "minShots": 1,
+        "modality": "superconducting",
+        "name": "Garnet (OQ)",
+        "nextAvailable": null,
+        "noiseModels": [],
+        "numberQubits": 20,
+        "paradigm": "gate_model",
+        "pricing": {
+          "perMinute": 0.0,
+          "perShot": 0.0,
+          "perTask": 0.0
+        },
+        "pricingModel": "fixed",
+        "qrn": "openquantum:iqm:qpu:garnet",
+        "queueDepth": null,
+        "runInputTypes": [
+          "qasm2",
+          "qasm3"
+        ],
+        "status": "ONLINE",
+        "statusMsg": null,
+        "topology": {
+          "gridCols": 5,
+          "rowSpans": [
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "type": "square-lattice-clipped"
+        },
+        "vendor": "openquantum"
+      },
+      "run_input_types": [
+        "qasm2",
+        "qasm3"
+      ],
+      "status": "ONLINE",
+      "status_message": null,
+      "vendor": "openquantum"
+    },
+    {
+      "average_queue_time_seconds": null,
+      "cost_class": "non_simulator_not_eligible_under_free_only_rule",
+      "cost_estimate_at_probe_shots": null,
+      "device_type": "QPU",
+      "direct_access": true,
+      "max_shots": null,
+      "min_shots": 1,
+      "name": "Cepheus-1-108Q (OQ)",
+      "noise_models": [],
+      "num_qubits": 107,
+      "pricing": {
+        "perMinute": 0.0,
+        "perShot": 0.0,
+        "perTask": 0.0
+      },
+      "pricing_model": "fixed",
+      "qrn": "openquantum:rigetti:qpu:cepheus-1-108q",
+      "queue_depth": null,
+      "raw_schema_record": {
+        "avgQueueTime": null,
+        "batchJobSupport": false,
+        "deviceType": "QPU",
+        "directAccess": true,
+        "maxShots": null,
+        "minShots": 1,
+        "modality": "superconducting",
+        "name": "Cepheus-1-108Q (OQ)",
+        "nextAvailable": null,
+        "noiseModels": [],
+        "numberQubits": 107,
+        "paradigm": "gate_model",
+        "pricing": {
+          "perMinute": 0.0,
+          "perShot": 0.0,
+          "perTask": 0.0
+        },
+        "pricingModel": "fixed",
+        "qrn": "openquantum:rigetti:qpu:cepheus-1-108q",
+        "queueDepth": null,
+        "runInputTypes": [
+          "qasm2",
+          "qasm3"
+        ],
+        "status": "ONLINE",
+        "statusMsg": null,
+        "topology": {
+          "cols": 9,
+          "rows": 12,
+          "type": "square-lattice"
+        },
+        "vendor": "openquantum"
+      },
+      "run_input_types": [
+        "qasm2",
+        "qasm3"
+      ],
+      "status": "ONLINE",
+      "status_message": null,
+      "vendor": "openquantum"
+    },
+    {
+      "average_queue_time_seconds": null,
+      "cost_class": "simulator_paid_or_pricing_unknown",
+      "cost_estimate_at_probe_shots": {
+        "deviceQrn": "qbraid:qbraid:sim:gpu-sv",
+        "estimatedCost": 0.25,
+        "pricingAvailable": true,
+        "pricingModel": null,
+        "reason": null,
+        "shots": 2000
+      },
+      "device_type": "SIMULATOR",
+      "direct_access": true,
+      "max_shots": 1000000,
+      "min_shots": 1,
+      "name": "GPU State Vector Simulator",
+      "noise_models": null,
+      "num_qubits": 35,
+      "pricing": {
+        "perMinute": 5.0,
+        "perShot": 0.0,
+        "perTask": 0.0
+      },
+      "pricing_model": "fixed",
+      "qrn": "qbraid:qbraid:sim:gpu-sv",
+      "queue_depth": null,
+      "raw_schema_record": {
+        "avgQueueTime": null,
+        "batchJobSupport": true,
+        "deviceType": "SIMULATOR",
+        "directAccess": true,
+        "maxShots": 1000000,
+        "minShots": 1,
+        "modality": null,
+        "name": "GPU State Vector Simulator",
+        "nextAvailable": null,
+        "noiseModels": null,
+        "numberQubits": 35,
+        "paradigm": "gate_model",
+        "pricing": {
+          "perMinute": 5.0,
+          "perShot": 0.0,
+          "perTask": 0.0
+        },
+        "pricingModel": "fixed",
+        "qrn": "qbraid:qbraid:sim:gpu-sv",
+        "queueDepth": null,
+        "runInputTypes": [
+          "qasm2",
+          "qasm3"
+        ],
+        "status": "ONLINE",
+        "statusMsg": null,
+        "topology": null,
+        "vendor": "qbraid"
+      },
+      "run_input_types": [
+        "qasm2",
+        "qasm3"
+      ],
+      "status": "ONLINE",
+      "status_message": null,
+      "vendor": "qbraid"
+    },
+    {
+      "average_queue_time_seconds": null,
+      "cost_class": "simulator_paid_or_pricing_unknown",
+      "cost_estimate_at_probe_shots": {
+        "deviceQrn": "qbraid:qbraid:sim:gpu-tn",
+        "estimatedCost": 0.25,
+        "pricingAvailable": true,
+        "pricingModel": null,
+        "reason": null,
+        "shots": 2000
+      },
+      "device_type": "SIMULATOR",
+      "direct_access": true,
+      "max_shots": 10000,
+      "min_shots": 1,
+      "name": "GPU Tensor Network Simulator",
+      "noise_models": null,
+      "num_qubits": 500,
+      "pricing": {
+        "perMinute": 5.0,
+        "perShot": 0.0,
+        "perTask": 0.0
+      },
+      "pricing_model": "fixed",
+      "qrn": "qbraid:qbraid:sim:gpu-tn",
+      "queue_depth": null,
+      "raw_schema_record": {
+        "avgQueueTime": null,
+        "batchJobSupport": true,
+        "deviceType": "SIMULATOR",
+        "directAccess": true,
+        "maxShots": 10000,
+        "minShots": 1,
+        "modality": null,
+        "name": "GPU Tensor Network Simulator",
+        "nextAvailable": null,
+        "noiseModels": null,
+        "numberQubits": 500,
+        "paradigm": "gate_model",
+        "pricing": {
+          "perMinute": 5.0,
+          "perShot": 0.0,
+          "perTask": 0.0
+        },
+        "pricingModel": "fixed",
+        "qrn": "qbraid:qbraid:sim:gpu-tn",
+        "queueDepth": null,
+        "runInputTypes": [
+          "qasm2",
+          "qasm3"
+        ],
+        "status": "ONLINE",
+        "statusMsg": null,
+        "topology": null,
+        "vendor": "qbraid"
+      },
+      "run_input_types": [
+        "qasm2",
+        "qasm3"
+      ],
+      "status": "ONLINE",
+      "status_message": null,
+      "vendor": "qbraid"
+    },
+    {
+      "average_queue_time_seconds": null,
+      "cost_class": "free_simulator_by_zero_pricing",
+      "cost_estimate_at_probe_shots": {
+        "deviceQrn": "qperfect:qperfect:sim:mimiq-sv",
+        "estimatedCost": 0.0,
+        "pricingAvailable": true,
+        "pricingModel": null,
+        "reason": null,
+        "shots": 2000
+      },
+      "device_type": "SIMULATOR",
+      "direct_access": true,
+      "max_shots": 65536,
+      "min_shots": 1,
+      "name": "QPerfect MIMIQ State Vector",
+      "noise_models": [],
+      "num_qubits": 32,
+      "pricing": {
+        "perMinute": 0.0,
+        "perShot": 0.0,
+        "perTask": 0.0
+      },
+      "pricing_model": "fixed",
+      "qrn": "qperfect:qperfect:sim:mimiq-sv",
+      "queue_depth": null,
+      "raw_schema_record": {
+        "avgQueueTime": null,
+        "batchJobSupport": true,
+        "deviceType": "SIMULATOR",
+        "directAccess": true,
+        "maxShots": 65536,
+        "minShots": 1,
+        "modality": null,
+        "name": "QPerfect MIMIQ State Vector",
+        "nextAvailable": null,
+        "noiseModels": [],
+        "numberQubits": 32,
+        "paradigm": "gate_model",
+        "pricing": {
+          "perMinute": 0.0,
+          "perShot": 0.0,
+          "perTask": 0.0
+        },
+        "pricingModel": "fixed",
+        "qrn": "qperfect:qperfect:sim:mimiq-sv",
+        "queueDepth": null,
+        "runInputTypes": [
+          "qasm2",
+          "qasm3"
+        ],
+        "status": "ONLINE",
+        "statusMsg": null,
+        "topology": null,
+        "vendor": "qperfect"
+      },
+      "run_input_types": [
+        "qasm2",
+        "qasm3"
+      ],
+      "status": "ONLINE",
+      "status_message": null,
+      "vendor": "qperfect"
+    },
+    {
+      "average_queue_time_seconds": null,
+      "cost_class": "free_simulator_by_zero_pricing",
+      "cost_estimate_at_probe_shots": {
+        "deviceQrn": "qperfect:qperfect:sim:mimiq-mps",
+        "estimatedCost": 0.0,
+        "pricingAvailable": true,
+        "pricingModel": null,
+        "reason": null,
+        "shots": 2000
+      },
+      "device_type": "SIMULATOR",
+      "direct_access": true,
+      "max_shots": 65536,
+      "min_shots": 1,
+      "name": "QPerfect MIMIQ MPS",
+      "noise_models": [],
+      "num_qubits": null,
+      "pricing": {
+        "perMinute": 0.0,
+        "perShot": 0.0,
+        "perTask": 0.0
+      },
+      "pricing_model": "fixed",
+      "qrn": "qperfect:qperfect:sim:mimiq-mps",
+      "queue_depth": null,
+      "raw_schema_record": {
+        "avgQueueTime": null,
+        "batchJobSupport": true,
+        "deviceType": "SIMULATOR",
+        "directAccess": true,
+        "maxShots": 65536,
+        "minShots": 1,
+        "modality": null,
+        "name": "QPerfect MIMIQ MPS",
+        "nextAvailable": null,
+        "noiseModels": [],
+        "numberQubits": null,
+        "paradigm": "gate_model",
+        "pricing": {
+          "perMinute": 0.0,
+          "perShot": 0.0,
+          "perTask": 0.0
+        },
+        "pricingModel": "fixed",
+        "qrn": "qperfect:qperfect:sim:mimiq-mps",
+        "queueDepth": null,
+        "runInputTypes": [
+          "qasm2",
+          "qasm3"
+        ],
+        "status": "ONLINE",
+        "statusMsg": null,
+        "topology": null,
+        "vendor": "qperfect"
+      },
+      "run_input_types": [
+        "qasm2",
+        "qasm3"
+      ],
+      "status": "ONLINE",
+      "status_message": null,
+      "vendor": "qperfect"
+    }
+  ],
+  "retrieved_at_utc": "2026-12-03T05:06:30.700252+00:00",
+  "software": {
+    "platform": "Linux-6.1.0-56-amd64-x86_64-with-glibc2.36",
+    "python_version": "3.12.13 (main, Jul 23 2026, 14:43:28) [Clang 22.1.3 ]",
+    "qbraid_core_version": "0.6.63",
+    "qbraid_qir_version": null,
+    "qbraid_version": "0.13.1",
+    "qiskit_version": "2.6.2"
+  },
+  "summary": {
+    "direct_access_device_count": 33,
+    "free_simulator_count": 9,
+    "free_simulator_qrns": [
+      "qbraid:qbraid:sim:qir-sv",
+      "azure:quantinuum:sim:h2-1sc",
+      "azure:ionq:sim:simulator",
+      "azure:quantinuum:sim:h2-1e",
+      "ionq:ionq:sim:simulator",
+      "azure:rigetti:sim:qvm",
+      "qbraid:quobly:sim:alloy-forge",
+      "qperfect:qperfect:sim:mimiq-sv",
+      "qperfect:qperfect:sim:mimiq-mps"
+    ],
+    "online_free_simulator_count": 5,
+    "online_free_simulator_qrns": [
+      "qbraid:qbraid:sim:qir-sv",
+      "ionq:ionq:sim:simulator",
+      "qbraid:quobly:sim:alloy-forge",
+      "qperfect:qperfect:sim:mimiq-sv",
+      "qperfect:qperfect:sim:mimiq-mps"
+    ]
+  }
+}

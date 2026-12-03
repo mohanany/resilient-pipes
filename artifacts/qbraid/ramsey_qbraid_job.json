@@ -1,0 +1,793 @@
+{
+  "artifact_type": "qbraid_ramsey_smoke_test",
+  "authentication": {
+    "key_file_path": "/home/mdeb/.config/devin/secrets/qbraid-api-key.txt",
+    "key_material_recorded": false,
+    "method": "QbraidProvider(api_key=<read at runtime from approved secret file>)"
+  },
+  "comparison": {
+    "all_points_within_tolerance": true,
+    "interpretation": "Differences are finite-shot sampling comparisons, not exact statevector equality; local reference used 4,096 shots and cloud jobs use the shot count recorded here.",
+    "max_absolute_difference_cloud_vs_ideal": 0.005526038686593182,
+    "max_absolute_difference_cloud_vs_local": 0.012314453125000013,
+    "mean_absolute_difference_cloud_vs_ideal": 0.001715042572494565,
+    "mean_absolute_difference_cloud_vs_local": 0.0025779296875000045,
+    "point_count": 10,
+    "root_mean_square_difference_cloud_vs_local": 0.004715094761143992,
+    "tolerance_probability": 0.02
+  },
+  "cost": {
+    "all_job_costs_zero": true,
+    "currency_note": "qBraid credits; one credit is one cent USD according to qbraid-core schema documentation.",
+    "pre_submission_estimate_credits": 0.0,
+    "total_job_cost_credits": 0.0
+  },
+  "created_at_utc": "2026-12-03T05:15:17.477856+00:00",
+  "device_qrn": "qbraid:qbraid:sim:qir-sv",
+  "dry_run": false,
+  "evolution_time_us": 4.0,
+  "execution_completed_at_utc": "2026-12-03T05:17:47.661226+00:00",
+  "execution_started_at_utc": "2026-12-03T05:15:17.501277+00:00",
+  "free_device_validation": {
+    "cost_estimate_at_requested_shots": {
+      "deviceQrn": "qbraid:qbraid:sim:qir-sv",
+      "estimatedCost": 0.0,
+      "pricingAvailable": true,
+      "pricingModel": null,
+      "reason": null,
+      "shots": 2000
+    },
+    "device_data": {
+      "avgQueueTime": null,
+      "batchJobSupport": false,
+      "deviceType": "SIMULATOR",
+      "directAccess": true,
+      "maxShots": 2000,
+      "minShots": 1,
+      "modality": null,
+      "name": "QIR Simulator",
+      "nextAvailable": null,
+      "noiseModels": [],
+      "numberQubits": 30,
+      "paradigm": "gate_model",
+      "pricing": {
+        "perMinute": 0.0,
+        "perShot": 0.0,
+        "perTask": 0.0
+      },
+      "pricingModel": "fixed",
+      "qrn": "qbraid:qbraid:sim:qir-sv",
+      "queueDepth": 0,
+      "runInputTypes": [
+        "qasm3",
+        "pyqir"
+      ],
+      "status": "ONLINE",
+      "statusMsg": null,
+      "topology": null,
+      "vendor": "qbraid"
+    },
+    "eligible_for_free_submission": true,
+    "errors": []
+  },
+  "jobs": [
+    {
+      "absolute_difference_cloud_minus_ideal": 0.0,
+      "absolute_difference_cloud_minus_local": 0.0,
+      "cloud_population_zero": 1.0,
+      "counts": {
+        "0": 2000
+      },
+      "device_id": "qbraid:qbraid:sim:qir-sv",
+      "field_tesla": 0.0,
+      "ideal_population_zero": 1.0,
+      "job_id": "qbraid:qbraid:sim:qir-sv-c152-qjob-6b10fae8cfa2bca912017afc",
+      "job_metadata_selected": {
+        "cost": 0.0,
+        "deviceQrn": "qbraid:qbraid:sim:qir-sv",
+        "estimatedCost": 0.0,
+        "experimentType": "gate_model",
+        "jobQrn": "qbraid:qbraid:sim:qir-sv-c152-qjob-6b10fae8cfa2bca912017afc",
+        "metadata": {
+          "client": {
+            "field_tesla": 0,
+            "phase_radians": 0,
+            "programType": "qasm3",
+            "reference_artifact": "artifacts/stageG/nv_ramsey_result.json"
+          }
+        },
+        "numCircuits": 1,
+        "provider": "qbraid",
+        "queuePosition": null,
+        "runtimeOptions": {
+          "seed": 20261203
+        },
+        "shots": 2000,
+        "status": "JobStatus.COMPLETED",
+        "tags": {
+          "experiment": "nv-ramsey-smoke",
+          "point_index": 0,
+          "project": "resilient-pipes-qbraid"
+        },
+        "timeStamps": {
+          "createdAt": "2026-12-03T05:15:21+00:00",
+          "endedAt": "2026-12-03T05:15:21+00:00",
+          "executionDuration": 44
+        },
+        "vendor": "qbraid"
+      },
+      "local_population_zero": 1.0,
+      "phase_radians": 0.0,
+      "point_index": 0,
+      "qasm3_program": "OPENQASM 3.0;\ninclude \"stdgates.inc\";\nbit[1] c;\nqubit[1] q;\nh q[0];\np(0) q[0];\nh q[0];\nc[0] = measure q[0];\n",
+      "result_details": {
+        "cost": 0.0,
+        "seed": 20261203,
+        "status": "JobStatus.COMPLETED",
+        "time_stamps": {
+          "createdAt": "2026-12-03T05:15:21Z",
+          "endedAt": "2026-12-03T05:15:21Z",
+          "executionDuration": 44
+        }
+      },
+      "seed": 20261203,
+      "shots": 2000,
+      "signed_difference_cloud_minus_local": 0.0,
+      "submission": {
+        "completed_at_utc": "2026-12-03T05:15:31.824246+00:00",
+        "queue_time_note": "qBraid RuntimeJob exposes createdAt/endedAt/executionDuration but not a separate queue-start timestamp; wall time therefore includes queueing, execution, result retrieval, and polling granularity.",
+        "submission_to_result_wall_seconds": 14.322954297997057,
+        "submitted_at_utc": "2026-12-03T05:15:17.501301+00:00"
+      },
+      "success": true
+    },
+    {
+      "absolute_difference_cloud_minus_ideal": 1.2401663940231344e-07,
+      "absolute_difference_cloud_minus_local": 0.0,
+      "cloud_population_zero": 1.0,
+      "counts": {
+        "0": 2000
+      },
+      "device_id": "qbraid:qbraid:sim:qir-sv",
+      "field_tesla": 1e-09,
+      "ideal_population_zero": 0.9999998759833606,
+      "job_id": "qbraid:qbraid:sim:qir-sv-c152-qjob-6b10faf5cfa2bca912017b13",
+      "job_metadata_selected": {
+        "cost": 0.0,
+        "deviceQrn": "qbraid:qbraid:sim:qir-sv",
+        "estimatedCost": 0.0,
+        "experimentType": "gate_model",
+        "jobQrn": "qbraid:qbraid:sim:qir-sv-c152-qjob-6b10faf5cfa2bca912017b13",
+        "metadata": {
+          "client": {
+            "field_tesla": 1e-09,
+            "phase_radians": 0.0007043199401936029,
+            "programType": "qasm3",
+            "reference_artifact": "artifacts/stageG/nv_ramsey_result.json"
+          }
+        },
+        "numCircuits": 1,
+        "provider": "qbraid",
+        "queuePosition": null,
+        "runtimeOptions": {
+          "seed": 20261203
+        },
+        "shots": 2000,
+        "status": "JobStatus.COMPLETED",
+        "tags": {
+          "experiment": "nv-ramsey-smoke",
+          "point_index": 1,
+          "project": "resilient-pipes-qbraid"
+        },
+        "timeStamps": {
+          "createdAt": "2026-12-03T05:15:34+00:00",
+          "endedAt": "2026-12-03T05:15:34+00:00",
+          "executionDuration": 57
+        },
+        "vendor": "qbraid"
+      },
+      "local_population_zero": 1.0,
+      "phase_radians": 0.0007043199401936029,
+      "point_index": 1,
+      "qasm3_program": "OPENQASM 3.0;\ninclude \"stdgates.inc\";\nbit[1] c;\nqubit[1] q;\nh q[0];\np(0.0007043199401936029) q[0];\nh q[0];\nc[0] = measure q[0];\n",
+      "result_details": {
+        "cost": 0.0,
+        "seed": 20261203,
+        "status": "JobStatus.COMPLETED",
+        "time_stamps": {
+          "createdAt": "2026-12-03T05:15:34Z",
+          "endedAt": "2026-12-03T05:15:34Z",
+          "executionDuration": 57
+        }
+      },
+      "seed": 20261203,
+      "shots": 2000,
+      "signed_difference_cloud_minus_local": 0.0,
+      "submission": {
+        "completed_at_utc": "2026-12-03T05:15:49.929563+00:00",
+        "queue_time_note": "qBraid RuntimeJob exposes createdAt/endedAt/executionDuration but not a separate queue-start timestamp; wall time therefore includes queueing, execution, result retrieval, and polling granularity.",
+        "submission_to_result_wall_seconds": 17.809913692006376,
+        "submitted_at_utc": "2026-12-03T05:15:32.119659+00:00"
+      },
+      "success": true
+    },
+    {
+      "absolute_difference_cloud_minus_ideal": 3.1004129092959687e-06,
+      "absolute_difference_cloud_minus_local": 0.0,
+      "cloud_population_zero": 1.0,
+      "counts": {
+        "0": 2000
+      },
+      "device_id": "qbraid:qbraid:sim:qir-sv",
+      "field_tesla": 5e-09,
+      "ideal_population_zero": 0.9999968995870907,
+      "job_id": "qbraid:qbraid:sim:qir-sv-c152-qjob-6b10fb06cfa2bca912017b30",
+      "job_metadata_selected": {
+        "cost": 0.0,
+        "deviceQrn": "qbraid:qbraid:sim:qir-sv",
+        "estimatedCost": 0.0,
+        "experimentType": "gate_model",
+        "jobQrn": "qbraid:qbraid:sim:qir-sv-c152-qjob-6b10fb06cfa2bca912017b30",
+        "metadata": {
+          "client": {
+            "field_tesla": 5e-09,
+            "phase_radians": 0.0035215997009680144,
+            "programType": "qasm3",
+            "reference_artifact": "artifacts/stageG/nv_ramsey_result.json"
+          }
+        },
+        "numCircuits": 1,
+        "provider": "qbraid",
+        "queuePosition": null,
+        "runtimeOptions": {
+          "seed": 20261203
+        },
+        "shots": 2000,
+        "status": "JobStatus.COMPLETED",
+        "tags": {
+          "experiment": "nv-ramsey-smoke",
+          "point_index": 2,
+          "project": "resilient-pipes-qbraid"
+        },
+        "timeStamps": {
+          "createdAt": "2026-12-03T05:15:52+00:00",
+          "endedAt": "2026-12-03T05:15:52+00:00",
+          "executionDuration": 45
+        },
+        "vendor": "qbraid"
+      },
+      "local_population_zero": 1.0,
+      "phase_radians": 0.0035215997009680144,
+      "point_index": 2,
+      "qasm3_program": "OPENQASM 3.0;\ninclude \"stdgates.inc\";\nbit[1] c;\nqubit[1] q;\nh q[0];\np(0.0035215997009680144) q[0];\nh q[0];\nc[0] = measure q[0];\n",
+      "result_details": {
+        "cost": 0.0,
+        "seed": 20261203,
+        "status": "JobStatus.COMPLETED",
+        "time_stamps": {
+          "createdAt": "2026-12-03T05:15:52Z",
+          "endedAt": "2026-12-03T05:15:52Z",
+          "executionDuration": 45
+        }
+      },
+      "seed": 20261203,
+      "shots": 2000,
+      "signed_difference_cloud_minus_local": 0.0,
+      "submission": {
+        "completed_at_utc": "2026-12-03T05:15:57.183592+00:00",
+        "queue_time_note": "qBraid RuntimeJob exposes createdAt/endedAt/executionDuration but not a separate queue-start timestamp; wall time therefore includes queueing, execution, result retrieval, and polling granularity.",
+        "submission_to_result_wall_seconds": 6.968646850029472,
+        "submitted_at_utc": "2026-12-03T05:15:50.214958+00:00"
+      },
+      "success": true
+    },
+    {
+      "absolute_difference_cloud_minus_ideal": 1.2401613186829863e-05,
+      "absolute_difference_cloud_minus_local": 0.0,
+      "cloud_population_zero": 1.0,
+      "counts": {
+        "0": 2000
+      },
+      "device_id": "qbraid:qbraid:sim:qir-sv",
+      "field_tesla": 1e-08,
+      "ideal_population_zero": 0.9999875983868132,
+      "job_id": "qbraid:qbraid:sim:qir-sv-c152-qjob-6b10fb0ecfa2bca912017b35",
+      "job_metadata_selected": {
+        "cost": 0.0,
+        "deviceQrn": "qbraid:qbraid:sim:qir-sv",
+        "estimatedCost": 0.0,
+        "experimentType": "gate_model",
+        "jobQrn": "qbraid:qbraid:sim:qir-sv-c152-qjob-6b10fb0ecfa2bca912017b35",
+        "metadata": {
+          "client": {
+            "field_tesla": 1e-08,
+            "phase_radians": 0.007043199401936029,
+            "programType": "qasm3",
+            "reference_artifact": "artifacts/stageG/nv_ramsey_result.json"
+          }
+        },
+        "numCircuits": 1,
+        "provider": "qbraid",
+        "queuePosition": null,
+        "runtimeOptions": {
+          "seed": 20261203
+        },
+        "shots": 2000,
+        "status": "JobStatus.COMPLETED",
+        "tags": {
+          "experiment": "nv-ramsey-smoke",
+          "point_index": 3,
+          "project": "resilient-pipes-qbraid"
+        },
+        "timeStamps": {
+          "createdAt": "2026-12-03T05:15:59+00:00",
+          "endedAt": "2026-12-03T05:15:59+00:00",
+          "executionDuration": 47
+        },
+        "vendor": "qbraid"
+      },
+      "local_population_zero": 1.0,
+      "phase_radians": 0.007043199401936029,
+      "point_index": 3,
+      "qasm3_program": "OPENQASM 3.0;\ninclude \"stdgates.inc\";\nbit[1] c;\nqubit[1] q;\nh q[0];\np(0.007043199401936029) q[0];\nh q[0];\nc[0] = measure q[0];\n",
+      "result_details": {
+        "cost": 0.0,
+        "seed": 20261203,
+        "status": "JobStatus.COMPLETED",
+        "time_stamps": {
+          "createdAt": "2026-12-03T05:15:59Z",
+          "endedAt": "2026-12-03T05:15:59Z",
+          "executionDuration": 47
+        }
+      },
+      "seed": 20261203,
+      "shots": 2000,
+      "signed_difference_cloud_minus_local": 0.0,
+      "submission": {
+        "completed_at_utc": "2026-12-03T05:16:15.048726+00:00",
+        "queue_time_note": "qBraid RuntimeJob exposes createdAt/endedAt/executionDuration but not a separate queue-start timestamp; wall time therefore includes queueing, execution, result retrieval, and polling granularity.",
+        "submission_to_result_wall_seconds": 17.574103006976657,
+        "submitted_at_utc": "2026-12-03T05:15:57.474637+00:00"
+      },
+      "success": true
+    },
+    {
+      "absolute_difference_cloud_minus_ideal": 0.00031000957073734625,
+      "absolute_difference_cloud_minus_local": 0.0,
+      "cloud_population_zero": 1.0,
+      "counts": {
+        "0": 2000
+      },
+      "device_id": "qbraid:qbraid:sim:qir-sv",
+      "field_tesla": 5e-08,
+      "ideal_population_zero": 0.9996899904292627,
+      "job_id": "qbraid:qbraid:sim:qir-sv-c152-qjob-6b10fb20cfa2bca912017b56",
+      "job_metadata_selected": {
+        "cost": 0.0,
+        "deviceQrn": "qbraid:qbraid:sim:qir-sv",
+        "estimatedCost": 0.0,
+        "experimentType": "gate_model",
+        "jobQrn": "qbraid:qbraid:sim:qir-sv-c152-qjob-6b10fb20cfa2bca912017b56",
+        "metadata": {
+          "client": {
+            "field_tesla": 5e-08,
+            "phase_radians": 0.03521599700968014,
+            "programType": "qasm3",
+            "reference_artifact": "artifacts/stageG/nv_ramsey_result.json"
+          }
+        },
+        "numCircuits": 1,
+        "provider": "qbraid",
+        "queuePosition": null,
+        "runtimeOptions": {
+          "seed": 20261203
+        },
+        "shots": 2000,
+        "status": "JobStatus.COMPLETED",
+        "tags": {
+          "experiment": "nv-ramsey-smoke",
+          "point_index": 4,
+          "project": "resilient-pipes-qbraid"
+        },
+        "timeStamps": {
+          "createdAt": "2026-12-03T05:16:18+00:00",
+          "endedAt": "2026-12-03T05:16:18+00:00",
+          "executionDuration": 45
+        },
+        "vendor": "qbraid"
+      },
+      "local_population_zero": 1.0,
+      "phase_radians": 0.03521599700968014,
+      "point_index": 4,
+      "qasm3_program": "OPENQASM 3.0;\ninclude \"stdgates.inc\";\nbit[1] c;\nqubit[1] q;\nh q[0];\np(0.03521599700968014) q[0];\nh q[0];\nc[0] = measure q[0];\n",
+      "result_details": {
+        "cost": 0.0,
+        "seed": 20261203,
+        "status": "JobStatus.COMPLETED",
+        "time_stamps": {
+          "createdAt": "2026-12-03T05:16:18Z",
+          "endedAt": "2026-12-03T05:16:18Z",
+          "executionDuration": 45
+        }
+      },
+      "seed": 20261203,
+      "shots": 2000,
+      "signed_difference_cloud_minus_local": 0.0,
+      "submission": {
+        "completed_at_utc": "2026-12-03T05:16:22.871641+00:00",
+        "queue_time_note": "qBraid RuntimeJob exposes createdAt/endedAt/executionDuration but not a separate queue-start timestamp; wall time therefore includes queueing, execution, result retrieval, and polling granularity.",
+        "submission_to_result_wall_seconds": 7.52500428899657,
+        "submitted_at_utc": "2026-12-03T05:16:15.346645+00:00"
+      },
+      "success": true
+    },
+    {
+      "absolute_difference_cloud_minus_ideal": 0.000739653859213929,
+      "absolute_difference_cloud_minus_local": 0.00025585937499994493,
+      "cloud_population_zero": 0.9995,
+      "counts": {
+        "0": 1999,
+        "1": 1
+      },
+      "device_id": "qbraid:qbraid:sim:qir-sv",
+      "field_tesla": 1e-07,
+      "ideal_population_zero": 0.9987603461407861,
+      "job_id": "qbraid:qbraid:sim:qir-sv-c152-qjob-6b10fb27cfa2bca912017b6c",
+      "job_metadata_selected": {
+        "cost": 0.0,
+        "deviceQrn": "qbraid:qbraid:sim:qir-sv",
+        "estimatedCost": 0.0,
+        "experimentType": "gate_model",
+        "jobQrn": "qbraid:qbraid:sim:qir-sv-c152-qjob-6b10fb27cfa2bca912017b6c",
+        "metadata": {
+          "client": {
+            "field_tesla": 1e-07,
+            "phase_radians": 0.07043199401936028,
+            "programType": "qasm3",
+            "reference_artifact": "artifacts/stageG/nv_ramsey_result.json"
+          }
+        },
+        "numCircuits": 1,
+        "provider": "qbraid",
+        "queuePosition": null,
+        "runtimeOptions": {
+          "seed": 20261203
+        },
+        "shots": 2000,
+        "status": "JobStatus.COMPLETED",
+        "tags": {
+          "experiment": "nv-ramsey-smoke",
+          "point_index": 5,
+          "project": "resilient-pipes-qbraid"
+        },
+        "timeStamps": {
+          "createdAt": "2026-12-03T05:16:25+00:00",
+          "endedAt": "2026-12-03T05:16:25+00:00",
+          "executionDuration": 42
+        },
+        "vendor": "qbraid"
+      },
+      "local_population_zero": 0.999755859375,
+      "phase_radians": 0.07043199401936028,
+      "point_index": 5,
+      "qasm3_program": "OPENQASM 3.0;\ninclude \"stdgates.inc\";\nbit[1] c;\nqubit[1] q;\nh q[0];\np(0.07043199401936028) q[0];\nh q[0];\nc[0] = measure q[0];\n",
+      "result_details": {
+        "cost": 0.0,
+        "seed": 20261203,
+        "status": "JobStatus.COMPLETED",
+        "time_stamps": {
+          "createdAt": "2026-12-03T05:16:25Z",
+          "endedAt": "2026-12-03T05:16:25Z",
+          "executionDuration": 42
+        }
+      },
+      "seed": 20261203,
+      "shots": 2000,
+      "signed_difference_cloud_minus_local": -0.00025585937499994493,
+      "submission": {
+        "completed_at_utc": "2026-12-03T05:16:40.821309+00:00",
+        "queue_time_note": "qBraid RuntimeJob exposes createdAt/endedAt/executionDuration but not a separate queue-start timestamp; wall time therefore includes queueing, execution, result retrieval, and polling granularity.",
+        "submission_to_result_wall_seconds": 17.611369202961214,
+        "submitted_at_utc": "2026-12-03T05:16:23.209941+00:00"
+      },
+      "success": true
+    },
+    {
+      "absolute_difference_cloud_minus_ideal": 0.0053149365528954995,
+      "absolute_difference_cloud_minus_local": 0.004017578125000032,
+      "cloud_population_zero": 0.964,
+      "counts": {
+        "0": 1928,
+        "1": 72
+      },
+      "device_id": "qbraid:qbraid:sim:qir-sv",
+      "field_tesla": 5e-07,
+      "ideal_population_zero": 0.9693149365528955,
+      "job_id": "qbraid:qbraid:sim:qir-sv-c152-qjob-6b10fb3acfa2bca912017b77",
+      "job_metadata_selected": {
+        "cost": 0.0,
+        "deviceQrn": "qbraid:qbraid:sim:qir-sv",
+        "estimatedCost": 0.0,
+        "experimentType": "gate_model",
+        "jobQrn": "qbraid:qbraid:sim:qir-sv-c152-qjob-6b10fb3acfa2bca912017b77",
+        "metadata": {
+          "client": {
+            "field_tesla": 5e-07,
+            "phase_radians": 0.3521599700968014,
+            "programType": "qasm3",
+            "reference_artifact": "artifacts/stageG/nv_ramsey_result.json"
+          }
+        },
+        "numCircuits": 1,
+        "provider": "qbraid",
+        "queuePosition": null,
+        "runtimeOptions": {
+          "seed": 20261203
+        },
+        "shots": 2000,
+        "status": "JobStatus.COMPLETED",
+        "tags": {
+          "experiment": "nv-ramsey-smoke",
+          "point_index": 6,
+          "project": "resilient-pipes-qbraid"
+        },
+        "timeStamps": {
+          "createdAt": "2026-12-03T05:16:43+00:00",
+          "endedAt": "2026-12-03T05:16:43+00:00",
+          "executionDuration": 43
+        },
+        "vendor": "qbraid"
+      },
+      "local_population_zero": 0.968017578125,
+      "phase_radians": 0.3521599700968014,
+      "point_index": 6,
+      "qasm3_program": "OPENQASM 3.0;\ninclude \"stdgates.inc\";\nbit[1] c;\nqubit[1] q;\nh q[0];\np(0.3521599700968014) q[0];\nh q[0];\nc[0] = measure q[0];\n",
+      "result_details": {
+        "cost": 0.0,
+        "seed": 20261203,
+        "status": "JobStatus.COMPLETED",
+        "time_stamps": {
+          "createdAt": "2026-12-03T05:16:43Z",
+          "endedAt": "2026-12-03T05:16:43Z",
+          "executionDuration": 43
+        }
+      },
+      "seed": 20261203,
+      "shots": 2000,
+      "signed_difference_cloud_minus_local": -0.004017578125000032,
+      "submission": {
+        "completed_at_utc": "2026-12-03T05:16:53.675410+00:00",
+        "queue_time_note": "qBraid RuntimeJob exposes createdAt/endedAt/executionDuration but not a separate queue-start timestamp; wall time therefore includes queueing, execution, result retrieval, and polling granularity.",
+        "submission_to_result_wall_seconds": 12.542002759990282,
+        "submitted_at_utc": "2026-12-03T05:16:41.133409+00:00"
+      },
+      "success": true
+    },
+    {
+      "absolute_difference_cloud_minus_ideal": 0.005526038686593182,
+      "absolute_difference_cloud_minus_local": 0.007068359375000055,
+      "cloud_population_zero": 0.8755,
+      "counts": {
+        "0": 1751,
+        "1": 249
+      },
+      "device_id": "qbraid:qbraid:sim:qir-sv",
+      "field_tesla": 1e-06,
+      "ideal_population_zero": 0.8810260386865931,
+      "job_id": "qbraid:qbraid:sim:qir-sv-c152-qjob-6b10fb46cfa2bca912017b82",
+      "job_metadata_selected": {
+        "cost": 0.0,
+        "deviceQrn": "qbraid:qbraid:sim:qir-sv",
+        "estimatedCost": 0.0,
+        "experimentType": "gate_model",
+        "jobQrn": "qbraid:qbraid:sim:qir-sv-c152-qjob-6b10fb46cfa2bca912017b82",
+        "metadata": {
+          "client": {
+            "field_tesla": 1e-06,
+            "phase_radians": 0.7043199401936028,
+            "programType": "qasm3",
+            "reference_artifact": "artifacts/stageG/nv_ramsey_result.json"
+          }
+        },
+        "numCircuits": 1,
+        "provider": "qbraid",
+        "queuePosition": null,
+        "runtimeOptions": {
+          "seed": 20261203
+        },
+        "shots": 2000,
+        "status": "JobStatus.COMPLETED",
+        "tags": {
+          "experiment": "nv-ramsey-smoke",
+          "point_index": 7,
+          "project": "resilient-pipes-qbraid"
+        },
+        "timeStamps": {
+          "createdAt": "2026-12-03T05:16:56+00:00",
+          "endedAt": "2026-12-03T05:16:56+00:00",
+          "executionDuration": 44
+        },
+        "vendor": "qbraid"
+      },
+      "local_population_zero": 0.882568359375,
+      "phase_radians": 0.7043199401936028,
+      "point_index": 7,
+      "qasm3_program": "OPENQASM 3.0;\ninclude \"stdgates.inc\";\nbit[1] c;\nqubit[1] q;\nh q[0];\np(0.7043199401936028) q[0];\nh q[0];\nc[0] = measure q[0];\n",
+      "result_details": {
+        "cost": 0.0,
+        "seed": 20261203,
+        "status": "JobStatus.COMPLETED",
+        "time_stamps": {
+          "createdAt": "2026-12-03T05:16:56Z",
+          "endedAt": "2026-12-03T05:16:56Z",
+          "executionDuration": 44
+        }
+      },
+      "seed": 20261203,
+      "shots": 2000,
+      "signed_difference_cloud_minus_local": -0.007068359375000055,
+      "submission": {
+        "completed_at_utc": "2026-12-03T05:17:11.425243+00:00",
+        "queue_time_note": "qBraid RuntimeJob exposes createdAt/endedAt/executionDuration but not a separate queue-start timestamp; wall time therefore includes queueing, execution, result retrieval, and polling granularity.",
+        "submission_to_result_wall_seconds": 17.45524173002923,
+        "submitted_at_utc": "2026-12-03T05:16:53.970006+00:00"
+      },
+      "success": true
+    },
+    {
+      "absolute_difference_cloud_minus_ideal": 0.0028310107683054073,
+      "absolute_difference_cloud_minus_local": 0.0021230468749999995,
+      "cloud_population_zero": 0.0385,
+      "counts": {
+        "0": 77,
+        "1": 1923
+      },
+      "device_id": "qbraid:qbraid:sim:qir-sv",
+      "field_tesla": 5e-06,
+      "ideal_population_zero": 0.03566898923169459,
+      "job_id": "qbraid:qbraid:sim:qir-sv-c152-qjob-6b10fb58cfa2bca912017b87",
+      "job_metadata_selected": {
+        "cost": 0.0,
+        "deviceQrn": "qbraid:qbraid:sim:qir-sv",
+        "estimatedCost": 0.0,
+        "experimentType": "gate_model",
+        "jobQrn": "qbraid:qbraid:sim:qir-sv-c152-qjob-6b10fb58cfa2bca912017b87",
+        "metadata": {
+          "client": {
+            "field_tesla": 5e-06,
+            "phase_radians": 3.521599700968015,
+            "programType": "qasm3",
+            "reference_artifact": "artifacts/stageG/nv_ramsey_result.json"
+          }
+        },
+        "numCircuits": 1,
+        "provider": "qbraid",
+        "queuePosition": null,
+        "runtimeOptions": {
+          "seed": 20261203
+        },
+        "shots": 2000,
+        "status": "JobStatus.COMPLETED",
+        "tags": {
+          "experiment": "nv-ramsey-smoke",
+          "point_index": 8,
+          "project": "resilient-pipes-qbraid"
+        },
+        "timeStamps": {
+          "createdAt": "2026-12-03T05:17:14+00:00",
+          "endedAt": "2026-12-03T05:17:14+00:00",
+          "executionDuration": 51
+        },
+        "vendor": "qbraid"
+      },
+      "local_population_zero": 0.036376953125,
+      "phase_radians": 3.521599700968015,
+      "point_index": 8,
+      "qasm3_program": "OPENQASM 3.0;\ninclude \"stdgates.inc\";\nbit[1] c;\nqubit[1] q;\nh q[0];\np(3.521599700968015) q[0];\nh q[0];\nc[0] = measure q[0];\n",
+      "result_details": {
+        "cost": 0.0,
+        "seed": 20261203,
+        "status": "JobStatus.COMPLETED",
+        "time_stamps": {
+          "createdAt": "2026-12-03T05:17:14Z",
+          "endedAt": "2026-12-03T05:17:14Z",
+          "executionDuration": 51
+        }
+      },
+      "seed": 20261203,
+      "shots": 2000,
+      "signed_difference_cloud_minus_local": 0.0021230468749999995,
+      "submission": {
+        "completed_at_utc": "2026-12-03T05:17:29.429834+00:00",
+        "queue_time_note": "qBraid RuntimeJob exposes createdAt/endedAt/executionDuration but not a separate queue-start timestamp; wall time therefore includes queueing, execution, result retrieval, and polling granularity.",
+        "submission_to_result_wall_seconds": 17.66632945399033,
+        "submitted_at_utc": "2026-12-03T05:17:11.763509+00:00"
+      },
+      "success": true
+    },
+    {
+      "absolute_difference_cloud_minus_ideal": 0.002413150244464757,
+      "absolute_difference_cloud_minus_local": 0.012314453125000013,
+      "cloud_population_zero": 0.86,
+      "counts": {
+        "0": 1720,
+        "1": 280
+      },
+      "device_id": "qbraid:qbraid:sim:qir-sv",
+      "field_tesla": 1e-05,
+      "ideal_population_zero": 0.8624131502444647,
+      "job_id": "qbraid:qbraid:sim:qir-sv-c152-qjob-6b10fb6acfa2bca912017bb0",
+      "job_metadata_selected": {
+        "cost": 0.0,
+        "deviceQrn": "qbraid:qbraid:sim:qir-sv",
+        "estimatedCost": 0.0,
+        "experimentType": "gate_model",
+        "jobQrn": "qbraid:qbraid:sim:qir-sv-c152-qjob-6b10fb6acfa2bca912017bb0",
+        "metadata": {
+          "client": {
+            "field_tesla": 1e-05,
+            "phase_radians": 7.04319940193603,
+            "programType": "qasm3",
+            "reference_artifact": "artifacts/stageG/nv_ramsey_result.json"
+          }
+        },
+        "numCircuits": 1,
+        "provider": "qbraid",
+        "queuePosition": null,
+        "runtimeOptions": {
+          "seed": 20261203
+        },
+        "shots": 2000,
+        "status": "JobStatus.COMPLETED",
+        "tags": {
+          "experiment": "nv-ramsey-smoke",
+          "point_index": 9,
+          "project": "resilient-pipes-qbraid"
+        },
+        "timeStamps": {
+          "createdAt": "2026-12-03T05:17:32+00:00",
+          "endedAt": "2026-12-03T05:17:32+00:00",
+          "executionDuration": 44
+        },
+        "vendor": "qbraid"
+      },
+      "local_population_zero": 0.872314453125,
+      "phase_radians": 7.04319940193603,
+      "point_index": 9,
+      "qasm3_program": "OPENQASM 3.0;\ninclude \"stdgates.inc\";\nbit[1] c;\nqubit[1] q;\nh q[0];\np(7.04319940193603) q[0];\nh q[0];\nc[0] = measure q[0];\n",
+      "result_details": {
+        "cost": 0.0,
+        "seed": 20261203,
+        "status": "JobStatus.COMPLETED",
+        "time_stamps": {
+          "createdAt": "2026-12-03T05:17:32Z",
+          "endedAt": "2026-12-03T05:17:32Z",
+          "executionDuration": 44
+        }
+      },
+      "seed": 20261203,
+      "shots": 2000,
+      "signed_difference_cloud_minus_local": -0.012314453125000013,
+      "submission": {
+        "completed_at_utc": "2026-12-03T05:17:47.328938+00:00",
+        "queue_time_note": "qBraid RuntimeJob exposes createdAt/endedAt/executionDuration but not a separate queue-start timestamp; wall time therefore includes queueing, execution, result retrieval, and polling granularity.",
+        "submission_to_result_wall_seconds": 17.56852292199619,
+        "submitted_at_utc": "2026-12-03T05:17:29.760423+00:00"
+      },
+      "success": true
+    }
+  ],
+  "reference_artifact": "/home/mdeb/Downloads/toolbox/quantum-researcher/missions/resilient-pipes-qbraid/artifacts/stageG/nv_ramsey_result.json",
+  "reference_shots": 4096,
+  "scan_point_count": 10,
+  "shots_per_point": 2000,
+  "simulator_seed": 20261203,
+  "software": {
+    "platform": "Linux-6.1.0-56-amd64-x86_64-with-glibc2.36",
+    "python_version": "3.12.13 (main, Jul 23 2026, 14:43:28) [Clang 22.1.3 ]",
+    "qbraid_core_version": "0.6.63",
+    "qbraid_qir_version": null,
+    "qbraid_version": "0.13.1",
+    "qiskit_version": "2.6.2"
+  }
+}

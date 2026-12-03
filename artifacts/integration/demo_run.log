@@ -1,0 +1,11 @@
+{
+ "lifetime_years": 1.1551880039214308,
+ "p_detection": 1.0,
+ "median_lead_days": 382.4476650563607,
+ "median_depth_at_detection": 0.261182192636521,
+ "lead_meets_requirement": true,
+ "truth_seconds": 0.018710180011112243,
+ "population_seconds": 0.839114943984896,
+ "population_size": 41
+}
+WROTE /home/mdeb/Downloads/toolbox/quantum-researcher/missions/resilient-pipes-qbraid/artifacts/integration/integration_demo_result.json

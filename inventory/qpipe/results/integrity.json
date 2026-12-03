@@ -1,0 +1,73 @@
+{
+ "E_b_nominal": 0.47,
+ "sigma_dft_ev": 0.2600298122637966,
+ "range_dft_ev": 0.6475901913492389,
+ "chem_acc_ev": 0.043538217600000005,
+ "params": {
+  "T": 298.15,
+  "dH_sol": 27000.0,
+  "x_ref": 3e-08,
+  "beta_sites": 6.0,
+  "V_H": 2e-06,
+  "sigma_y": 359000000.0,
+  "hydrostatic_factor": 3.0,
+  "K_air": 150.0,
+  "m": 0.5,
+  "K_min_B3112": 55.0,
+  "line_pressure": 7.0
+ },
+ "cases": {
+  "DFT spread on cluster (upper bound)": {
+   "sigma_ev": 0.2600298122637966,
+   "K_IH_at_20pct_p5_p50_p95": [
+    52.4,
+    84.9,
+    150.0
+   ],
+   "max_blend_p5_p50_p95": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "P_fail_B3112_at_20pct": 0.394
+  },
+  "Typical differential DFT error (assumed)": {
+   "sigma_ev": 0.1,
+   "K_IH_at_20pct_p5_p50_p95": [
+    52.4,
+    80.6,
+    149.4
+   ],
+   "max_blend_p5_p50_p95": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "P_fail_B3112_at_20pct": 0.2445
+  },
+  "Chemical accuracy (quantum target)": {
+   "sigma_ev": 0.043538217600000005,
+   "K_IH_at_20pct_p5_p50_p95": [
+    54.5,
+    78.8,
+    132.9
+   ],
+   "max_blend_p5_p50_p95": [
+    0.128,
+    1.0,
+    1.0
+   ],
+   "P_fail_B3112_at_20pct": 0.0595
+  }
+ },
+ "required_sigma_ev_for_5MPa": 0.007111597000295607,
+ "dK_dEb_at_20pct": -703.076960040363,
+ "K_IH_nominal_vs_blend": {
+  "0.05": 92.5345596171798,
+  "0.10": 85.06960593715016,
+  "0.20": 78.36211293365865,
+  "0.30": 74.86404398681405,
+  "0.50": 70.93570035361611,
+  "1.00": 66.45593352432869
+ }
+}

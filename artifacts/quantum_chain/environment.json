@@ -1,0 +1,23 @@
+{
+  "captured_utc": "2026-12-03T05:46:10Z",
+  "command": "/home/mdeb/Downloads/toolbox/quantum-researcher/missions/resilient-pipes-qbraid/src/quantum_chain/workflow.py",
+  "cpu_count_os": 4,
+  "machine": "x86_64",
+  "memory_at_capture": {
+    "ru_maxrss_kib_linux": 202920,
+    "tracemalloc_current_bytes": 736,
+    "tracemalloc_peak_bytes": 4687
+  },
+  "package_versions": {
+    "numpy": "2.5.5",
+    "pyscf": "2.15.1",
+    "qiskit": "2.6.2",
+    "qiskit_nature": "0.8.0",
+    "scipy": "1.18.1"
+  },
+  "platform": "Linux-6.1.0-56-amd64-x86_64-with-glibc2.36",
+  "processor": "",
+  "python_executable": "/home/mdeb/Downloads/pipeleakchallenge/.venv/bin/python",
+  "python_version": "3.12.13 (main, Jul 23 2026, 14:43:28) [Clang 22.1.3 ]",
+  "workflow_version": "1.0.0-audit"
+}
