@@ -165,3 +165,28 @@ application; the correct quantum modality is DC continuous magnetometry
 OPMs rather than pulsed NV schemes. The earlier submission-draft plan for
 "band-matched DD sensor design" is hereby withdrawn as misconceived for this
 spectrum — evidence-first revision, exactly as the framework intends.
+
+## Audit corrections of 2026-12-02 (self-audit before submission)
+
+1. **Ad-hoc DD filter approximation wrong by orders of magnitude** — the
+   Gaussian bandpass x quadratic DC-zero manual filter in draft 2 of
+   `dd_band_design.py` deviated from exact pulsed-sequence coupling by orders
+   of magnitude (exact Hahn-echo coupling is LINEAR in f·T at low frequency,
+   not quadratic; the CPMG row hit the numerical floor of the implementation).
+   Replaced with exact piecewise coupling integrals in a numerically stable
+   refactorized form (no catastrophic cancellation at small f·T), verified
+   against the Hahn closed form to 1e-9. The qualitative conclusion was
+   unaffected and is literature-confirmed: pulsed sequences refocus DC/slow
+   fields by design; the correct modality for the mHz-Hz pipeline spectrum is
+   continuous DC magnetometry.
+2. **Active/passive regime mixup in gate table G1** — the original standoff
+   table used active-MFL magnitudes (mT-class magnetization) while arguing a
+   passive-monitoring niche. Passive SMFL literature anchors surface signals
+   at <= ~25 uT (doi 10.3233/JAE-180031); corrected table places the
+   quantum-only passive regime at ~5-10 mm standoff rather than ~20 mm. The
+   correction STRENGTHENED the claimed niche.
+3. **pytest collection breakage** — `test_corrosion_b31g_acceptance.py` ended
+   in module-level `sys.exit()`, crashing pytest collection from the repo root
+   with INTERNALERROR. Restructured into pytest test functions with the
+   acceptance runner preserved under `__main__`. Root pytest is now green:
+   24 passed.

@@ -1,28 +1,43 @@
 {
+  "verification_exact_vs_closed_form": {
+    "hahn_f0.01hz": {
+      "exact_integrator": 7.853981633812994e-06,
+      "closed_form": 7.853981633812992e-06
+    },
+    "hahn_f1.0hz": {
+      "exact_integrator": 0.0007853980019064373,
+      "closed_form": 0.0007853980019064373
+    },
+    "hahn_f100.0hz": {
+      "exact_integrator": 0.07837845807790615,
+      "closed_form": 0.07837845807790612
+    }
+  },
+  "verification_passed": true,
   "probe_frequencies": {
     "storage_daily_2.3e-5Hz": {
       "ramsey_dc_t4us": 6.319687407631006e-11,
-      "echo_n1_T500us": 6.9039794031855015,
-      "xy8_n32_T2.8ms": 3.2894312305834554
+      "echo_n1_T500us": 0.00038219215618142814,
+      "cpmg8_T2ms": 5299.0216992449605
     },
     "ripple_1e-2Hz": {
       "ramsey_dc_t4us": 6.319687407631022e-11,
-      "echo_n1_T500us": 0.3129285350187036,
-      "xy8_n32_T2.8ms": 3.2894312305834554
+      "echo_n1_T500us": 8.79041959235359e-07,
+      "cpmg8_T2ms": 0.17181129101724418
     },
     "transient_1Hz": {
       "ramsey_dc_t4us": 6.319687407797333e-11,
-      "echo_n1_T500us": 3.128511989134213e-05,
-      "xy8_n32_T2.8ms": 3.2894312305834554
+      "echo_n1_T500us": 8.790421399630649e-09,
+      "cpmg8_T2ms": 1.7181009477873175e-05
     },
     "khz_band_1kHz": {
       "ramsey_dc_t4us": 6.31985373820109e-11,
-      "echo_n1_T500us": 3.121159061523333e-11,
-      "xy8_n32_T2.8ms": 3.2894312305834554
+      "echo_n1_T500us": 1.0844745486791408e-11,
+      "cpmg8_T2ms": 5299.0216992449605
     }
   },
   "interpretation": {
-    "at_pipeline_frequencies_mHz_to_Hz": "DD sequences are blind: their bandpass sits at kHz. Sensitivity values there are huge (bad) by orders of magnitude. Ramsey/DC-mode remains the only quantum-compatible readout for the application spectrum.",
-    "design_verdict": "dynamical decoupling REFUTED for this application spectrum; correct modality is DC continuous magnetometry (OPM-style or CW-NV), where sensitivity scales with ensemble size and total integration time, not pulse sequences. This is why the infrastructure literature converges on OPMs for infrastructure monitoring."
+    "physics": "exact pulsed coupling vanishes LINEARLY as f->0 for echo/CPMG (Hahn: pi f T/2), so DC/slow signals are refocused away by design; Ramsey keeps unity coupling at DC. At pipeline frequencies (mHz-Hz) pulsed sequences are worse by many orders of magnitude.",
+    "design_verdict": "dynamical decoupling REFUTED for the pipeline monitoring spectrum with exact mathematics; correct quantum modality is DC continuous magnetometry (OPM-style or CW-NV), matching the infrastructure literature."
   }
 }

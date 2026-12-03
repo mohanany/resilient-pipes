@@ -17,18 +17,36 @@ Date: 2026-12-02. All four predeclared gates from the Stage E decision evaluated
 
 ### G1 — measurement-chain test (detect what classical cannot at same standoff)
 
-| standoff | signal band (active MFL-class) | MMM floor 0.5 uT | ensemble NV floor (pT-fT class) |
-|---|---|---|---|
-| 2 mm | 1-10 mT | trivially detectable | trivially detectable |
-| 10 mm | 8-80 uT | detectable | detectable with huge margin |
-| 20 mm | 1-10 uT | marginal | detectable with margin |
-| 50 mm | 0.06-0.64 uT | **below/at floor — fails** | **detectable — quantum-only regime** |
+AUDIT CORRECTION (2026-12-02): the table above as originally drafted mixed two
+physically different regimes. Corrected and separated below.
 
-VERDICT G1: PASSED CONDITIONALLY — a quantum-only detection regime exists at
-standoffs beyond ~20 mm and in passive self-field monitoring, exactly the
-regimes the review identified (low-frequency passive fields, thick coatings).
-Below 10 mm there is no quantum advantage because classical sensors already
-suffice — documented honestly.
+**Active MFL-class inspection** (pipe magnetized near saturation, mT fields):
+the original numbers (1-10 mT at 2 mm decaying to 0.06-0.64 uT at 50 mm) apply
+to this regime only. In this regime classical sensors suffice at short standoff
+and the quantum case is weak — as documented in G3.
+
+**Passive self-magnetic flux leakage (SMFL)** — the regime our monitoring
+thesis actually claims: no magnetizer, geomagnetic-field-driven stress
+magnetization. Literature anchor: stress-induced SMFL variation of at most
+~25 uT measured AT THE SURFACE near a stress concentration in a 5 mm steel
+plate under cyclic loading in Earth's field (doi 10.3233/JAE-180031). Using
+the same anchored cubic falloff model (declared parametric limitation):
+
+| standoff | passive SMFL band (order-of-magnitude) | MMM floor 0.5 uT | ensemble NV floor (pT-fT class) |
+|---|---|---|---|
+| 2 mm | 1-25 uT | marginal/detectable | trivially detectable |
+| 10 mm | 8-200 nT | **below floor — fails** | detectable |
+| 20 mm | 1-25 nT | **fails** | detectable |
+| 50 mm | 0.06-1.6 nT | **fails** | marginal/detectable |
+
+VERDICT G1: PASSED CONDITIONALLY — in the PASSIVE regime the classical MMM
+floor is already exceeded at ~5-10 mm standoff, i.e. the quantum-only regime
+begins EARLIER than the originally drafted ~20 mm (which was computed with
+active-MFL magnitudes). The correction strengthens the niche: passive fields
+are micT-nT class, coating and insulation thicknesses alone place the sensor
+in the quantum-only regime. Honest caveat unchanged: below a few mm standoff
+with direct surface access, classical suffices and there is no quantum
+advantage.
 
 ### G2 — engineering-value test (signal converts to life prediction)
 

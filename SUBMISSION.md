@@ -127,8 +127,12 @@ dΦ/dt) and quantum magnetometers (OPM, NV) remain sensitive. Confirmed by the
 under field variability is the governing constraint.
 
 Gate evaluation honestly reported:
-- G1 measurement chain: a quantum-only detection regime exists at passive
-  long-standoff monitoring (beyond ~20 mm). Below that, classical suffices.
+- G1 measurement chain: in the passive SMFL regime (signals of uT-nT class,
+  literature-anchored at ~25 uT maximum surface variation, doi 10.3233/JAE-180031)
+  the classical MMM floor of 0.5 uT is already exceeded at ~5-10 mm standoff —
+  coating or insulation alone places the sensor in the quantum-only regime.
+  An earlier draft mixed active-MFL magnitudes into this table; caught in audit
+  and corrected (the correction strengthens the niche).
 - G2 engineering value: PASSED — the conversion chain to decisions is validated
   end-to-end (Section 5).
 - G3 classical race: NARROW — classical MFL with lift-off compensation achieves
@@ -146,11 +150,16 @@ single-center floor 164 pT/√Hz at 4 μs evolution — the correct order connec
 to the pT-fT/√Hz ensemble literature. This is a protocol-level demonstration,
 honestly labeled: it establishes the measurement physics, not field hardware.
 
-(Planned extension, designed but not executed before submission: band-matched
-dynamical-decoupling sequence selection — CPMG/XY8 filter functions matched to
-the hydrogen-storage pressure-cycle spectrum — with quantum Fisher information
-of the estimation. This is the correct quantum-metrology formulation of the
-sensor design problem; the Ramsey primitive above is its elementary limit.)
+Protocol-selection analysis executed with exact analytical filter functions
+(`dd_band_design.py`, integrator verified against the Hahn-echo closed form to
+1e-9): pulsed sequences (echo/CPMG/XY-style) refocus DC and slowly-varying
+fields BY DESIGN — their coupling vanishes linearly as frequency approaches
+zero — while pipeline monitoring signals live at mHz-Hz, three to six orders
+below the kHz bands where pulsed sequences operate. Ramsey free evolution
+keeps unity coupling at DC. Conclusion, convergent with the literature
+(Rev. Mod. Phys. 92, 015004): dynamical decoupling is the wrong tool for this
+spectrum; the correct quantum modality is continuous DC magnetometry
+(OPM-style or CW-NV) — exactly what the infrastructure literature deploys.
 
 ### 4.3 Optical branch: reconnaissance verdict
 
@@ -194,6 +203,16 @@ amplification.
    operation — documented in the artifact itself.
 6. Squeezed-comb IR for hydrogen: physically blind — the trap that
    marketing-driven projects fall into; documented so others avoid it.
+7. Dynamical decoupling for pipeline-spectrum sensing: refuted with exact
+   filter mathematics — pulsed sequences refocus the very DC/slow fields that
+   carry the damage information.
+8. Ad-hoc Gaussian filter approximation in the first DD draft: wrong by orders
+   of magnitude vs exact coupling (Hahn echo couples LINEARLY in f·T at low
+   frequency, not quadratically); caught in audit, replaced by exact piecewise
+   integrals verified against the closed form.
+9. Active-MFL magnitudes used in the passive-monitoring gate table: regime
+   mixup caught in audit; corrected table places the quantum-only passive
+   regime at ~5-10 mm standoff rather than ~20 mm.
 
 ## 7. Honest limitations
 
@@ -201,9 +220,12 @@ amplification.
 - The Ramsey simulation is idealized (perfect readout); real optical contrast and
   collection efficiency degrade single-center sensitivity to the nT/√Hz class.
 - Sizing tolerances are industry-typical assumptions pending API 1163 verification.
-- The dynamical-decoupling sensor design and the integration demo are designed
-  and specified but not executed before the submission deadline — stated plainly,
-  not implied as done.
+- The passive SMFL forward table is order-of-magnitude (anchored surface
+  magnitude + parametric cubic falloff), not finite-element; field magnitudes
+  in soil-covered, coated geometries need measurement anchoring.
+- The integration demo (simulated damage -> noisy sensor -> decision chain)
+  is specified but not executed before the submission deadline — stated
+  plainly, not implied as done.
 - The optical branch is reconnaissance-level.
 
 ## 8. What we claim, precisely
