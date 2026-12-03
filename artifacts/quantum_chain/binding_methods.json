@@ -1,0 +1,437 @@
+{
+  "artifact": "binding_methods.json",
+  "caveats": [
+    "Frozen-SOMO active-space binding is a ROHF-plus-active-correction estimate, not a full-molecule CASCI calculation.",
+    "UCCSD(T) values are single-reference coupled cluster values on spin-contaminated UHF references where applicable; they are not gold-standard multireference references."
+  ],
+  "derived_binding": {
+    "PBE": {
+      "convention": "E_bind(operator sign) = E(Fe2H) - E(Fe2) - 0.5*E(H2); negative means bound",
+      "method_note": "UKS/PBE/def2-SVP energies at scan-identified spin states",
+      "positive_binding_affinity_ev": 1.85461494824054,
+      "signed_reaction_energy_ev": -1.85461494824054,
+      "signed_reaction_energy_hartree": -0.06815584224469484
+    }
+  },
+  "memory_snapshot": {
+    "ru_maxrss_kib_linux": 410120,
+    "tracemalloc_current_bytes": 83190222,
+    "tracemalloc_peak_bytes": 210824051
+  },
+  "molecular_constants": {
+    "basis_set": "def2-svp",
+    "dft_grid_level": 3,
+    "dft_xc": "pbe",
+    "fe_fe_distance_angstrom": 2.4823752174077147,
+    "fe_fe_distance_derivation": "DERIVED: a*sqrt(3)/2 for nearest neighbours in a bcc lattice",
+    "fe_lattice_constant_angstrom": 2.8664,
+    "fe_lattice_constant_provenance": "MEASURED: alpha-Fe lattice constant at 25 C reported by National Bureau of Standards Circular 539, Volume IV (1955), alpha-iron powder-pattern entry; independent values clustered around 2.8664 Angstrom; PDF located at https://nvlpubs.nist.gov/nistpubs/Legacy/circ/nbscircular539v4.pdf",
+    "h2_bond_length_angstrom": 0.7414,
+    "h2_bond_length_provenance": "MEASURED: NIST CCCBDB experimental geometry for H2, Cartesian coordinate separation 0.7414 Angstrom, equilibrium reference rHH=0.741 Angstrom from Huber and Herzberg (1979), DOI 10.1007/978-1-4757-0961-2; CCCBDB page https://cccbdb.nist.gov/exp2x.asp?casno=1333740",
+    "pyscf_max_memory_mb": 3500,
+    "pyscf_threads": 4,
+    "scf_conv_tol_grad": 0.001,
+    "scf_conv_tol_grad_provenance": "ASSUMED: numerical convergence-aid for open-shell Fe clusters; final energy uncertainty is estimated from the final energy step rather than interpreted as a physical error bar.",
+    "scf_conv_tol_hartree": 1e-08,
+    "scf_conv_tol_hartree_provenance": "ASSUMED: tight enough that residual SCF energy noise is far below the milli-Hartree reporting scale; used with a looser gradient criterion because Fe clusters show small-amplitude gradient oscillations."
+  },
+  "selected_h_height_angstrom": 1.1,
+  "species_results": {
+    "Fe2": {
+      "PBE": {
+        "converged": true,
+        "diagnostics": {
+          "attempts": [
+            {
+              "converged": true,
+              "energy_hartree": -2526.456245832748,
+              "strategy": "incore atomic guess with dynamic level shift"
+            }
+          ],
+          "conv_tol": 1e-08,
+          "conv_tol_grad": 0.001,
+          "direct_scf": false,
+          "final_coul": 1221.5467777274912,
+          "final_e1": -3781.3348629183747,
+          "final_e2": 1110.7731683708291,
+          "final_exc": -110.77360935666209,
+          "final_homo_lumo_note": "SCF convergence is a numerical stationary-point criterion; no global minimum theorem is claimed",
+          "init_guess": "atom",
+          "max_cycle": 150
+        },
+        "electronic_structure_method": "UKS/PBE/def2-SVP, conventional incore two-electron integrals",
+        "energy_hartree": -2526.456245832748,
+        "h_height_angstrom": 1.1,
+        "method": "UKS-PBE",
+        "multiplicity_2Splus1": 5,
+        "scan_key": "Fe2|spin2S=4|h=1.100000",
+        "selection_rule": "lowest energy among converged scanned stationary points",
+        "species": "Fe2",
+        "spin_2S": 4,
+        "spin_contamination_delta": 1.5572450681731773,
+        "spin_square": 7.557245068173177,
+        "spin_square_expected": 6.0,
+        "stability": {
+          "status": "not_run_during_scan"
+        },
+        "walltime_seconds": 32.28738416999113
+      },
+      "UHF": {
+        "converged": true,
+        "diagnostics": {
+          "attempts": [
+            {
+              "converged": true,
+              "energy_hartree": -2523.81400607894,
+              "strategy": "incore atomic guess with dynamic level shift"
+            }
+          ],
+          "conv_tol": 1e-08,
+          "conv_tol_grad": 0.001,
+          "direct_scf": false,
+          "final_coul": 1219.9973671911732,
+          "final_e1": -3779.520117181215,
+          "final_e2": 1111.6006623874773,
+          "final_exc": -108.39670480369591,
+          "final_homo_lumo_note": "SCF convergence is a numerical stationary-point criterion; no global minimum theorem is claimed",
+          "init_guess": "atom",
+          "max_cycle": 150
+        },
+        "energy_hartree": -2523.81400607894,
+        "method": "UHF",
+        "multiplicity_2Splus1": 5,
+        "species": "Fe2",
+        "spin_2S": 4,
+        "spin_contamination_delta": 1.495078980577432,
+        "spin_square": 7.495078980577432,
+        "spin_square_expected": 6.0,
+        "walltime_seconds": 4.940237338014413
+      },
+      "active_space": {
+        "active_correlation_energy_hartree": -0.15412870747699214,
+        "active_docc": 2,
+        "active_indices": [
+          22,
+          23,
+          28,
+          29
+        ],
+        "active_virtual": 2,
+        "construction": "highest doubly occupied plus lowest virtual orbitals; all SOMOs frozen as an alpha open-shell core (qpipe-compatible, multireference-incomplete)",
+        "ecore_hartree": -2520.977026462652,
+        "hf_closure_error_hartree": -9.094947017729282e-13,
+        "interpretation": "exact FCI/CASCI-equivalent energy of the frozen-core effective Hamiltonian, not a PySCF mcscf.CASCI object because alpha/beta one-body integrals differ",
+        "nelec_alpha_beta": [
+          2,
+          2
+        ],
+        "number_core_orbitals": 22,
+        "number_frozen_somos": 4,
+        "number_orbitals": 4,
+        "number_pauli_terms": 193,
+        "number_qubits": 8,
+        "operator_ground_energy_hartree": -2.8733892555221,
+        "operator_hf_energy_hartree": -2.7192605480451078,
+        "reference_mean_field_energy_hartree": -2523.696287010696,
+        "species": "Fe2",
+        "total_active_energy_hartree": -2523.8504157181737,
+        "total_hf_energy_hartree": -2523.696287010697
+      },
+      "restricted_reference": {
+        "converged": true,
+        "diagnostics": {
+          "attempts": [
+            {
+              "converged": true,
+              "energy_hartree": -2523.696287010696,
+              "strategy": "incore atomic guess with dynamic level shift"
+            }
+          ],
+          "conv_tol": 1e-08,
+          "conv_tol_grad": 0.001,
+          "direct_scf": false,
+          "final_coul": 1224.495428621518,
+          "final_e1": -3784.0176670517835,
+          "final_e2": 1116.21593132629,
+          "final_exc": -108.27949729522788,
+          "final_homo_lumo_note": "SCF convergence is a numerical stationary-point criterion; no global minimum theorem is claimed",
+          "init_guess": "atom",
+          "max_cycle": 150
+        },
+        "energy_hartree": -2523.696287010696,
+        "method": "ROHF",
+        "multiplicity_2Splus1": 5,
+        "species": "Fe2",
+        "spin_2S": 4,
+        "spin_contamination_delta": 0.0,
+        "spin_square": 6.0,
+        "spin_square_expected": 6.0,
+        "walltime_seconds": 1.0863112800288945
+      }
+    },
+    "Fe2H": {
+      "PBE": {
+        "converged": true,
+        "diagnostics": {
+          "attempts": [
+            {
+              "converged": true,
+              "energy_hartree": -2527.104438612271,
+              "strategy": "incore atomic guess with dynamic level shift"
+            }
+          ],
+          "conv_tol": 1e-08,
+          "conv_tol_grad": 0.001,
+          "direct_scf": false,
+          "final_coul": 1237.5689516867421,
+          "final_e1": -3814.1985557405437,
+          "final_e2": 1126.3968125336567,
+          "final_exc": -111.17213915308558,
+          "final_homo_lumo_note": "SCF convergence is a numerical stationary-point criterion; no global minimum theorem is claimed",
+          "init_guess": "atom",
+          "max_cycle": 150
+        },
+        "electronic_structure_method": "UKS/PBE/def2-SVP, conventional incore two-electron integrals",
+        "energy_hartree": -2527.104438612271,
+        "h_height_angstrom": 1.1,
+        "height_provenance": "OPERATOR: midpoint of the coarse scan requested for this mission; also qpipe's previously undocumented value",
+        "method": "UKS-PBE",
+        "multiplicity_2Splus1": 8,
+        "reuse_note": "reused from spin_scan.json because it is exactly the same method, geometry, and spin",
+        "scan_key": "Fe2H|spin2S=7|h=1.100000",
+        "selection_rule": "lowest energy among converged scan points",
+        "species": "Fe2H",
+        "spin_2S": 7,
+        "spin_contamination_delta": 0.17548972749106895,
+        "spin_square": 15.925489727491069,
+        "spin_square_expected": 15.75,
+        "stability": {
+          "status": "not_run_during_scan"
+        },
+        "walltime_seconds": 45.97489289601799
+      },
+      "UHF": {
+        "converged": true,
+        "diagnostics": {
+          "attempts": [
+            {
+              "converged": true,
+              "energy_hartree": -2524.730796146234,
+              "strategy": "incore atomic guess with dynamic level shift"
+            }
+          ],
+          "conv_tol": 1e-08,
+          "conv_tol_grad": 0.001,
+          "direct_scf": false,
+          "final_coul": 1231.989473315909,
+          "final_e1": -3808.514815351009,
+          "final_e2": 1123.0867146101589,
+          "final_exc": -108.9027587057501,
+          "final_homo_lumo_note": "SCF convergence is a numerical stationary-point criterion; no global minimum theorem is claimed",
+          "init_guess": "atom",
+          "max_cycle": 150
+        },
+        "energy_hartree": -2524.730796146234,
+        "method": "UHF",
+        "multiplicity_2Splus1": 8,
+        "species": "Fe2H",
+        "spin_2S": 7,
+        "spin_contamination_delta": 1.9065571825030503,
+        "spin_square": 17.65655718250305,
+        "spin_square_expected": 15.75,
+        "walltime_seconds": 17.54025341302622
+      },
+      "active_space": {
+        "active_correlation_energy_hartree": -0.08466900143631673,
+        "active_docc": 2,
+        "active_indices": [
+          21,
+          22,
+          30,
+          31
+        ],
+        "active_virtual": 2,
+        "construction": "highest doubly occupied plus lowest virtual orbitals; all SOMOs frozen as an alpha open-shell core (qpipe-compatible, multireference-incomplete)",
+        "ecore_hartree": -2520.9118551683628,
+        "hf_closure_error_hartree": 1.3642420526593924e-12,
+        "interpretation": "exact FCI/CASCI-equivalent energy of the frozen-core effective Hamiltonian, not a PySCF mcscf.CASCI object because alpha/beta one-body integrals differ",
+        "nelec_alpha_beta": [
+          2,
+          2
+        ],
+        "number_core_orbitals": 21,
+        "number_frozen_somos": 7,
+        "number_orbitals": 4,
+        "number_pauli_terms": 221,
+        "number_qubits": 8,
+        "operator_ground_energy_hartree": -3.629041282413226,
+        "operator_hf_energy_hartree": -3.5443722809769094,
+        "reference_mean_field_energy_hartree": -2524.456227449341,
+        "species": "Fe2H",
+        "total_active_energy_hartree": -2524.540896450776,
+        "total_hf_energy_hartree": -2524.4562274493396
+      },
+      "restricted_reference": {
+        "converged": true,
+        "diagnostics": {
+          "attempts": [
+            {
+              "converged": true,
+              "energy_hartree": -2524.456227449341,
+              "strategy": "incore atomic guess with dynamic level shift"
+            }
+          ],
+          "conv_tol": 1e-08,
+          "conv_tol_grad": 0.001,
+          "direct_scf": false,
+          "final_coul": 1237.1878933934208,
+          "final_e1": -3813.8204425270064,
+          "final_e2": 1128.6669104830494,
+          "final_exc": -108.52098291037146,
+          "final_homo_lumo_note": "SCF convergence is a numerical stationary-point criterion; no global minimum theorem is claimed",
+          "init_guess": "atom",
+          "max_cycle": 150
+        },
+        "energy_hartree": -2524.456227449341,
+        "method": "ROHF",
+        "multiplicity_2Splus1": 8,
+        "species": "Fe2H",
+        "spin_2S": 7,
+        "spin_contamination_delta": 0.0,
+        "spin_square": 15.75,
+        "spin_square_expected": 15.75,
+        "walltime_seconds": 7.70380436303094
+      }
+    },
+    "H2": {
+      "PBE": {
+        "converged": true,
+        "diagnostics": {
+          "attempts": [
+            {
+              "converged": true,
+              "energy_hartree": -1.1600738745566401,
+              "strategy": "incore atomic guess with dynamic level shift"
+            }
+          ],
+          "conv_tol": 1e-08,
+          "conv_tol_grad": 0.001,
+          "direct_scf": false,
+          "final_coul": 1.3172155311061038,
+          "final_e1": -2.501088111592975,
+          "final_e2": 0.6272602433487167,
+          "final_exc": -0.6899552877573871,
+          "final_homo_lumo_note": "SCF convergence is a numerical stationary-point criterion; no global minimum theorem is claimed",
+          "init_guess": "atom",
+          "max_cycle": 150
+        },
+        "energy_hartree": -1.1600738745566401,
+        "method": "UKS-PBE",
+        "multiplicity_2Splus1": 1,
+        "species": "H2",
+        "spin_2S": 0,
+        "spin_contamination_delta": -8.881784197001252e-16,
+        "spin_square": -8.881784197001252e-16,
+        "spin_square_expected": 0.0,
+        "walltime_seconds": 1.3162574429879896
+      },
+      "UHF": {
+        "converged": true,
+        "diagnostics": {
+          "attempts": [
+            {
+              "converged": true,
+              "energy_hartree": -1.1289063784885998,
+              "strategy": "incore atomic guess with dynamic level shift"
+            }
+          ],
+          "conv_tol": 1e-08,
+          "conv_tol_grad": 0.001,
+          "direct_scf": false,
+          "final_coul": 1.317242496420011,
+          "final_e1": -2.501281620386217,
+          "final_e2": 0.6586212482099992,
+          "final_exc": -0.6586212482100117,
+          "final_homo_lumo_note": "SCF convergence is a numerical stationary-point criterion; no global minimum theorem is claimed",
+          "init_guess": "atom",
+          "max_cycle": 150
+        },
+        "energy_hartree": -1.1289063784885998,
+        "method": "UHF",
+        "multiplicity_2Splus1": 1,
+        "species": "H2",
+        "spin_2S": 0,
+        "spin_contamination_delta": 8.482103908136196e-14,
+        "spin_square": 8.482103908136196e-14,
+        "spin_square_expected": 0.0,
+        "walltime_seconds": 0.1567947560106404
+      },
+      "active_space": {
+        "active_correlation_energy_hartree": -0.0027979009688632317,
+        "active_docc": 1,
+        "active_indices": [
+          0,
+          1
+        ],
+        "active_virtual": 1,
+        "construction": "highest doubly occupied plus lowest virtual orbitals; all SOMOs frozen as an alpha open-shell core (qpipe-compatible, multireference-incomplete)",
+        "ecore_hartree": 0.7137539936876182,
+        "hf_closure_error_hartree": 0.0,
+        "interpretation": "exact FCI/CASCI-equivalent energy of the frozen-core effective Hamiltonian, not a PySCF mcscf.CASCI object because alpha/beta one-body integrals differ",
+        "nelec_alpha_beta": [
+          1,
+          1
+        ],
+        "number_core_orbitals": 0,
+        "number_frozen_somos": 0,
+        "number_orbitals": 2,
+        "number_pauli_terms": 15,
+        "number_qubits": 4,
+        "operator_ground_energy_hartree": -1.8454582731451095,
+        "operator_hf_energy_hartree": -1.8426603721762462,
+        "reference_mean_field_energy_hartree": -1.1289063784886282,
+        "species": "H2",
+        "total_active_energy_hartree": -1.1317042794574914,
+        "total_hf_energy_hartree": -1.1289063784886282
+      },
+      "restricted_reference": {
+        "converged": true,
+        "diagnostics": {
+          "attempts": [
+            {
+              "converged": true,
+              "energy_hartree": -1.1289063784886282,
+              "strategy": "incore atomic guess with dynamic level shift"
+            }
+          ],
+          "conv_tol": 1e-08,
+          "conv_tol_grad": 0.001,
+          "direct_scf": false,
+          "final_coul": 1.3172424558112696,
+          "final_e1": -2.501281600081881,
+          "final_e2": 0.6586212279056348,
+          "final_exc": -0.6586212279056348,
+          "final_homo_lumo_note": "SCF convergence is a numerical stationary-point criterion; no global minimum theorem is claimed",
+          "init_guess": "atom",
+          "max_cycle": 150
+        },
+        "energy_hartree": -1.1289063784886282,
+        "method": "RHF",
+        "multiplicity_2Splus1": 1,
+        "species": "H2",
+        "spin_2S": 0,
+        "spin_contamination_delta": 0.0,
+        "spin_square": 0.0,
+        "spin_square_expected": 0.0,
+        "walltime_seconds": 0.1323593279812485
+      }
+    }
+  },
+  "spin_assignments_2S": {
+    "Fe2": 4,
+    "Fe2H": 7,
+    "H2": 0
+  },
+  "updated_utc": "2026-12-03T06:09:58Z",
+  "workflow_version": "1.0.0-audit"
+}

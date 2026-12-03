@@ -1,0 +1,202 @@
+{
+  "artifact": "geometry_scan.json",
+  "caveats": [
+    "Fe-Fe distance is fixed at the bcc nearest-neighbour distance; only the H height above the bridge midpoint is varied.",
+    "A boundary minimum means only that the boundary is lowest within the coarse grid, not that the true minimum is at the boundary."
+  ],
+  "entries": [
+    {
+      "converged": false,
+      "diagnostics": {
+        "attempts": [
+          {
+            "converged": false,
+            "energy_hartree": -2527.0953476316827,
+            "strategy": "incore atomic guess with dynamic level shift"
+          },
+          {
+            "converged": false,
+            "energy_hartree": -2527.094377222652,
+            "strategy": "incore fixed level shift plus damping fallback"
+          }
+        ],
+        "conv_tol": 1e-08,
+        "conv_tol_grad": 0.001,
+        "direct_scf": false,
+        "final_coul": 1239.3898799357535,
+        "final_e1": -3817.336319364076,
+        "final_e2": 1128.1883291282452,
+        "final_exc": -111.20155080750823,
+        "final_homo_lumo_note": "SCF convergence is a numerical stationary-point criterion; no global minimum theorem is claimed",
+        "init_guess": "atom",
+        "max_cycle": 150
+      },
+      "electronic_structure_method": "UKS/PBE/def2-SVP, conventional incore two-electron integrals",
+      "energy_hartree": -2527.094377222652,
+      "h_height_angstrom": 0.9,
+      "height_provenance": "OPERATOR: lower endpoint of the coarse scan requested for this mission",
+      "method": "UKS-PBE",
+      "multiplicity_2Splus1": 8,
+      "scan_key": "Fe2H|spin2S=7|h=0.900000",
+      "species": "Fe2H",
+      "spin_2S": 7,
+      "spin_contamination_delta": 0.14496776041679738,
+      "spin_square": 15.894967760416797,
+      "spin_square_expected": 15.75,
+      "walltime_seconds": 144.76746502699098
+    },
+    {
+      "converged": true,
+      "diagnostics": {
+        "attempts": [
+          {
+            "converged": true,
+            "energy_hartree": -2527.104438612271,
+            "strategy": "incore atomic guess with dynamic level shift"
+          }
+        ],
+        "conv_tol": 1e-08,
+        "conv_tol_grad": 0.001,
+        "direct_scf": false,
+        "final_coul": 1237.5689516867421,
+        "final_e1": -3814.1985557405437,
+        "final_e2": 1126.3968125336567,
+        "final_exc": -111.17213915308558,
+        "final_homo_lumo_note": "SCF convergence is a numerical stationary-point criterion; no global minimum theorem is claimed",
+        "init_guess": "atom",
+        "max_cycle": 150
+      },
+      "electronic_structure_method": "UKS/PBE/def2-SVP, conventional incore two-electron integrals",
+      "energy_hartree": -2527.104438612271,
+      "h_height_angstrom": 1.1,
+      "height_provenance": "OPERATOR: midpoint of the coarse scan requested for this mission; also qpipe's previously undocumented value",
+      "method": "UKS-PBE",
+      "multiplicity_2Splus1": 8,
+      "reuse_note": "reused from spin_scan.json because it is exactly the same method, geometry, and spin",
+      "scan_key": "Fe2H|spin2S=7|h=1.100000",
+      "species": "Fe2H",
+      "spin_2S": 7,
+      "spin_contamination_delta": 0.17548972749106895,
+      "spin_square": 15.925489727491069,
+      "spin_square_expected": 15.75,
+      "stability": {
+        "status": "not_run_during_scan"
+      },
+      "walltime_seconds": 45.97489289601799
+    },
+    {
+      "converged": false,
+      "diagnostics": {
+        "attempts": [
+          {
+            "converged": false,
+            "energy_hartree": -2527.099715486401,
+            "strategy": "incore atomic guess with dynamic level shift"
+          },
+          {
+            "converged": false,
+            "energy_hartree": -2527.099699974042,
+            "strategy": "incore fixed level shift plus damping fallback"
+          }
+        ],
+        "conv_tol": 1e-08,
+        "conv_tol_grad": 0.001,
+        "direct_scf": false,
+        "final_coul": 1236.2610258597092,
+        "final_e1": -3811.627269371797,
+        "final_e2": 1125.1124282403794,
+        "final_exc": -111.14859761932988,
+        "final_homo_lumo_note": "SCF convergence is a numerical stationary-point criterion; no global minimum theorem is claimed",
+        "init_guess": "atom",
+        "max_cycle": 150
+      },
+      "electronic_structure_method": "UKS/PBE/def2-SVP, conventional incore two-electron integrals",
+      "energy_hartree": -2527.099699974042,
+      "h_height_angstrom": 1.3,
+      "height_provenance": "OPERATOR: upper endpoint of the coarse scan requested for this mission",
+      "method": "UKS-PBE",
+      "multiplicity_2Splus1": 8,
+      "scan_key": "Fe2H|spin2S=7|h=1.300000",
+      "species": "Fe2H",
+      "spin_2S": 7,
+      "spin_contamination_delta": 0.23450297422766653,
+      "spin_square": 15.984502974227667,
+      "spin_square_expected": 15.75,
+      "walltime_seconds": 76.81554408697411
+    }
+  ],
+  "memory_after_latest_point": {
+    "ru_maxrss_kib_linux": 410120,
+    "tracemalloc_current_bytes": 10615679,
+    "tracemalloc_peak_bytes": 210824051
+  },
+  "memory_at_completion": {
+    "ru_maxrss_kib_linux": 410120,
+    "tracemalloc_current_bytes": 10624071,
+    "tracemalloc_peak_bytes": 210824051
+  },
+  "molecular_constants": {
+    "basis_set": "def2-svp",
+    "dft_grid_level": 3,
+    "dft_xc": "pbe",
+    "fe_fe_distance_angstrom": 2.4823752174077147,
+    "fe_fe_distance_derivation": "DERIVED: a*sqrt(3)/2 for nearest neighbours in a bcc lattice",
+    "fe_lattice_constant_angstrom": 2.8664,
+    "fe_lattice_constant_provenance": "MEASURED: alpha-Fe lattice constant at 25 C reported by National Bureau of Standards Circular 539, Volume IV (1955), alpha-iron powder-pattern entry; independent values clustered around 2.8664 Angstrom; PDF located at https://nvlpubs.nist.gov/nistpubs/Legacy/circ/nbscircular539v4.pdf",
+    "h2_bond_length_angstrom": 0.7414,
+    "h2_bond_length_provenance": "MEASURED: NIST CCCBDB experimental geometry for H2, Cartesian coordinate separation 0.7414 Angstrom, equilibrium reference rHH=0.741 Angstrom from Huber and Herzberg (1979), DOI 10.1007/978-1-4757-0961-2; CCCBDB page https://cccbdb.nist.gov/exp2x.asp?casno=1333740",
+    "pyscf_max_memory_mb": 3500,
+    "pyscf_threads": 4,
+    "scf_conv_tol_grad": 0.001,
+    "scf_conv_tol_grad_provenance": "ASSUMED: numerical convergence-aid for open-shell Fe clusters; final energy uncertainty is estimated from the final energy step rather than interpreted as a physical error bar.",
+    "scf_conv_tol_hartree": 1e-08,
+    "scf_conv_tol_hartree_provenance": "ASSUMED: tight enough that residual SCF energy noise is far below the milli-Hartree reporting scale; used with a looser gradient criterion because Fe clusters show small-amplitude gradient oscillations."
+  },
+  "reference_height_angstrom": 1.1,
+  "scan_type": "coarse three-point single-point scan, not a geometry relaxation",
+  "selected": {
+    "converged": true,
+    "diagnostics": {
+      "attempts": [
+        {
+          "converged": true,
+          "energy_hartree": -2527.104438612271,
+          "strategy": "incore atomic guess with dynamic level shift"
+        }
+      ],
+      "conv_tol": 1e-08,
+      "conv_tol_grad": 0.001,
+      "direct_scf": false,
+      "final_coul": 1237.5689516867421,
+      "final_e1": -3814.1985557405437,
+      "final_e2": 1126.3968125336567,
+      "final_exc": -111.17213915308558,
+      "final_homo_lumo_note": "SCF convergence is a numerical stationary-point criterion; no global minimum theorem is claimed",
+      "init_guess": "atom",
+      "max_cycle": 150
+    },
+    "electronic_structure_method": "UKS/PBE/def2-SVP, conventional incore two-electron integrals",
+    "energy_hartree": -2527.104438612271,
+    "h_height_angstrom": 1.1,
+    "height_provenance": "OPERATOR: midpoint of the coarse scan requested for this mission; also qpipe's previously undocumented value",
+    "method": "UKS-PBE",
+    "multiplicity_2Splus1": 8,
+    "reuse_note": "reused from spin_scan.json because it is exactly the same method, geometry, and spin",
+    "scan_key": "Fe2H|spin2S=7|h=1.100000",
+    "selection_rule": "lowest energy among converged scan points",
+    "species": "Fe2H",
+    "spin_2S": 7,
+    "spin_contamination_delta": 0.17548972749106895,
+    "spin_square": 15.925489727491069,
+    "spin_square_expected": 15.75,
+    "stability": {
+      "status": "not_run_during_scan"
+    },
+    "walltime_seconds": 45.97489289601799
+  },
+  "selected_height_is_grid_boundary": false,
+  "spin_2s_fixed_from_reference_spin_scan": 7,
+  "updated_utc": "2026-12-03T06:09:16Z",
+  "walltime_seconds_this_invocation": 222.38477093505207,
+  "workflow_version": "1.0.0-audit"
+}

@@ -3,6 +3,13 @@
 
 ## Slide order & narrative arc (10 slides, ~6 minutes)
 
+### 0. chart0_problem.png — opening slide: the problem itself
+SHOW: pipeline cross-section with pre-existing defect + the threat chain to operator decisions.
+SAY: "Hydrogen accelerates fatigue crack growth an order of magnitude; corrosion defects
+already populate these lines; and every decision — blend, reassessment, inspection — is made
+with sparse indirect evidence about what is happening inside the steel."
+NUMBER: ~10x fatigue acceleration (ASME CC2938 design curves).
+
 ### 1. chart12_pipeline.png — "We asked a different question"
 SHOW: the full evidence-gated pipeline.
 SAY: "Everyone asks 'what can quantum compute?' We inverted it: propagate every
