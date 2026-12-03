@@ -32,7 +32,7 @@ ax.annotate("", xy=(fail_day, det_depth), xytext=(det_time, det_depth),
 ax.text((det_time+fail_day)/2, det_depth+0.03, f"median lead time\n{lead:.0f} days  (need ≥ 90)", color=GREEN, ha="center", fontsize=12, weight="bold")
 ax.set_xlabel("days in service (100% H2, R=0.5, 200 bar — hostile storage cycle)")
 ax.set_ylabel("crack depth fraction a/t"); ax.set_ylim(0.2, 0.85)
-ax.set_title("Sensor-to-decision demo: passive magnetic monitoring detects growth years ahead", weight="bold")
+ax.set_title("Sensor-to-decision demo: magnetic monitoring detects crack growth early", weight="bold")
 ax.legend(loc="upper left", facecolor=DARK, edgecolor="#57606a")
 fig.tight_layout(); fig.savefig(OUT/"chart8_integration_demo.png", dpi=160); plt.close(fig)
 

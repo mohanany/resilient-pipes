@@ -114,7 +114,7 @@ fig, ax = plt.subplots(figsize=(11, 5.6))
 standoff = np.logspace(0, 2.1, 300)  # mm
 upper = 25.0 * (2.0 / standoff) ** 3   # uT, anchored at 25 uT max at 2 mm
 lower = 1.0 * (2.0 / standoff) ** 3
-ax.fill_between(standoff, lower, upper, color=CYAN, alpha=0.30, zorder=2, label="passive SMFL signal band (cubic falloff)")
+ax.fill_between(standoff, lower, upper, color=CYAN, alpha=0.30, zorder=2)
 ax.axhline(0.5, color=RED, ls="--", lw=2, zorder=3)
 ax.text(1.15, 0.62, "classical MMM floor 0.5 µT", color=RED, fontsize=12)
 ax.axhline(1e-6, color=GREEN, ls="--", lw=2, zorder=3)
@@ -124,7 +124,7 @@ ax.text(11, 40, "quantum-only regime:\nclassical fails, quantum survives", color
 ax.set_xscale("log"); ax.set_yscale("log")
 ax.set_xlabel("standoff distance (mm)"); ax.set_ylabel("magnetic signal (µT, log scale)")
 ax.set_title("The passive niche: coating thickness alone exceeds the classical floor")
-ax.legend(frameon=False, loc="lower left", fontsize=11)
+ax.text(1.35, 1.2e-4, "passive SMFL signal band (cubic falloff)", color="#0e7c7b", fontsize=11)
 ax.grid(True, which="both", zorder=0)
 savefig(fig, "chart4_passive_niche.png")
 
