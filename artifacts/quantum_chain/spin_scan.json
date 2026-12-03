@@ -125,12 +125,133 @@
         "status": "not_run_during_scan"
       },
       "walltime_seconds": 118.63100731401937
+    },
+    {
+      "converged": true,
+      "diagnostics": {
+        "attempts": [
+          {
+            "converged": true,
+            "energy_hartree": -2527.104438612271,
+            "strategy": "incore atomic guess with dynamic level shift"
+          }
+        ],
+        "conv_tol": 1e-08,
+        "conv_tol_grad": 0.001,
+        "direct_scf": false,
+        "final_coul": 1237.5689516867421,
+        "final_e1": -3814.1985557405437,
+        "final_e2": 1126.3968125336567,
+        "final_exc": -111.17213915308558,
+        "final_homo_lumo_note": "SCF convergence is a numerical stationary-point criterion; no global minimum theorem is claimed",
+        "init_guess": "atom",
+        "max_cycle": 150
+      },
+      "electronic_structure_method": "UKS/PBE/def2-SVP, conventional incore two-electron integrals",
+      "energy_hartree": -2527.104438612271,
+      "h_height_angstrom": 1.1,
+      "method": "UKS-PBE",
+      "multiplicity_2Splus1": 8,
+      "scan_key": "Fe2H|spin2S=7|h=1.100000",
+      "species": "Fe2H",
+      "spin_2S": 7,
+      "spin_contamination_delta": 0.17548972749106895,
+      "spin_square": 15.925489727491069,
+      "spin_square_expected": 15.75,
+      "stability": {
+        "status": "not_run_during_scan"
+      },
+      "walltime_seconds": 45.97489289601799
+    },
+    {
+      "converged": false,
+      "diagnostics": {
+        "attempts": [
+          {
+            "converged": false,
+            "energy_hartree": -2527.0865598593778,
+            "strategy": "incore atomic guess with dynamic level shift"
+          },
+          {
+            "converged": false,
+            "energy_hartree": -2527.0865255432363,
+            "strategy": "incore fixed level shift plus damping fallback"
+          }
+        ],
+        "conv_tol": 1e-08,
+        "conv_tol_grad": 0.001,
+        "direct_scf": false,
+        "final_coul": 1235.100770404656,
+        "final_e1": -3811.7357970740413,
+        "final_e2": 1123.951966936189,
+        "final_exc": -111.14880346846716,
+        "final_homo_lumo_note": "SCF convergence is a numerical stationary-point criterion; no global minimum theorem is claimed",
+        "init_guess": "atom",
+        "max_cycle": 150
+      },
+      "electronic_structure_method": "UKS/PBE/def2-SVP, conventional incore two-electron integrals",
+      "energy_hartree": -2527.0865255432363,
+      "h_height_angstrom": 1.1,
+      "method": "UKS-PBE",
+      "multiplicity_2Splus1": 10,
+      "scan_key": "Fe2H|spin2S=9|h=1.100000",
+      "species": "Fe2H",
+      "spin_2S": 9,
+      "spin_contamination_delta": 0.029266532829083758,
+      "spin_square": 24.779266532829084,
+      "spin_square_expected": 24.75,
+      "stability": {
+        "status": "not_run_during_scan"
+      },
+      "walltime_seconds": 60.827435777988285
+    },
+    {
+      "converged": false,
+      "diagnostics": {
+        "attempts": [
+          {
+            "converged": false,
+            "energy_hartree": -2518.6607887921214,
+            "strategy": "incore atomic guess with dynamic level shift"
+          },
+          {
+            "converged": false,
+            "energy_hartree": -2501.267148687243,
+            "strategy": "incore fixed level shift plus damping fallback"
+          }
+        ],
+        "conv_tol": 1e-08,
+        "conv_tol_grad": 0.001,
+        "direct_scf": false,
+        "final_coul": 1228.3655127874172,
+        "final_e1": -3763.088844607565,
+        "final_e2": 1117.7162472055245,
+        "final_exc": -110.64926558189276,
+        "final_homo_lumo_note": "SCF convergence is a numerical stationary-point criterion; no global minimum theorem is claimed",
+        "init_guess": "atom",
+        "max_cycle": 150
+      },
+      "electronic_structure_method": "UKS/PBE/def2-SVP, conventional incore two-electron integrals",
+      "energy_hartree": -2501.267148687243,
+      "h_height_angstrom": 1.1,
+      "method": "UKS-PBE",
+      "multiplicity_2Splus1": 1,
+      "scan_key": "Fe2|spin2S=0|h=1.100000",
+      "species": "Fe2",
+      "spin_2S": 0,
+      "spin_contamination_delta": 0.5571055342636555,
+      "spin_square": 0.5571055342636555,
+      "spin_square_expected": 0.0,
+      "stability": {
+        "status": "not_run_during_scan"
+      },
+      "walltime_seconds": 129.6225048719789
     }
   ],
   "h_height_angstrom": 1.1,
   "memory_after_latest_point": {
     "ru_maxrss_kib_linux": 410120,
-    "tracemalloc_current_bytes": 57039821,
+    "tracemalloc_current_bytes": 45196094,
     "tracemalloc_peak_bytes": 210810930
   },
   "molecular_constants": {
@@ -151,6 +272,6 @@
     "scf_conv_tol_hartree_provenance": "ASSUMED: tight enough that residual SCF energy noise is far below the milli-Hartree reporting scale; used with a looser gradient criterion because Fe clusters show small-amplitude gradient oscillations."
   },
   "scan_type": "UKS/PBE single points at fixed geometry",
-  "updated_utc": "2026-12-03T05:53:32Z",
+  "updated_utc": "2026-12-03T05:57:29Z",
   "workflow_version": "1.0.0-audit"
 }
