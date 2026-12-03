@@ -9,13 +9,14 @@ Quantum **computing** for hydrogen-passivation corrosion chemistry is **refuted*
 as a contribution for this problem on sensitivity evidence: the candidate molecular
 uncertainty (z_pass, factor ~60) does not flip any engineering verdict at any
 realistic service frequency including compressor-ripple regimes, because required
-inhibiting oxygen stays orders of magnitude below any plausible contamination at
+inhibiting oxygen stays below the documented plausible-contamination band at
 both uncertainty bounds — and the residual low-frequency physics gap is a
 measurement gap, not a computation gap. Quantum **sensing** is **conditionally
 supported** in a specific niche: passive magnetic monitoring of already-identified
 critical locations at long standoff or through coatings, where classical methods
-physically fail (coil insensitivity at mHz-Hz, MMM noise floors exceeded beyond
-~20 mm standoff). It is honestly **not supported** as a general replacement for
+physically fail (coil insensitivity at mHz-Hz, passive signals falling below the MMM floor
+at about 5-10 mm standoff in the corrected passive-SMFL table). It is honestly
+**not supported** as a general replacement for
 active inspection, where classical lift-off compensation already achieves 2-3%
 depth error in laboratory conditions and permanent UT arrays trend depth at
 0.025 mm accuracy.
@@ -24,14 +25,14 @@ depth error in laboratory conditions and permanent UT arrays trend depth at
 
 | link | evidence | status |
 |---|---|---|
-| HELPR crack evolution | reproduces published IPC2024-134173 life prediction at ratio 0.991; measured life 636 vs predicted 344 cycles confirms conservatism | supported |
+| HELPR crack evolution | reproduces published IPC2024-134173 life prediction at ratio 0.991; measured life 636 vs predicted 343.8 cycles confirms conservatism | supported |
 | Modified B31G burst model | reproduces independent industry worked example at 0.012% deviation; analytic limits exact | supported |
-| PHMSA exposure normalization | mileage validated within 0.2-0.5% of published national table; corrosion rates 0.033-0.103 per 1000 mile-years | supported |
-| z_pass sensitivity inversion | required O2 for inhibition: 1e-4 to 2e-3 vppm band across z=0.1-6 at daily cycling — both bounds below contamination levels | supported |
+| PHMSA exposure normalization | mileage validated within 0.2-0.5% of published national table for 2022-2024; 2019/2021 deviations up to 1.8% documented; corrosion rates 0.033-0.103 per 1000 mile-years | supported |
+| z_pass sensitivity inversion | critical O2 for inhibition spans 2.733e-6 to 9.902e-4 vppm across the tested z=0.1-6 endpoints and service-frequency cases — below the documented plausible-contamination band | supported |
 | defect-depth sensitivity | +/-10% wall sizing swings fatigue life by factor 1.97 (HELPR); corrosion margin swings ~10% pressure / ~25% life-scale | supported |
 | NV Ramsey quantum simulation | qubit-level protocol on local qiskit simulator, fringe physics verified; idealized single-center floor 164 pT/sqrt(Hz) | supported (idealized) |
 | magnetic forward model | parametric anchored cubic falloff; naive dipole model refuted and corrected in-document | partially supported |
-| operator value | sizing improvement +/-10%t -> +/-2.5%t extends reassessment interval 3.2 years in reference scenario | partially supported (assumption-dependent) |
+| operator value | sizing improvement +/-10%t -> +/-2.5%t extends reassessment interval 3.18 years in reference scenario | partially supported (assumption-dependent) |
 
 ## Honest negative evidence (first-class per constitution)
 
@@ -65,3 +66,23 @@ load-bearing number traces to an acceptance test or a primary-source constant.
 - Independent research-integrity-auditor pass (recommended next step)
 - Real NV readout noise simulation (contrast + photon collection) beyond the
   idealized qubit-level demonstration
+
+## Postscript — 2026-12-03 execution completion
+
+Three artifacts postdate the 2026-12-02 report body and are now part of the
+mission evidence base:
+
+1. The sensor-to-decision integration demo executed end to end. Its nominal
+   idealized reference case reports median lead time 382.4477 days against an
+   assumed 90-day intervention requirement (`artifacts/integration/integration_demo_result.json`).
+2. The Ramsey scan executed on the zero-priced qBraid `qir-sv` cloud simulator
+   with 10 scan points at 2000 shots each, zero total cost, and maximum
+   cloud-vs-ideal probability deviation 0.005526
+   (`artifacts/qbraid/ramsey_qbraid_job.json`).
+3. The quantum chemistry chain completed with explicit provenance: scan-selected
+   Fe2 2S=4, scan-consistent PBE positive binding affinity 1.854614948 eV,
+   statevector VQE error 0.0004386 mHa, and ideal finite-shot measurement error
+   10.4459 mHa (`artifacts/quantum_chain/`).
+
+These completions strengthen artifact provenance but do not change the verdicts.
+The README and SUBMISSION documents are the current front-door summaries.

@@ -31,8 +31,8 @@
 
 | القطعة | النتيجة المتحققة |
 |---|---|
-| بيانات PHMSA مطبعة بالتعرض | معدلات تآكل 0.033-0.103 لكل 1000 ميل-سنة؛ المسافة المحسوبة تطابق الجدول الوطني بـ0.2-0.5% |
-| محرك HELPR لنمو الشق | إعادة إنتاج رقم ورقة IPC2024-134173 بنسبة **0.991**؛ التحفظ المنشور مؤكد (344 متوقعة مقابل 636 مقاسة) |
+| بيانات PHMSA مطبعة بالتعرض | معدلات تآكل 0.033-0.103 لكل 1000 ميل-سنة؛ المسافة المحسوبة تطابق الجدول الوطني بـ0.2-0.5% لسنوات 2022-2024 (مع انحراف موثق حتى 1.8% في 2019/2021) |
+| محرك HELPR لنمو الشق | إعادة إنتاج رقم ورقة IPC2024-134173 بنسبة **0.991**؛ التحفظ المنشور مؤكد (343.8 متوقعة مقابل 636 مقاسة) |
 | معادلة B31G المعدلة | تطابق مثال صناعي منشور بانحراف **0.012%**؛ الحد التحليلي الخالٍ من العيب دقيق تمامًا |
 | معادلة تخميل Somerday | إعادة اشتقاق الثابت الفيزيائي بانحراف 0.6%؛ كل نقاط الجدول المرجعي مطابقة |
 
@@ -41,7 +41,7 @@
 المرشح الأول: حوسبة كمومية لكيمياء تخميل الأكسجين (z_pass). بدل بناء الدائرة،
 **عكسنا السؤال**: هل عدم اليقين الكيميائي يقلب قرارًا هندسيًا أصلًا؟
 
-الجواب الكمي: تركيز O₂ الحرج ينهار إلى 10⁻⁴–10⁻⁷ vppm عبر كل أنظمة التشغيل
+الجواب الكمي: تركيز O₂ الحرج يقع في النطاق 2.7×10⁻⁶–9.9×10⁻⁴ vppm عبر أنظمة التشغيل المختبرة
 (تخزين يومي، تخزين سريع، نقل بطيء، وحتى تموج ضاغط 0.01 Hz) — أي أدنى بمراتب
 من التلوث الواقعي. **الحكم لا ينقلب مهما كانت دقة الحساب الكمومي — مرفوض.**
 
@@ -69,8 +69,8 @@
 
 | البيئة | عمر ضحل | اسمي | عميق | النسبة |
 |---|---|---|---|---|
-| هيدروجين | 456 | 344 | 232 | 1.965 |
-| هواء | 15524 | 11941 | 8107 | 1.915 |
+| هيدروجين | 456.2 | 343.8 | 232.2 | 1.965 |
+| هواء | 15523.6 | 11941.1 | 8106.6 | 1.915 |
 
 عامل التضخيم **1.026 ≈ 1** — الحساسية النسبية للعمق هندسية مشتركة لا بيئية.
 وثّقناها نتيجة سلبية بدل دفنها. لكن الحجة الباقية: العمر المطلق في الهيدروجين
@@ -130,7 +130,7 @@
 ## المرحلة الثامنة: قيمة المشغّل
 
 تحسين دقة القياس من ±10% إلى ±2.5% من سماكة الجدار يمدد فترة إعادة التقييم
-**+3.2 سنة** في السيناريو المرجعي (نمو 0.3 مم/سنة، عمق حرج 7.0 مم). قيد صادق:
+**+3.18 سنة** في السيناريو المرجعي (نمو 0.3 مم/سنة، عمق حرج 7.0 مم). قيد صادق:
 حساب محدد، وأدبيات VoI الاحتمالية (IPC2018-78423) أقوى منه — معلن في الوثيقة.
 
 ## المرحلة التاسعة: التدقيق الذاتي — اصطياد أخطائنا قبل المحكّم
@@ -182,3 +182,25 @@
 
 *ملاحظة: هذا الملف ملخص عربي للرحلة؛ الوثيقة الرسمية للتحكيم بالإنجليزية في
 SUBMISSION.md، وكل رقم فيها يقود إلى اختبار قبول أو مصدر أولي.*
+
+## English status addendum — 2026-12-03
+
+Three execution artifacts were completed after the main journey text above was
+written:
+
+1. The sensor-to-decision integration demo now runs end to end. In the nominal
+   idealized reference case it reports median lead time 382.4477 days against an
+   assumed 90-day intervention requirement (`artifacts/integration/integration_demo_result.json`).
+2. The Ramsey scan was executed on the zero-priced qBraid `qir-sv` cloud
+   simulator: 10 scan points at 2000 shots each, total cost 0 qBraid credits,
+   maximum cloud-vs-ideal probability deviation 0.005526
+   (`artifacts/qbraid/ramsey_qbraid_job.json`).
+3. The quantum chemistry chain was completed with explicit provenance. The scan
+   selects Fe2 2S=4 as the lowest converged scanned stationary point rather than
+   the archived hard-coded 2S=6; the scan-consistent PBE positive binding
+   affinity is 1.854614948 eV; statevector VQE error is 0.0004386 mHa; ideal
+   finite-shot measurement error is 10.4459 mHa (`artifacts/quantum_chain/`).
+
+These additions do not change the verdicts: quantum computing remains refuted
+for the integrity decisions, and quantum sensing remains conditionally supported
+only in the passive low-frequency niche.

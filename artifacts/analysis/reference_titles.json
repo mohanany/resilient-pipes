@@ -1,0 +1,32 @@
+{
+ "10.1016/j.actamat.2013.07.001": {
+  "title": "Elucidating the variables affecting accelerated fatigue crack growth of steels in hydrogen gas with low oxygen concentrations",
+  "year": 2013,
+  "venue": "Acta Materialia"
+ },
+ "10.1002/qua.24633": {
+  "title": "Effect of hydrogen gas impurities on the hydrogen dissociation on iron surface",
+  "year": 2014,
+  "venue": "International Journal of Quantum Chemistry"
+ },
+ "10.1016/j.ijhydene.2018.06.064": {
+  "title": "Hydrogen related degradation in pipeline steel: A\u00a0review",
+  "year": 2018,
+  "venue": "International Journal of Hydrogen Energy"
+ },
+ "10.1039/D3CP05167F": {
+  "title": "Quantum hardware calculations of the activation and dissociation of nitrogen on iron clusters and surfaces",
+  "year": 2024,
+  "venue": "Physical Chemistry Chemical Physics"
+ },
+ "10.1103/RevModPhys.92.015004": {
+  "title": "Sensitivity optimization for NV-diamond magnetometry",
+  "year": 2020,
+  "venue": "Reviews of Modern Physics"
+ },
+ "10.1016/j.jpse.2026.100635": {
+  "title": "Integrity assessment of hydrogen-blended natural gas pipelines with realistic corrosion: A refined finite element modeling method based on 3D scanning",
+  "year": 2026,
+  "venue": "Journal of Pipeline Science and Engineering"
+ }
+}

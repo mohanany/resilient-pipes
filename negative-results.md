@@ -107,6 +107,15 @@ artifacts/analysis/validate_phmsa_mileage.py + phmsa_corrosion_rates.py:
 - Caveats recorded in artifacts/analysis/phmsa_corrosion_rates.json: numerator
   includes gathering/UNGS incidents (rate slightly biased up); pre-2022 gathering
   exposure under-reported; transmission-only is the consistent baseline.
+- Validation-artifact caveat added 2026-12-03: `phmsa_mileage_validation.json`
+  is internally inconsistent. Every yearly entry contains a column-detection
+  error, yet the top-level `validation_passed` is true because the script applies
+  `all()` only to entries containing `within_1pct`; with zero successful entries
+  the test passes vacuously. The mileage-agreement statement therefore relies on
+  direct comparison of the exposure totals in `phmsa_corrosion_rates.json` with
+  the published reference constants embedded in `validate_phmsa_mileage.py`, not
+  on the artifact's `validation_passed` flag. Source and artifact were left
+  unchanged under the documentation-only constraint.
 
 
 ## Session data acquisitions (2026-12-02)
@@ -190,3 +199,40 @@ spectrum — evidence-first revision, exactly as the framework intends.
    with INTERNALERROR. Restructured into pytest test functions with the
    acceptance runner preserved under `__main__`. Root pytest is now green:
    24 passed.
+
+## 2026-12-03 — quantum-chain completion caveats preserved
+
+1. **Archived spin input was not reproducible as written.** The qpipe archive
+   hard-coded Fe2 2S=6 without a spin-scan artifact. The fresh scan in
+   `artifacts/quantum_chain/spin_scan.json` selects Fe2 2S=4 as the lowest
+   **converged** scanned stationary point; several other spin points, including
+   the archived Fe2 2S=6 point, did not report SCF convergence. This is evidence
+   against silently reusing the archived input, not proof of a global SCF ground
+   state.
+2. **Finite-shot measurement noise is large relative to chemical accuracy.**
+   The Fe2H statevector UCCSD-VQE result is 0.0004386 mHa from the exact
+   frozen-SOMO active-space energy, but ideal grouped finite-shot measurement at
+   4096 shots/group over 56 groups is 10.4459 mHa from the statevector energy
+   (`artifacts/quantum_chain/vqe_local_result.json`). This measurement-cost
+   evidence reinforces, but is not the basis of, the decision-level quantum
+   computing refutation.
+3. **Integration artifact field-name caveat.** In
+   `artifacts/integration/integration_demo_result.json`, the field named
+   `false_alarm_rate_validated` contains 3.490580546464209 and therefore cannot
+   be a probability. Inspection of `src/integration/run_demo.py` shows that it
+   receives the threshold multiplier returned by the calibration helper; the
+   calibrated Tesla threshold is separately recorded as
+   `detection_threshold_tesla`. The integration headline numbers do not depend
+   on interpreting the misnamed field as a probability. Separately, comments in
+   `src/integration/case_definition.py` describe sensitivity scans, but the
+   committed `integration_demo_result.json` contains only the nominal case; no
+   sensitivity-scan output artifact was found. The source and artifacts were
+   left unchanged under the documentation-only constraint.
+4. **Ramsey artifact context fields predate the passive-regime correction.**
+   `artifacts/stageG/nv_ramsey_result.json` still contains a
+   `requirement_context` field band of 8-80 microT at 10 mm standoff inherited
+   before the active/passive regime correction. Those context numbers must not
+   be reused; the corrected passive-SMFL interpretation is in
+   `artifacts/stageG/gate-verdict.md`. The measured Ramsey sensitivity floor and
+   shot protocol in the same JSON are unaffected because they depend only on the
+   simulated scan, slope, shots, evolution time, and visibility model.

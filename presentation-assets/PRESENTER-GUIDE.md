@@ -1,7 +1,7 @@
 # Presenter guide — Resilient Pipes (qBraid/GTI hackathon)
 # Every chart: what it shows, what to say, the one number to remember.
 
-## Slide order & narrative arc (10 slides, ~6 minutes)
+## Slide order & narrative arc (11 slides including the opening frame, ~6 minutes)
 
 ### 0. chart0_problem.png — opening slide: the problem itself
 SHOW: pipeline cross-section with pre-existing defect + the threat chain to operator decisions.
@@ -50,8 +50,8 @@ signal — quasi-static stray fields are where the information lives. Passive, n
 ### 7. chart8_integration_demo.png — THE HEADLINE (spend most time here)
 SHOW: crack depth vs days, detection point, lead-time arrow.
 SAY: "The complete chain, executable: crack grows under a hostile hydrogen storage
-cycle; a passive magnetic monitor at the validated noise floor detects growth and
-the operator gets years of warning. This is the sensor-to-decision demo, run end-to-end."
+cycle; a passive magnetic monitor at the idealized simulated noise floor detects growth and
+the operator gets more than a year of warning in the nominal case. This is the sensor-to-decision demo, run end-to-end."
 NUMBER: median lead time 382 days vs 90-day intervention requirement — 4.2x margin.
 
 ### 8. chart9_detection_stats.png — "and it is statistics, not a single lucky run"

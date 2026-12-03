@@ -34,7 +34,8 @@ ASSUMPTION-LOADED (the user's "weak, just hypotheses" — accurate):
 VERIFIED REAL:
 - HELPR crack-evolution chain validated at reproduction ratio 0.991 vs published.
 - Modified B31G validated at 0.012% vs independent worked example.
-- PHMSA exposure-normalized corrosion rates (mileage validated within 0.5%).
+- PHMSA exposure-normalized corrosion rates (mileage validated within 0.5% for
+  2022-2024; larger 2019/2021 deviations documented as snapshot-timing artifacts).
 - z_pass decision-relevance test: inversion of the passivation model showing
   chemical uncertainty does NOT flip any engineering verdict. Method not found
   in literature (search-limited claim).
@@ -75,8 +76,10 @@ Candidate 1 — quantum COMPUTING for trap binding energies E_b (qpipe chain):
     and must be stated honestly.
 
 Candidate 2 — quantum SENSING for passive monitoring (resilient-pipes chain):
-  Gate A passed conditionally (quantum-only regime exists beyond ~20 mm standoff
-    in passive mode). Open: timescale-compression argument untested.
+  Gate A passed conditionally. The corrected passive-SMFL table places the
+    quantum-only onset at about 5-10 mm standoff, not the originally drafted
+    ~20 mm active-regime estimate; both figures are parametric, not finite-element.
+    Open: timescale-compression argument untested.
   Gate B hard: classical incumbents strong (UT arrays 0.025 mm, gPIMS, MFL
     compensation 2-3%). Niche narrow but real: passive, low-frequency,
     through-coating, continuous.

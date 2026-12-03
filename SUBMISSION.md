@@ -23,9 +23,10 @@ evaluated with one consistent measure:
    quantum noise reduction — but the advantage is modest and environment-dependent.
 
 Our deliverable is the map, the validated engineering chain that any quantum
-claim must connect to, real quantum artifacts for the surviving path, and — as
-far as we can determine — the first documented application of decision-relevance
-inversion to quantum technology assessment for infrastructure.
+claim must connect to, real quantum artifacts for the surviving path, an executed
+sensor-to-decision demonstration, and — as far as we can determine — the first
+documented application of decision-relevance inversion to quantum technology
+assessment for infrastructure.
 
 ---
 
@@ -42,8 +43,9 @@ quantified in official sources:
   reinspection intervals — flaws benign in natural gas service become
   life-limiting in hydrogen service.
 - PHMSA incident data (exposure-normalized by us, mileage validated within 0.5%
-  of the published national table): corrosion incident rates on transmission
-  pipelines run 0.03-0.10 per 1000 mile-years even before hydrogen service begins.
+  of the published national table for 2022-2024): exposure-normalized corrosion incident rates run
+  0.03-0.10 per 1000 transmission-mile-years even before hydrogen service begins
+  (numerator coverage caveat documented in the artifact).
 
 The integrity decisions that matter to an operator: allowable blend fraction,
 reassessment interval, remediation timing, operating pressure. Every quantum
@@ -80,8 +82,9 @@ real service frequencies?
 | daily storage cycling (2.3e-5 Hz) | 1.6e-4 vppm | 2.7e-6 vppm |
 | fastest compressor ripple (1e-2 Hz) | 9.9e-4 vppm | 1.7e-5 vppm |
 
-Both bounds lie orders of magnitude below any plausible oxygen contamination
-(0.01-5 vppm): the inhibition verdict is identical across the entire uncertainty
+Each bound is at least an order of magnitude below the lower end of the
+documented plausible oxygen-contamination band (0.01-5 vppm): the inhibition
+verdict is identical across the entire uncertainty
 band, in every service regime including compressor-station ripple. The factor-60
 molecular uncertainty is invisible to the engineering decision. *Refuted by
 Gate A.* The residual low-frequency physics gap is a measurement gap, not a
@@ -107,9 +110,18 @@ published practice: for existing assets, experiment already wins. *Refuted by
 Gate A and Gate B independently.* A quantum-computing niche survives in new-alloy
 design, outside the integrity-management scope of this challenge.
 
-(The computational machinery remains valid as a capability demonstration and is
-archived in inventory/ — it is honest evidence of what the methods can do, applied
-to a problem where they cannot matter.)
+The computational machinery was then re-executed under explicit provenance in
+`artifacts/quantum_chain/`, rather than left as an archived prototype. The fresh
+UKS/PBE spin scan finds Fe2 2S=4 as the lowest converged scanned stationary point,
+where the archived implementation had hard-coded Fe2 2S=6 without a scan artifact.
+At the scan-selected geometry the scan-consistent PBE positive binding affinity is
+1.854614948 eV. The eight-qubit statevector UCCSD-VQE run reproduces the exact
+frozen-SOMO active-space energy to 0.0004386 mHa, while ideal finite-shot grouped
+measurement with 4096 shots in each of 56 groups carries a 10.4459 mHa shot-noise
+error. These artifacts strengthen rather than weaken the refutation: the machinery
+was built, checked, and measured, and the integrity decision still does not flip.
+The result remains a capability demonstration applied to a problem where quantum
+accuracy cannot matter for existing-pipeline integrity management.
 
 ## 4. Quantum sensing: what survives
 
@@ -161,6 +173,15 @@ keeps unity coupling at DC. Conclusion, convergent with the literature
 spectrum; the correct quantum modality is continuous DC magnetometry
 (OPM-style or CW-NV) — exactly what the infrastructure literature deploys.
 
+The Ramsey scan was also executed through qBraid cloud infrastructure on the
+zero-priced `qbraid:qbraid:sim:qir-sv` state-vector simulator: 10 scan points,
+2000 shots per point, total cost 0 qBraid credits. The maximum absolute
+cloud-vs-ideal probability deviation was 0.005526, within the declared 0.02
+finite-shot tolerance, and all 10 job IDs were requeried as completed with zero
+cost (`artifacts/qbraid/ramsey_qbraid_job.json`,
+`artifacts/qbraid/ramsey_job_requery.json`). This verifies cloud execution and
+artifact accounting; it is not a hardware sensing demonstration.
+
 ### 4.3 Optical branch: reconnaissance verdict
 
 Squeezed-comb IR spectroscopy — the flagship quantum-enhanced gas sensing
@@ -180,11 +201,12 @@ primary-source constant:
 
 | link | evidence |
 |---|---|
-| HELPR fatigue crack evolution | reproduces the published IPC2024-134173 life prediction at ratio 0.991; measured test life 636 vs predicted 344 cycles confirms the published conservatism claim |
+| HELPR fatigue crack evolution | reproduces the published IPC2024-134173 life prediction at ratio 0.991; measured test life 636 vs predicted 343.8 cycles confirms the published conservatism claim |
 | Modified B31G corrosion burst | reproduces an independent industry worked example at 0.012% deviation; analytic defect-free limit exact |
-| PHMSA exposure normalization | computed transmission mileage within 0.2-0.5% of the published national table; corrosion rates 0.033-0.103 per 1000 mile-years (2018-2024) |
+| PHMSA exposure normalization | computed transmission mileage within 0.2-0.5% of the published national table for 2022-2024, with 2019/2021 deviations up to 1.8% documented as snapshot-timing artifacts; corrosion rates 0.033-0.103 per 1000 mile-years (2018-2024) |
 | depth-uncertainty sensitivity | ±10% wall sizing tolerance swings fatigue life by factor 1.97 (HELPR chain) and burst margin by ~10% (B31G chain) |
-| operator value of precision | sizing improvement ±10%→±2.5% wall extends the reassessment interval by 3.2 years in the reference corrosion scenario |
+| operator value of precision | sizing improvement ±10%→±2.5% wall extends the reassessment interval by 3.18 years in the reference corrosion scenario (`artifacts/stageH/operator_value.json`) |
+| sensor-to-decision integration demo | executed end to end; nominal idealized case gives median lead time 382.4477 days vs the assumed 90-day intervention requirement (`artifacts/integration/integration_demo_result.json`) |
 
 One refutation inside the chain itself, documented honestly: hydrogen does NOT
 amplify the relative value of sizing precision (amplification factor 1.026 ≈ 1) —
@@ -223,9 +245,10 @@ amplification.
 - The passive SMFL forward table is order-of-magnitude (anchored surface
   magnitude + parametric cubic falloff), not finite-element; field magnitudes
   in soil-covered, coated geometries need measurement anchoring.
-- The integration demo (simulated damage -> noisy sensor -> decision chain)
-  is specified but not executed before the submission deadline — stated
-  plainly, not implied as done.
+- The integration demo is now executed end to end, but it remains a nominal
+  simulation rather than field validation: it uses the idealized Ramsey noise
+  floor, a parametric standoff/falloff model, and an assumed calibrated
+  depth-to-magnetic-transfer law.
 - The optical branch is reconnaissance-level.
 
 ## 8. What we claim, precisely
@@ -241,9 +264,13 @@ invert the decision before building the device.
 ## Artifact index
 
 - `src/material_state/` — corrosion.py (validated B31G), passivation.py
-- `artifacts/analysis/acceptance/` — HELPR + B31G acceptance tests, all passing
+- `src/integration/` + `artifacts/integration/` — executed sensor-to-decision demo
+- `src/quantum_chain/` + `artifacts/quantum_chain/` — spin scan, scan-consistent binding-methods table, VQE verification, finite-shot measurement record, environment and walltimes
+- `artifacts/analysis/acceptance/` — HELPR + passivation acceptance tests, all passing
+- `artifacts/stageK/` — executable Modified B31G acceptance test
 - `artifacts/stageE/` — z_pass inversion, depth sensitivity, refutation test
 - `artifacts/stageG/` — Ramsey simulation + result, sensing gates
+- `artifacts/qbraid/` — qBraid device inventory and Ramsey cloud-job artifacts
 - `artifacts/stageH/` — operator value integration
 - `artifacts/analysis/` — PHMSA mileage validation + corrosion rates
 - `unified/` — FOUNDATION, APPROACH, verdicts, optical landscape

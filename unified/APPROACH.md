@@ -4,6 +4,14 @@ Date: 2026-12-02. Written after: (1) refuting quantum computing twice with evide
 (2) refuting the sizing-amplification framing, (3) searching the literature for each
 component before building it. Nothing in this document is built on sand.
 
+Status note added 2026-12-03: this file is preserved as the plan written before the
+final Stage G evidence was complete. Two forward-looking statements are now superseded:
+the dynamical-decoupling sensor-design branch was refuted for the mHz-Hz pipeline
+spectrum (`artifacts/stageG/dd_band_result.json` and `negative-results.md`), and the
+integrated decision demo has now been executed (`artifacts/integration/integration_demo_result.json`).
+The correct sensing modality identified by the evidence is continuous DC magnetometry,
+not pulsed dynamical decoupling.
+
 ## Design rule applied throughout
 
 Every component was checked against prior art before inclusion. Components already

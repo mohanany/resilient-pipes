@@ -26,6 +26,37 @@ can reduce that limit. A negative answer is an acceptable outcome.
 
 ## 3. What is not established
 
+The six items below are the open questions as written on 2026-12-01. They are
+retained here because this file is the approved plan. Execution status as of
+2026-12-03:
+
+1. Passivation-coverage uncertainty and engineering output — RESOLVED as a
+   decision-relevance question: the factor-60 z_pass uncertainty does not flip
+   the oxygen-inhibition verdict in the tested service regimes
+   (`artifacts/stageE/unified_sensitivity_result.json`,
+   `artifacts/stageE/gate-verdict.md`).
+2. DFT accuracy for passivation coverage or dissociation barrier — NO LONGER
+   DECISIVE for this mission: because the decision is invariant, quantum or
+   classical electronic-structure accuracy cannot change the integrity output.
+3. HELPR crack-growth life against an independent published result — ESTABLISHED:
+   reproduction ratio 0.991 against IPC2024-134173
+   (`artifacts/analysis/acceptance/ipc2024_life_validation_result.json`).
+4. Flaw-size versus material-state uncertainty — ESTABLISHED for the reference
+   cases: depth sizing produces the dominant operational sensitivity
+   (`artifacts/stageE/defect_depth_sensitivity_result.json`,
+   `artifacts/stageE/unified_sensitivity_result.json`).
+5. Corrosion scope — EXECUTED at the acceptance-test and operator-value level:
+   Modified B31G reproduction, PHMSA exposure rates, and reassessment-interval
+   value artifacts exist under `artifacts/stageK/`, `artifacts/analysis/`, and
+   `artifacts/stageH/`.
+6. Exposure-normalized corrosion rate — COMPUTED:
+   `artifacts/analysis/phmsa_corrosion_rates.json` records corrosion incident
+   rates of 0.0333-0.1034 per 1000 transmission-mile-years for 2018-2024, with
+   the numerator-coverage caveat that the incident file also includes gathering
+   and UNGS rows.
+
+Original 2026-12-01 open-question list:
+
 1. Whether the uncertainty in the passivation coverage changes an engineering output.
 2. Whether DFT is insufficiently accurate for that coverage or for the dissociation barrier.
 3. Whether HELPR crack-growth life (not only Kmax) matches an independent published result.
