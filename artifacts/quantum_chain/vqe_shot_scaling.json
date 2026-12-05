@@ -1,0 +1,26 @@
+{
+ "artifact_type": "vqe_shot_noise_scaling",
+ "measured": {
+  "error_mha": 10.4459,
+  "shots_per_group": 4096,
+  "groups": 56
+ },
+ "scaling_law": "error_mha = K / sqrt(shots_per_group); K = 668.5 mHa*sqrt(shots)",
+ "shots_needed_for_targets": {
+  "1.6_mHa": {
+   "shots_per_group": 174587,
+   "total_measurements_x56_groups": 9776868,
+   "vs_baseline_4096_factor": 42.6
+  },
+  "1.0_mHa": {
+   "shots_per_group": 446943,
+   "total_measurements_x56_groups": 25028781,
+   "vs_baseline_4096_factor": 109.1
+  },
+  "0.1_mHa": {
+   "shots_per_group": 44694252,
+   "total_measurements_x56_groups": 2502878127,
+   "vs_baseline_4096_factor": 10911.7
+  }
+ }
+}

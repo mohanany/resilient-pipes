@@ -1,95 +1,135 @@
 # Stage G verdict — quantum sensing feasibility, evidence-gated
 
-Date: 2026-12-02. All four predeclared gates from the Stage E decision evaluated.
+Date: 2026-12-02; substantially revised 2026-12-05 after external review.
+All four predeclared gates evaluated. The revision corrects three defects
+identified in review: (1) the 164 pT/rtHz figure was an idealized single-qubit
+primitive misused as a device noise floor; (2) the classical competition was
+scoped too narrowly (MMM only) — fluxgate at ~1 pT/rtHz matches or beats NV
+ensembles; (3) detection claims lacked stress testing. Corrections narrow the
+niche further but make it precise.
 
 ## What was built
 
-1. `magnetic_forward_model.py` — detection requirement (+/-2.5% wall depth resolution
-   to halve the Stage E life-uncertainty band) and anchored field-falloff table.
-   Naive point-dipole model rejected in-document after producing nonphysical
-   near-field values (tens of tesla at 1 mm); replaced by anchored cubic falloff.
-2. `nv_ramsey_simulation.py` — actual qubit-level Ramsey protocol simulation on
-   qiskit BasicSimulator (local, free). Verified fringe physics: cosine fringe
-   with revival, correct gamma scaling. Measured idealized single-center floor
-   164 pT/sqrt(Hz), 37 nT single-shot resolution at 4 us evolution.
+1. `magnetic_forward_model.py` — detection requirement (+/-2.5% wall depth
+   resolution) and anchored field-falloff table. Naive point-dipole model
+   rejected after producing nonphysical near-field values; replaced by anchored
+   cubic falloff (declared parametric limitation, not finite-element).
+2. `nv_ramsey_simulation.py` — qubit-level Ramsey protocol verification on
+   qiskit BasicSimulator. **What this artifact is:** verification that the
+   measurement primitive's physics (fringe shape, gamma scaling, quadrature
+   inversion) is correct. **What it is NOT:** a sensitivity prediction for any
+   real device — the simulation assumes perfect readout contrast, perfect
+   pulses, and no optical collection loss. The resulting 164 pT/rtHz figure is
+   the idealized quantum limit of the primitive only. Real single-NV devices
+   operate in the nT/rtHz class (contrast C~0.2-0.3, percent-class photon
+   collection); ensemble devices span pT-nT/rtHz depending on optics and
+   readout (Measurement review 2026, doi:10.1016/j.measurement.2026.122735).
+3. `src/integration/stress_test.py` — reviewer-driven noise scan locating the
+   detection breaking point (`artifacts/integration/stress_test_noise_scan.json`).
+
+## Corrected device landscape (documented values)
+
+| sensor | noise floor | monitoring-relevant weakness | source |
+|---|---|---|---|
+| MMM (metal magnetic memory) | ~0.5 uT/rtHz | procedural, inverse-problem ambiguity | as previously documented |
+| Fluxgate | ~1 pT/rtHz typical; best 35 fT/rtHz | **offset drift ~2.5 nT/K**; no absolute reference | Janosek fluxgate review (PMC7926354); AIP non-cryogenic sensor review (doi:10.1063/5.0167372) |
+| TMR/MTJ | ~100 pT/rtHz commercial; 0.94 pT/rtHz best laboratory | 1/f noise at low frequency; drift | NVE low-frequency noise study (Tondra 2005); sub-pT MTJ (doi:10.35848/1882-0786/ac3809) |
+| SQUID | 2-5 fT/rtHz | requires cryogenic cooling — impractical for distributed pipeline deployment | AIP review, ibid. |
+| OPM (quantum) | pT/rtHz unshielded Earth-field heads; fT/rtHz SERF (shielded) | cost, maturity at prototype class | Measurement review 2026, ibid. |
+| NV ensemble (quantum) | pT-nT/rtHz depending on optics | microwave delivery, readout overhead | Measurement review 2026, ibid. |
+
+**The decisive correction:** fluxgate — classical, mature, cheap, room-
+temperature — matches the NV ensemble noise floor. There is therefore
+**no quantum sensitivity advantage for detection**. The MMM-only comparison
+in the original draft was a straw man, caught in review.
+
+## Where a quantum advantage survives: stability, not sensitivity
+
+For *monitoring* (months-years at one location), the limiting factor is not
+the noise floor but **drift**: fluxgate offset drift ~2.5 nT/K means a +/-10 K
+seasonal/diurnal swing produces ~25 nT of apparent signal — which our stress
+test shows is inside the detection failure zone (breaking point between
+1 and 10 nT/rtHz). OPMs measure an atomic resonance frequency: the reading is
+an absolute frequency measurement with no gain drift and no recalibration.
+This is exactly the conclusion of the 2026 infrastructure review: "repeatability
+under field variability is more important than the best laboratory noise floor".
+The surviving quantum niche is therefore precisely: **maintenance-free,
+calibration-free long-term passive monitoring where sensor drift, not noise,
+is the classical failure mode** — and even there, engineered thermal
+stabilization of fluxgates (+/-0.1 K -> 0.25 nT drift) is a classical
+countermeasure that must be beaten on cost/practicality, not physics. G4
+(cost) remains OPEN and is now decisive for the niche.
 
 ## Gate evaluation
 
-### G1 — measurement-chain test (detect what classical cannot at same standoff)
+### G1 — measurement-chain test
 
-AUDIT CORRECTION (2026-12-02): the table above as originally drafted mixed two
-physically different regimes. Corrected and separated below.
+Passive SMFL regime table unchanged (parametric anchored bands):
 
-**Active MFL-class inspection** (pipe magnetized near saturation, mT fields):
-the original numbers (1-10 mT at 2 mm decaying to 0.06-0.64 uT at 50 mm) apply
-to this regime only. In this regime classical sensors suffice at short standoff
-and the quantum case is weak — as documented in G3.
-
-**Passive self-magnetic flux leakage (SMFL)** — the regime our monitoring
-thesis actually claims: no magnetizer, geomagnetic-field-driven stress
-magnetization. Literature anchor: stress-induced SMFL variation of at most
-~25 uT measured AT THE SURFACE near a stress concentration in a 5 mm steel
-plate under cyclic loading in Earth's field (doi 10.3233/JAE-180031). Using
-the same anchored cubic falloff model (declared parametric limitation):
-
-| standoff | passive SMFL band (order-of-magnitude) | MMM floor 0.5 uT | ensemble NV floor (pT-fT class) |
+| standoff | passive SMFL band (order-of-magnitude) | MMM floor 0.5 uT | pT-class sensors (fluxgate OR quantum) |
 |---|---|---|---|
-| 2 mm | 1-25 uT | marginal/detectable | trivially detectable |
-| 10 mm | 8-200 nT | **below floor — fails** | detectable |
-| 20 mm | 1-25 nT | **fails** | detectable |
-| 50 mm | 0.06-1.6 nT | **fails** | marginal/detectable |
+| 10 mm | 8-200 nT | fails | detectable |
+| 20 mm | 1-25 nT | fails | detectable |
+| 50 mm | 0.06-1.6 nT | fails | marginal |
 
-VERDICT G1: PASSED CONDITIONALLY — in the PASSIVE regime the classical MMM
-floor is already exceeded at ~5-10 mm standoff, i.e. the quantum-only regime
-begins EARLIER than the originally drafted ~20 mm (which was computed with
-active-MFL magnitudes). The correction strengthens the niche: passive fields
-are micT-nT class, coating and insulation thicknesses alone place the sensor
-in the quantum-only regime. Honest caveat unchanged: below a few mm standoff
-with direct surface access, classical suffices and there is no quantum
-advantage.
+VERDICT G1: PASSED CONDITIONALLY — but the passing class now includes
+classical fluxgate/TMR, not quantum sensors alone. The quantum-only claim
+in raw detection is withdrawn. What remains quantum-distinctive is the
+drift-free absolute reference (OPM) for multi-year unattended deployment.
 
-### G2 — engineering-value test (signal converts to life prediction)
+### G2 — engineering-value test
 
-The conversion chain exists and is verified end-to-end: depth -> HELPR fatigue
-life (validated, 0.991 reproduction) and depth -> Modified B31G burst pressure
-(acceptance-tested at 0.012% deviation). Depth resolution +/-2.5% wall halves
-the life-uncertainty band per the Stage E sensitivity curves. VERDICT G2: PASSED.
+Unchanged: conversion chain validated end-to-end (HELPR 0.991 reproduction,
+B31G 0.012%). VERDICT G2: PASSED.
 
-### G3 — classical MMM race
+### G3 — classical race
 
-Two-sided result, honestly negative-leaning:
-- MMM classical floor 0.4 A/m (0.5 uT) is beaten by ensemble NV by orders of
-  magnitude in raw sensitivity — BUT the review's core finding is that field
-  performance is procedurally limited (magnetic history, inverse-problem
-  ambiguity), not noise-floor limited. Sensitivity alone does not win the race.
-- Sharper blow: 2025 classical MFL lift-off compensation already achieves
-  2.0-2.9% depth error at 3-4 mm standoff in laboratory conditions — at the
-  requirement level. The quantum case must therefore NOT be argued for active
-  inspection of clean accessible pipe.
-- The defensible quantum niche: passive un-magnetized monitoring at long
-  standoff / through insulation / low-frequency drift — where coils physically
-  vanish and MMM floors are exceeded. VERDICT G3: PASSED ONLY IN THE PASSIVE
-  LONG-STANDOFF NICHE, not as a general replacement.
+Corrected and narrowed: classical competition is fluxgate/TMR/fluxgate-array,
+not MMM alone. On noise floor the race is a tie. On stability the quantum
+(OPM absolute reference) wins the physics but classical thermal stabilization
+is an engineering countermeasure. VERDICT G3: QUANTUM ADVANTAGE SURVIVES ONLY
+IN THE LONG-TERM STABILITY DIMENSION, subject to the G4 cost comparison.
 
 ### G4 — cost versus safety value
 
-Not yet quantified (requires OPM/NV hardware cost data and inspection-cost
-baselines — a literature task, not done in this stage). VERDICT G4: OPEN.
+Still not quantified. Now decisive: if fluxgate + thermal control beats OPM
+cost by orders of magnitude, the niche may close entirely. VERDICT G4: OPEN —
+and elevated to the critical open question of the sensing branch.
 
-## Scientific verdict
+## Stress-test result (new, reviewer-driven)
+
+Noise scan at fixed truth case (`artifacts/integration/stress_test_noise_scan.json`):
+
+| noise floor | device class | P(detection before failure) | median lead time |
+|---|---|---|---|
+| 1-10 pT/rtHz | fluxgate, ensemble NV, OPM | 1.000 | ~420 days |
+| 100 pT/rtHz | commercial TMR | 1.000 | ~396 days |
+| 1 nT/rtHz | single NV, compact heads | 1.000 | ~261 days |
+| 10 nT/rtHz | degraded field sensor | **0.380** | **~31 days — FAILS** |
+
+Detection is robust down to the single-nT class in the fast-growth hostile
+scenario, with a sharp breaking point between 1 and 10 nT/rtHz. Honest caveats:
+the result depends on the parametric transfer law and the fast-growth scenario;
+slower-growth realistic transmission service compresses the signal and will
+move the breaking point to lower noise — flagged as the next scan to run.
+
+## Scientific verdict (corrected)
 
 Quantum magnetometry for pipeline integrity monitoring is **conditionally
-supported**: the measurement chain closes only in the passive long-standoff
-niche, and the value claim must be framed as extending coverage where classical
-methods physically fail — not as improving routine inspection where classical
-compensation methods already meet requirements.
+supported in a narrower, precisely defined niche**: long-term passive
+monitoring where the deciding factor is sensor drift stability rather than
+sensitivity, and where quantum absolute-reference measurement (OPM class)
+outperforms drifting classical sensors without maintenance infrastructure.
+The noise-floor-based quantum advantage is withdrawn. The niche's survival
+now depends on the G4 cost analysis.
 
 ## Honest limitations
 
-- Forward model is parametric (anchored bands, cubic scaling outside near field),
-  not a finite-element solution. Orders of magnitude reliable; exact fields not.
-- Ramsey simulation is idealized qubit-level (perfect readout). Real contrast
-  and photon collection degrade single-center sensitivity to nT/sqrt(Hz) class;
-  ensemble scaling is literature-based, not simulated.
-- The 0.1 mm perpendicular resolution of the Zhou NV imager is a demonstrated
-  lab result on 316 stainless plates, not a pipeline field demonstration.
+- Forward model parametric (anchored bands, cubic falloff), not finite-element.
+- Ramsey artifact verifies protocol physics only; it is not a device
+  sensitivity prediction, and no document should cite 164 pT/rtHz as one.
+- Stress test used the hostile fast-growth scenario; realistic transmission
+  service has weaker signal accumulation and needs a dedicated scan.
+- Drift analysis uses the fluxgate literature offset coefficient (2.5 nT/K);
+  temperature-stabilized fluxgate performance must be costed before the niche
+  is claimed defensible.

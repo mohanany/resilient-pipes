@@ -30,7 +30,7 @@ depth error in laboratory conditions and permanent UT arrays trend depth at
 | PHMSA exposure normalization | mileage validated within 0.2-0.5% of published national table for 2022-2024; 2019/2021 deviations up to 1.8% documented; corrosion rates 0.033-0.103 per 1000 mile-years | supported |
 | z_pass sensitivity inversion | critical O2 for inhibition spans 2.733e-6 to 9.902e-4 vppm across the tested z=0.1-6 endpoints and service-frequency cases — below the documented plausible-contamination band | supported |
 | defect-depth sensitivity | +/-10% wall sizing swings fatigue life by factor 1.97 (HELPR); corrosion margin swings ~10% pressure / ~25% life-scale | supported |
-| NV Ramsey quantum simulation | qubit-level protocol on local qiskit simulator, fringe physics verified; idealized single-center floor 164 pT/sqrt(Hz) | supported (idealized) |
+| NV Ramsey quantum simulation | qubit-level protocol on local qiskit simulator, fringe physics verified; idealized single-center floor 164 pT/sqrt(Hz) — primitive verification only, withdrawn as device floor after review; realistic floors stress-tested in artifacts/integration/stress_test_noise_scan.json | supported (idealized primitive only) |
 | magnetic forward model | parametric anchored cubic falloff; naive dipole model refuted and corrected in-document | partially supported |
 | operator value | sizing improvement +/-10%t -> +/-2.5%t extends reassessment interval 3.18 years in reference scenario | partially supported (assumption-dependent) |
 

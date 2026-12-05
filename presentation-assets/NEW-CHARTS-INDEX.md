@@ -15,7 +15,7 @@ KEY NUMBER FOR SLIDES: lead time 382 days = 4.2x the requirement.
 
 ## chart9_detection_stats.png — detection statistics
 P(detection before depth thresholds) bars + P(detect before failure) + lead-time margin.
-Noise floor sigma = 164 pT/sqrtHz (Ramsey-validated), false-alarm alpha = 5%.
+Noise floor sigma = 164 pT/sqrtHz is the IDEALIZED qubit primitive only; realistic device floors and the measured breaking point are in chart14_stress_test.png.
 
 ## chart10_qbraid_cloud.png — first cloud quantum execution of the project
 qBraid qir-sv simulator, Ramsey fringe, 10 scan points x 2000 shots, cost 0.0 credits.

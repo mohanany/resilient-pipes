@@ -11,11 +11,15 @@ through the full chain to the operator's decision variables — allowable hydrog
 blend, reassessment interval, remaining life. Three quantum candidates were
 evaluated with one consistent measure:
 
-1. **Quantum computing for hydrogen-materials chemistry — REFUTED, twice, with
-   evidence.** Neither the passivation kinetics uncertainty nor the trap binding
-   energy uncertainty flips any pipeline integrity decision at service conditions.
+1. **Quantum computing for hydrogen-materials chemistry — NOT DECISION-RELEVANT
+   under the stated assumptions, in two independent candidate chains.** Neither the
+   passivation-kinetics uncertainty (within the validated passivation model) nor the
+   trap binding-energy uncertainty (within the documented trapping model) flips any
+   pipeline integrity decision at the tested service conditions. These are
+   decision-conditional findings, not universal physical impossibilities.
 2. **Quantum magnetic sensing for chronic damage — CONDITIONALLY SUPPORTED in a
-   narrow, physically-defined niche.** Passive continuous monitoring of damage
+   narrow, precisely-defined niche: long-term drift-limited passive monitoring**
+   (re-scoped after review: the advantage is stability, not sensitivity). Passive continuous monitoring of damage
    evolution at critical locations, where classical sensors fail for physical
    (not technological) reasons.
 3. **Quantum optical sensing for acute leaks — OPEN, structurally promising.**
@@ -86,8 +90,8 @@ Each bound is at least an order of magnitude below the lower end of the
 documented plausible oxygen-contamination band (0.01-5 vppm): the inhibition
 verdict is identical across the entire uncertainty
 band, in every service regime including compressor-station ripple. The factor-60
-molecular uncertainty is invisible to the engineering decision. *Refuted by
-Gate A.* The residual low-frequency physics gap is a measurement gap, not a
+molecular uncertainty is invisible to the engineering decision. *Decision-insensitive by
+Gate A, within the validated passivation model and tested regimes.* The residual low-frequency physics gap is a measurement gap, not a
 computation gap (per the NIST-consistent literature).
 
 ### 3.2 Trap binding energies for embrittlement assessment
@@ -106,7 +110,7 @@ susceptibility correlates with reversible-trap ratios (kinetics of mobile hydrog
 supply), not equilibrium deep-trap occupancy. The sensitivity the chain displays
 is an artifact of placing the nominal value inside the window. Meanwhile TDS
 experiments on actual X52/X65 pipe — including weld subzones — are routine
-published practice: for existing assets, experiment already wins. *Refuted by
+published practice: for existing assets, experiment already wins. *Not decision-relevant by
 Gate A and Gate B independently.* A quantum-computing niche survives in new-alloy
 design, outside the integrity-management scope of this challenge.
 
@@ -141,10 +145,15 @@ under field variability is the governing constraint.
 Gate evaluation honestly reported:
 - G1 measurement chain: in the passive SMFL regime (signals of uT-nT class,
   literature-anchored at ~25 uT maximum surface variation, doi 10.3233/JAE-180031)
-  the classical MMM floor of 0.5 uT is already exceeded at ~5-10 mm standoff —
-  coating or insulation alone places the sensor in the quantum-only regime.
-  An earlier draft mixed active-MFL magnitudes into this table; caught in audit
-  and corrected (the correction strengthens the niche).
+  the classical MMM floor of 0.5 uT is already exceeded at ~5-10 mm standoff.
+  CORRECTED after external review (2026-12-05): MMM was the wrong competitor.
+  Fluxgate sensors — classical, mature, room-temperature — reach ~1 pT/rtHz,
+  matching NV ensembles, so no quantum *sensitivity* advantage exists for
+  detection. What survives is the drift dimension: fluxgate offset drift
+  ~2.5 nT/K degrades multi-year unattended monitoring, while OPM measurement
+  is an absolute atomic-frequency reference requiring no recalibration. The
+  quantum niche is therefore re-scoped to long-term stability-limited passive
+  monitoring — narrower but precise (artifacts/stageG/gate-verdict.md).
 - G2 engineering value: PASSED — the conversion chain to decisions is validated
   end-to-end (Section 5).
 - G3 classical race: NARROW — classical MFL with lift-off compensation achieves
@@ -158,7 +167,7 @@ Gate evaluation honestly reported:
 The measurement primitive was simulated at qubit level on the local qiskit
 simulator: Ramsey π/2–evolution–π/2 with exact NV gyromagnetic physics
 (28.024 GHz/T). Fringe physics verified (cosine fringe with revival). Idealized
-single-center floor 164 pT/√Hz at 4 μs evolution — the correct order connecting
+single-center floor 164 pT/√Hz at 4 μs evolution — an idealized primitive, NOT a device noise floor (real single-NV is nT class, ensembles pT-nT; corrected after review — see gate-verdict.md). The correct order connecting
 to the pT-fT/√Hz ensemble literature. This is a protocol-level demonstration,
 honestly labeled: it establishes the measurement physics, not field hardware.
 
@@ -181,6 +190,14 @@ finite-shot tolerance, and all 10 job IDs were requeried as completed with zero
 cost (`artifacts/qbraid/ramsey_qbraid_job.json`,
 `artifacts/qbraid/ramsey_job_requery.json`). This verifies cloud execution and
 artifact accounting; it is not a hardware sensing demonstration.
+
+Noise stress test (reviewer-driven, `artifacts/integration/stress_test_noise_scan.json`):
+detection in the hostile storage scenario is robust from the pT class down to
+1 nT/rtHz (P=1.000, median lead 261 days at 1 nT) and collapses at 10 nT/rtHz
+(P=0.38, lead ~31 days). The breaking point lies between 1 and 10 nT/rtHz.
+Caveat: the scan uses the fast-growth hostile scenario and the parametric
+transfer law; slower-growth transmission service compresses the signal and is
+the declared next scan.
 
 ### 4.3 Optical branch: reconnaissance verdict
 

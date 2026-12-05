@@ -82,3 +82,22 @@ That honesty is the deliverable: a map of where quantum helps, where it does not
 Answer: "For alloy DESIGN rather than asset management, trap-energy accuracy inside
 the window may matter — we scoped that honestly in the report. For operating pipelines:
 no, and we prove it rather than assert it. That is what a decision-relevant assessment looks like."
+
+## Addendum 2026-12-05 — post-review corrections (USE THESE ANSWERS)
+
+### chart14_stress_test.png — the honest robustness chart
+Shows WHERE monitoring breaks: robust to 1 nT/rtHz, collapse at 10 nT.
+USE when asked "how real is the 100% detection?" — answer: detection is robust
+across every realistic sensor class including single-NV; the breaking point is
+measured, not assumed; slower-growth service is the declared next scan.
+
+### If judges ask about classical competition (IMPORTANT — corrected)
+"Fluxgate matches NV noise floors at ~1 pT/rtHz — we verified this in review
+and corrected the submission. There is NO quantum sensitivity advantage.
+The surviving niche is drift stability: fluxgate offset drifts 2.5 nT/K, an
+absolute atomic reference does not. That narrower claim is what we defend."
+
+### Language correction
+Say "not decision-relevant under stated assumptions" — not "refuted" — for the
+quantum-computing candidates. The trap-binding argument rests primarily on the
+classical TDS measurement advantage, documented honestly in the submission.

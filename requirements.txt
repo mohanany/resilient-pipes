@@ -7,3 +7,11 @@ netcdf4
 matplotlib
 mp-api==0.47.2
 openpyxl
+
+# Version notes (documented working combinations, 2026-12):
+#   engineering chain (material_state, integration): numpy 2.5.5, scipy 1.18.1, matplotlib 3.11.2 — toolbox venv
+#   analysis-only fallback: numpy 1.26.4, scipy 1.10.1 (system python3)
+#   quantum chain: pyscf 2.15.1, qiskit 2.6.2, qiskit-nature 0.8.0 — separate env, see artifacts/quantum_chain/workflow_summary.json
+#   helpr: sandialabs/helpr @ ae12d20
+# Paths in older analysis scripts reference the development machine layout;
+# artifact regeneration commands in README use repo-relative paths.

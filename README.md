@@ -7,7 +7,7 @@ small calculation. The method is to validate the classical engineering chain fir
 invert each candidate quantum contribution through that chain to an operator
 decision, and then test only the candidates that survive decision relevance and
 classical-competition gates. The resulting verdicts are: quantum computing is
-**refuted** for both oxygen-passivation chemistry and hydrogen-trap binding in
+**decision-insensitive** for both oxygen-passivation chemistry and hydrogen-trap binding in
 integrity assessment of existing pipelines; passive magnetic quantum sensing is
 **conditionally supported** in the narrow low-frequency, long-standoff monitoring
 regime where classical receivers lose sensitivity for physical reasons; quantum
@@ -34,6 +34,7 @@ file is committed for it.
 | Statevector UCCSD-VQE verification in the frozen-SOMO active space | error vs exact active-space energy **0.0004386 mHa**; **8** qubits and **221** Pauli terms | `artifacts/quantum_chain/vqe_local_result.json` |
 | Ideal finite-shot grouped measurement of the same VQE state | shot-noise error **10.4459 mHa** using **4096** shots per group, **56** groups, **229376** total shots | `artifacts/quantum_chain/vqe_local_result.json` |
 | Oxygen-passivation uncertainty does not flip the engineering verdict | at the fastest tested ripple case (**0.01 Hz**), critical O2 is **9.902e-4 vppm** at z_pass **6** and **1.650e-5 vppm** at z_pass **0.1**; both remain below the documented plausible-contamination band | `artifacts/stageE/unified_sensitivity_result.json`; interpretation in `artifacts/stageE/gate-verdict.md` |
+| Detection breaking point under realistic noise | robust P=1.000 down to **1 nT/rtHz** (lead 261 d), collapses at 10 nT/rtHz (P=0.38) — breaking point located, not assumed | `artifacts/integration/stress_test_noise_scan.json` |
 | Hydrogen amplifies the value of depth-sizing precision | amplification factor **1.026168** — approximately unity, so the hypothesis is refuted for the reference case | `artifacts/stageE/h2_vs_air_depth_result.json` |
 | Passive-SMFL quantum-only regime | passive signal band falls below the **0.5 µT** MMM floor as standoff enters approximately the **5–10 mm** range in the corrected passive-regime table | `artifacts/stageG/gate-verdict.md` |
 | Exposure-normalized PHMSA corrosion rates | **0.0333–0.1034** incidents per **1000** transmission-mile-years for **2018–2024**; numerator includes transmission, gathering, and UNGS rows | `artifacts/analysis/phmsa_corrosion_rates.json` |
@@ -61,8 +62,8 @@ file is committed for it.
 
 | Candidate | Verdict | One-line justification |
 |---|---|---|
-| Quantum computing for oxygen-passivation chemistry | **REFUTED** | Across the factor-60 z_pass uncertainty band, the oxygen-inhibition decision does not change in any tested service regime, including compressor ripple. |
-| Quantum computing for trap binding energies in existing-pipeline integrity assessment | **REFUTED** | Decision sensitivity is concentrated in a model-dependent binding-energy window, measured embrittlement-relevant reversible traps lie mostly below it, and direct TDS/permeation measurements already characterize existing steels. |
+| Quantum computing for oxygen-passivation chemistry | **NOT DECISION-RELEVANT** (within the validated passivation model) | Across the factor-60 z_pass uncertainty band, the oxygen-inhibition decision does not change in the tested service regimes, including compressor ripple. Scoped to the tested regimes, not claimed for all service. |
+| Quantum computing for trap binding energies in existing-pipeline integrity assessment | **NOT DECISION-RELEVANT under stated assumptions** | Decision sensitivity is concentrated in a model-dependent binding-energy window; measured embrittlement-relevant reversible traps lie mostly below it; and direct TDS/permeation measurements already characterize existing steels. The refutation rests primarily on the classical measurement argument, not on our quantum-chemistry cluster, which does not represent pipeline-steel microstructure. |
 | Passive magnetic quantum sensing for chronic damage evolution | **CONDITIONALLY SUPPORTED** | Supported only for continuous passive monitoring at low frequency and longer standoff where inductive receivers and classical MMM lose sensitivity; cost, field repeatability, deployment geometry, and inverse-model validation remain open. |
 | Quantum optical sensing for acute hydrogen leaks | **OPEN** | Raman is the correct hydrogen-visible optical channel and photon starvation makes quantum noise reduction structurally relevant, but deployment-specific noise budgets and cost comparisons are not yet established. |
 

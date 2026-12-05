@@ -52,7 +52,7 @@ p_fail = 100*d["detection_performance"]["probability_detection_before_failure"]
 lead_ratio = lead/90.0
 ax2.barh(metrics, [p_fail, 100*min(lead_ratio,5)/5], color=[GREEN, BLUE], edgecolor="#57606a")
 ax2.set_xlim(0,105); ax2.set_title(f"P={p_fail:.0f}%   |   lead time {lead/30.4:.1f} months = {lead_ratio:.1f}x requirement", weight="bold")
-fig.suptitle(f"Monte-Carlo validation: 4096 trials, noise σ=164 pT/√Hz, false-alarm α=5%", color="#57606a", fontsize=10)
+fig.suptitle("Monte-Carlo validation: 4096 trials, idealized noise σ=164 pT/√Hz — see stress test for realistic floors", color="#57606a", fontsize=10)
 fig.tight_layout(); fig.savefig(OUT/"chart9_detection_stats.png", dpi=160); plt.close(fig)
 
 # ---- chart 10: qBraid cloud Ramsey -----------------------------------------
@@ -111,7 +111,7 @@ box(0.2, 1.6, 1.9, 1.2, "Material state\nuptake / trapping\ndegradation (Bayes)\
 box(2.7, 2.6, 2.0, 1.2, "Engineering chain\nHELPR (0.991 repro)\nB31G (0.012%)\nacceptance-tested", GREEN)
 box(5.3, 2.6, 2.0, 1.2, "Decision-relevance\ninversion\nGate A / Gate B\nuncertainty ranking", ACCENT)
 box(8.0, 4.2, 2.6, 1.3, "Quantum computing\nVQE/QPE artifacts verified\nREFUTED: no decision flips\n(trap E_b, passivation)", RED)
-box(8.0, 1.0, 2.6, 1.3, "Quantum sensing\nRamsey floor 164 pT/rtHz\nqBraid cloud verified\nCONDITIONALLY SUPPORTED", GREEN)
+box(8.0, 1.0, 2.6, 1.3, "Quantum sensing\nstress-tested to 1 nT/rtHz\nqBraid cloud verified\nCONDITIONALLY SUPPORTED", GREEN)
 arrow(2.1, 4.2, 2.7, 3.4); arrow(2.1, 2.2, 2.7, 2.8)
 arrow(4.7, 3.2, 5.3, 3.2)
 arrow(7.3, 3.5, 8.0, 4.6); arrow(7.3, 2.9, 8.0, 1.9)

@@ -1,0 +1,68 @@
+{
+  "artifact_type": "integration_noise_stress_test",
+  "purpose": "locate detection breaking point under realistic noise floors",
+  "noise_floor_anchors": {
+    "1.64e-10": "idealized single-qubit Ramsey primitive (perfect readout) - NOT a device prediction",
+    "1e-12": "best laboratory ensemble NV / shielded OPM class",
+    "1e-11": "typical ensemble NV and mature fluxgate class (fluxgate ~1 pT/rtHz)",
+    "1e-10": "commercial TMR / compact NV heads",
+    "1e-9": "single-NV class / low-frequency TMR 1/f regime",
+    "1e-8": "degraded field-deployed compact sensor"
+  },
+  "scan": [
+    {
+      "noise_density_tesla_per_sqrt_hz": 1.64e-10,
+      "noise_sigma_per_snapshot_tesla": 1.64e-10,
+      "detection_threshold_tesla": 8.095739212959213e-10,
+      "probability_detection_before_failure": 1.0,
+      "median_lead_time_days": 382.4476650563607,
+      "median_depth_at_detection": 0.261182192636521,
+      "lead_meets_90d_requirement": true
+    },
+    {
+      "noise_density_tesla_per_sqrt_hz": 1e-12,
+      "noise_sigma_per_snapshot_tesla": 1e-12,
+      "detection_threshold_tesla": 4.936426349365374e-12,
+      "probability_detection_before_failure": 1.0,
+      "median_lead_time_days": 421.195652173913,
+      "median_depth_at_detection": 0.2501355602328354,
+      "lead_meets_90d_requirement": true
+    },
+    {
+      "noise_density_tesla_per_sqrt_hz": 1e-11,
+      "noise_sigma_per_snapshot_tesla": 1e-11,
+      "detection_threshold_tesla": 4.9364263493653735e-11,
+      "probability_detection_before_failure": 1.0,
+      "median_lead_time_days": 418.17632850241546,
+      "median_depth_at_detection": 0.2509524433549765,
+      "lead_meets_90d_requirement": true
+    },
+    {
+      "noise_density_tesla_per_sqrt_hz": 1e-10,
+      "noise_sigma_per_snapshot_tesla": 1e-10,
+      "detection_threshold_tesla": 4.936426349365374e-10,
+      "probability_detection_before_failure": 1.0,
+      "median_lead_time_days": 395.5314009661835,
+      "median_depth_at_detection": 0.2573102751167942,
+      "lead_meets_90d_requirement": true
+    },
+    {
+      "noise_density_tesla_per_sqrt_hz": 1e-09,
+      "noise_sigma_per_snapshot_tesla": 1e-09,
+      "detection_threshold_tesla": 4.936426349365374e-09,
+      "probability_detection_before_failure": 1.0,
+      "median_lead_time_days": 260.66827697262477,
+      "median_depth_at_detection": 0.3067902889920038,
+      "lead_meets_90d_requirement": true
+    },
+    {
+      "noise_density_tesla_per_sqrt_hz": 1e-08,
+      "noise_sigma_per_snapshot_tesla": 1e-08,
+      "detection_threshold_tesla": 4.936426349365374e-08,
+      "probability_detection_before_failure": 0.3798828125,
+      "median_lead_time_days": 30.696457326892073,
+      "median_depth_at_detection": 0.5782590181343874,
+      "lead_meets_90d_requirement": false
+    }
+  ]
+}

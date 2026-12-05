@@ -236,3 +236,45 @@ spectrum — evidence-first revision, exactly as the framework intends.
    `artifacts/stageG/gate-verdict.md`. The measured Ramsey sensitivity floor and
    shot protocol in the same JSON are unaffected because they depend only on the
    simulated scan, slope, shots, evolution time, and visibility model.
+
+## Corrections from external review (2026-12-05)
+
+Independent review of the README caught three further defects. Documented per
+the negative-evidence rule — these are retractions/narrowings of earlier claims.
+
+### 1. The 164 pT/rtHz figure was misused as a device noise floor
+The number is the idealized quantum limit of the single-qubit Ramsey primitive
+(perfect readout, perfect pulses). It was used as the measurement noise floor
+in the integration demo. Real single-NV devices are nT/rtHz class; ensembles
+span pT-nT/rtHz. Corrected: the Ramsey artifact is now documented as protocol
+physics verification only. The integration demo noise floor is superseded by
+the stress-test scan (below). All documents/figures citing 164 pT/rtHz as a
+device floor corrected.
+
+### 2. MMM was a straw-man classical competitor
+The original G1/G3 comparison pitted quantum sensors against MMM (0.5 uT floor).
+Review established that fluxgate — classical, mature, room-temperature —
+reaches ~1 pT/rtHz (best 35 fT/rtHz), matching or beating NV ensembles. TMR
+reaches 100 pT/rtHz commercial, 0.94 pT/rtHz laboratory. The noise-floor-based
+quantum advantage claim is WITHDRAWN. What survives: fluxgate offset drift
+~2.5 nT/K degrades long-term unattended monitoring, while OPM measurement is
+an absolute atomic-frequency reference. The niche narrows to drift-limited
+long-term passive monitoring and its survival now depends on the open G4 cost
+question (thermally-stabilized fluxgate is the classical countermeasure).
+
+### 3. Detection claims were single-point, not stress-tested
+P(detection)=1.0 at the nominal noise floor proved chain connectivity, not
+performance robustness. Corrected with a measured scan: robust P=1.000 from
+the pT class down to 1 nT/rtHz (median lead 261 days at 1 nT), collapse to
+P=0.38 at 10 nT/rtHz. Breaking point between 1 and 10 nT/rtHz — in the hostile
+fast-growth scenario and under the parametric transfer law. Slower-growth
+transmission service compresses the accumulated signal and remains an open
+scan (declared next work).
+
+### Verdict-language softening
+"REFUTED" for quantum-computing candidates replaced by "not decision-relevant
+under stated assumptions". The trap-binding non-relevance rests primarily on
+the classical measurement argument (TDS/permeation characterize existing steel
+directly), not on the Fe2H cluster calculations, which do not represent
+pipeline-steel microstructure. The passivation inversion is scoped to the
+tested service regimes within the validated model.
